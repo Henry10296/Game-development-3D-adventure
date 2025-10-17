@@ -10,23 +10,27 @@ public enum GameState
     /// <summary>
     /// 游戏进行中
     /// </summary>
-    Playing,
+    Playing=1<<1,
+    /// <summary>
+    /// 过场动画
+    /// </summary>
+    Cutscene=1<<2,
     /// <summary>
     /// 游戏暂停，菜单打开
     /// </summary>
-    Paused,
+    Paused=1<<3,
     /// <summary>
     /// 升级
     /// </summary>
-    LevelUp,
+    LevelUp=1<<4,
     /// <summary>
     /// 游戏结束或者失败（关闭游戏）
     /// </summary>
-    GameOver,
+    GameOver=1<<5,
     /// <summary>
     /// 游戏胜利
     /// </summary>
-    GameEnd
+    GameEnd=1<<6,
 }
 
 public class GameManager : MonoBehaviour
@@ -39,14 +43,18 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// 游戏状态
     /// </summary>
-    public GameState CurrentState { get; private set; } = GameState.MainMenu;
-
-    //private ModuleManager moduleManager;
-    //private SkillManager skillManager;
+    public GameState CurrentState { get;
+        
+        private set; }
+    
+        = GameState.MainMenu;
 
     // 假设有技能池
     //public List<SkillData_SO> allSkills;
 
+    /// <summary>
+    /// 注册单例（Game）
+    /// </summary>
     private void Awake()
     {
         if (Instance == null)
@@ -61,19 +69,24 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// 初始化核心系统
+    /// </summary>
     void InitCore()
     {
 
     }
-
-    private void Update()
-    {
-
-    }
-
+    
     public void StartGame()
     {
-
+        CurrentState = GameState.Playing;
+        //todo:进入序章
+    }
+    
+    public void LoadGame()
+    {
+        CurrentState = GameState.Playing;
+        //todo:加载存档
     }
 
     public void PauseGame()
@@ -92,10 +105,14 @@ public class GameManager : MonoBehaviour
     {
         PauseGame();
         CurrentState = GameState.LevelUp;
+        //EventBus.Publish(new GameEvent.PlayerLevelUpEvent(1));
 
-        // 随机选3个未学技能
+        // 随机选3个未学技能,让玩家选择
 
     }
 
-    // public void OnSkillChosen(SkillData_SO skill)
+    
+    
+    public GameState ReturnCurrentState()=> CurrentState;
+
 }
