@@ -56,6 +56,21 @@ public struct EnemyDefeatedEvent : IGameEvent
 
 #region UI
 
+/// <summary>
+/// 游戏暂停
+/// </summary>
+public struct OnGamePausedEvent : IGameEvent
+{
+    
+}
+
+/// <summary>
+/// 返回
+/// </summary>
+public struct OnGameResumedEvent : IGameEvent
+{
+    
+}
 
 
 #endregion
