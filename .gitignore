@@ -19,37 +19,24 @@ Thumbs.db
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
-[Bb]uild/
-[Bb]uilds/
+[Bb]uild*/
 [Ll]ogs/
 [Mm]emoryCaptures/
 UserSettings/
-
-# Crash reports
 sysinfo.txt
 
-# Auto-generated JetBrains Rider plugin
+# JetBrains Rider
 /Assets/Plugins/Editor/JetBrains*
 
-# Unity3D generated meta files
-*.pidb
-*.booproj
-
-# Visual Studio cache
+# Visual Studio
 .vs/
 
-# Rider settings (if you do want to share some, keep .idea/runConfigurations/)
+# Rider cache files
 .idea/**/workspace.xml
 .idea/**/tasks.xml
 .idea/dictionaries
 .idea/**/shelf/
-.idea/**/dataSources/
-.idea/**/dataSources.ids
-.idea/**/dataSources.xml
-.idea/**/dataSources.local.xml
-.idea/**/sqlDataSources.xml
-.idea/**/dynamic.xml
-.idea/**/uiDesigner.xml
+.idea/**/dataSources*
 .idea/**/gradle.xml
 .idea/**/libraries/
 
@@ -61,7 +48,12 @@ sysinfo.txt
 # Temporary backup
 *.bak
 
-#Core
+# ========== 保留核心内容 ==========
+# 忽略整个 Assets 文件夹
+Assets/**
+
+# 然后允许关键文件夹和 meta 文件
 !Assets/
-!Assets/Scripts/
-!Assets/Scenes/
+!Assets/Scripts/**
+!Assets/Scenes/**
+!Assets/**/*.meta
