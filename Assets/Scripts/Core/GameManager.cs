@@ -77,28 +77,35 @@ public class GameManager : MonoBehaviour
 
     }
     
+    #region 游戏状态管理
     public void StartGame()
     {
         CurrentState = GameState.Playing;
         //todo:进入序章
+        //SceneLoader.LoadScene("PrologueScene");//加载序章场景
     }
     
     public void LoadGame()
     {
         CurrentState = GameState.Playing;
         //todo:加载存档
+        //加载画面
+        //SceneLoader.LoadScene("SavedGameScene");//加载存档场景
+        
     }
 
     public void PauseGame()
     {
         Time.timeScale = 0;
         CurrentState = GameState.Paused;
+        //ui显示暂停菜单
     }
 
     public void ResumeGame()
     {
         Time.timeScale = 1;
         CurrentState = GameState.Playing;
+        //ui隐藏暂停菜单
     }
 
     public void OnPlayerLevelUp()
@@ -108,8 +115,11 @@ public class GameManager : MonoBehaviour
         //EventBus.Publish(new GameEvent.PlayerLevelUpEvent(1));
 
         // 随机选3个未学技能,让玩家选择
+        //todo:显示升级UI
+        
 
     }
+    #endregion
 
     
     
