@@ -43,12 +43,9 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// 游戏状态
     /// </summary>
-    public GameState CurrentState { get;
-        
-        private set; }
-    
-        = GameState.MainMenu;
+    public GameState CurrentState { get; private set; } = GameState.MainMenu;
 
+    [SerializeField] private PlayerManager _playerManager;
     // 假设有技能池
     //public List<SkillData_SO> allSkills;
 
@@ -110,9 +107,10 @@ public class GameManager : MonoBehaviour
 
     public void OnPlayerLevelUp()
     {
-        PauseGame();
+        /*Time.timeScale = 0;
+        if
         CurrentState = GameState.LevelUp;
-        //EventBus.Publish(new GameEvent.PlayerLevelUpEvent(1));
+        EventBus.Publish(new GameEvent.PlayerLevelUpEvent(_playerManager.RuntimeStat.level));*/
 
         // 随机选3个未学技能,让玩家选择
         //todo:显示升级UI
