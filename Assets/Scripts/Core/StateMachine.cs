@@ -1,9 +1,15 @@
 using UnityEngine;
 
+public enum StateName
+{
+    idle=0,
+    walk=1,
+    fight=2,
+}
 public class StateMachine 
 {
     private IState currentState;//当前状态
-    
+    public StateName stateName;
     public void ChangeState(IState newState)
     {
         if (currentState != null)
@@ -19,6 +25,11 @@ public class StateMachine
         {
             currentState.Execute();
         }
+    }
+
+    public void AddState(StateName stateName, StoneIdleState p1)
+    {
+        throw new System.NotImplementedException();
     }
 }
 public interface IState//状态
