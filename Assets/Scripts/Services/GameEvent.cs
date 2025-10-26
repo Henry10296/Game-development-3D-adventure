@@ -17,7 +17,7 @@ public struct PlayerHealthChangedEvent : IGameEvent
 {
     public float CurrentHealth;
     public float MaxHealth;
-
+ 
     public PlayerHealthChangedEvent(float currentHealth, float maxHealth)
     {
         CurrentHealth = currentHealth;

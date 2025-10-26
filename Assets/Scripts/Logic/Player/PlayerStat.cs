@@ -1,9 +1,13 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerStat", menuName = "Game/PlayerStat")]
 public class PlayerStat :ScriptableObject 
 {
+    /// <summary>
+    /// 玩家属性数据，基础数据模板
+    /// </summary>
     [SerializeField] private PlayerStatData playerStatData;  
     
     /// <summary>
@@ -49,10 +53,19 @@ public class PlayerStatData
     /// 蓄气值最大
     /// </summary>
     public float maxPneuma;
+    /// <summary>
+    /// 上限经验值
+    /// </summary>
+    public float maxExp;
+    /// <summary>
+    /// 当前经验值
+    /// </summary>
+    public float currentExp;
 }
 /// <summary>
 /// 玩家在游戏运行时的动态状态（不会污染资源）
 /// </summary>
+[Serializable]
 public class PlayerRuntimeStat
 {
     public int level;
@@ -63,6 +76,14 @@ public class PlayerRuntimeStat
     public float moveSpeed;
     public float pneuma;
     public float maxPneuma;
+    /// <summary>
+    /// 经验值限制
+    /// </summary>
+    public float maxExp;
+    /// <summary>
+    /// 当前经验值
+    /// </summary>
+    public float currentExp;
     public PlayerSkills skills = new PlayerSkills();
 
     public PlayerRuntimeStat(PlayerStatData baseData)
@@ -75,11 +96,14 @@ public class PlayerRuntimeStat
         moveSpeed = baseData.moveSpeed;
         pneuma = 0;
         maxPneuma = baseData.maxPneuma;
+        maxExp = baseData.maxExp;
+        currentExp = 0;          
     }
 }
 /// <summary>
 /// 玩家技能数据
 /// </summary>
+[Serializable]
 public class PlayerSkills
 {
     public List<SkillData> learnedSkills;                // 玩家已学的技能

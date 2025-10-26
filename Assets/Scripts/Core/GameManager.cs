@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -64,6 +65,7 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+        SubscribeEvents();
     }
 
     /// <summary>
@@ -73,7 +75,21 @@ public class GameManager : MonoBehaviour
     {
 
     }
-    
+    /// <summary>
+    /// 事件订阅
+    /// </summary>
+    void SubscribeEvents()
+    {
+        EventBus.Subscribe<GameEvent.PlayerLevelUpEvent>(OnPlayerLevelUp);
+    }
+    /// <summary>
+    /// 释放事件订阅
+    /// </summary>
+    private void OnApplicationQuit()
+    {
+        EventBus.Unsubscribe<GameEvent.PlayerLevelUpEvent>(OnPlayerLevelUp);
+    }
+
     #region 游戏状态管理
     public void StartGame()
     {
@@ -104,22 +120,25 @@ public class GameManager : MonoBehaviour
         CurrentState = GameState.Playing;
         //ui隐藏暂停菜单
     }
-
-    public void OnPlayerLevelUp()
-    {
-        /*Time.timeScale = 0;
-        if
-        CurrentState = GameState.LevelUp;
-        EventBus.Publish(new GameEvent.PlayerLevelUpEvent(_playerManager.RuntimeStat.level));*/
-
-        // 随机选3个未学技能,让玩家选择
-        //todo:显示升级UI
-        
-
-    }
     #endregion
 
-    
+    #region 事件处理
+    /// <summary>
+    /// 人物升级处理
+    /// </summary>
+    /// <param name="evt"></param>
+    private void OnPlayerLevelUp(GameEvent.PlayerLevelUpEvent evt)
+    {
+        //处理升级事件
+        Debug.Log("Player leveled up! Show level up UI.");
+        Time.timeScale = 0;
+        CurrentState = GameState.LevelUp;
+        // 随机选3个未学技能,让玩家选择
+        //todo:显示升级UI，学技能后ResumeGame
+
+    }
+
+    #endregion
     
     public GameState ReturnCurrentState()=> CurrentState;
 
