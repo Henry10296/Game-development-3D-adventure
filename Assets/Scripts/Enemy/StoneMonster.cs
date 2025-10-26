@@ -1,31 +1,42 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-// 通用状态接口
-public interface IEnemyState
-{
-    void Enter();
-    void Update();
-    void Exit();
-}
-
-// ==========================
-// 🪨 StoneMonster 主体脚本
-// ==========================
+/// <summary>
+/// 石头怪（StoneMonster）
+/// 使用 Animator 参数控制动画播放
+/// 实现 Idle → Walk → Fight 状态切换
+/// </summary>
 public class StoneMonster : MonoBehaviour
 {
-    [Header("状态切换距离")]
-    public float walkDistance = 10f;      // 玩家靠近到该距离进入 Walk 状态
-    public float fightDistance = 3f;      // 玩家靠近到该距离进入 Fight 状态
+    [Header("感应范围设置")]
+    public float walkDistance = 20f;      // 进入行走状态的距离
+    public float fightDistance = 10f;      // 进入攻击状态的距离
+    public UnityEngine.AI.NavMeshAgent agent;
+    [Header("引用")]
+    public Transform player;              // 玩家引用
+    public Animator animator;             // 怪物动画控制器
 
-    [Header("引用对象")]
-    public Transform player;              // 玩家位置
-    public Animator animator;             // 动画控制器
-
-    private StateMachine stateMachine;
+    private StateMachine stateMachine;    // 状态机实例
+    private Dictionary<StateID, IState> states = new Dictionary<StateID, IState>();
 
     private void Start()
     {
         stateMachine = new StateMachine();
+        
+
+        // 初始化各状态
+        states[StateID.Idle] = new StoneIdleState(this);
+        states[StateID.Walking] = new StoneWalkState(this);
+        states[StateID.Attacking] = new StoneFightState(this);
+        states[StateID.Die] = new StoneDieState(this);
+
+    // 注册状态到状态机
+        stateMachine.AddState(StateID.Idle, states[StateID.Idle]);
+        stateMachine.AddState(StateID.Walking, states[StateID.Walking]);
+        stateMachine.AddState(StateID.Attacking, states[StateID.Attacking]);
+
+        // 设置初始状态
+        stateMachine.ChangeState(states[StateID.Idle]);
     }
 
     private void Update()
@@ -34,33 +45,29 @@ public class StoneMonster : MonoBehaviour
 
         float distance = Vector3.Distance(transform.position, player.position);
 
+        // 根据距离切换状态
         if (distance <= fightDistance)
         {
-            stateMachine.ChangeState("Fight");
+            stateMachine.ChangeState(states[StateID.Attacking]);
         }
         else if (distance <= walkDistance)
         {
-            stateMachine.ChangeState("Walk");
+            stateMachine.ChangeState(states[StateID.Walking]);
         }
         else
         {
-            stateMachine.ChangeState("Idle");
+            stateMachine.ChangeState(states[StateID.Idle]);
         }
     }
-
-    public void PlayAnimation(string animName)
-    {
-        if (animator != null)
-        {
-            animator.Play(animName);
-        }
-    }
+ 
 }
 
-// ==========================
-// 🪨 Idle 状态
-// ==========================
-public class StoneIdleState : IEnemyState
+#region ==== 各个状态实现 ====
+
+/// <summary>
+/// Idle 状态
+/// </summary>
+public class StoneIdleState : IState
 {
     private StoneMonster monster;
 
@@ -71,87 +78,139 @@ public class StoneIdleState : IEnemyState
 
     public void Enter()
     {
-        monster.PlayAnimation("Idle");
+        monster.animator.SetBool("isIdle", true);
     }
 
-    public void Update()
+    public void Execute()
     {
-        // Idle 状态下可加入轻微抖动或待机动作
+        // Idle 状态下不执行移动逻辑
     }
 
     public void Exit()
     {
-        // 离开 Idle 状态时可添加清理逻辑
+        monster.animator.SetBool("isIdle", false);
     }
 }
 
-// ==========================
-// 🚶 Walk 状态
-// ==========================
-public class StoneWalkState : IEnemyState
+/// <summary>
+/// Walk 状态
+/// </summary>
+public class StoneWalkState : IState
 {
     private StoneMonster monster;
-    private float speed = 2f;
+    
 
     public StoneWalkState(StoneMonster monster)
     {
         this.monster = monster;
+        monster.agent = monster.GetComponent<UnityEngine.AI.NavMeshAgent>(); // 获取 NavMeshAgent
     }
 
     public void Enter()
     {
-        monster.PlayAnimation("Walk");
+        // 设置动画状态
+        monster.animator.SetBool("isWalk", true);
+
+        if (monster.agent != null)
+        {
+            monster.agent.isStopped = false;
+            monster.agent.speed = 5f; // 你可以根据怪物类型自定义
+        }
     }
 
-    public void Update()
+    public void Execute()
     {
-        if (monster.player == null) return;
+        if (monster.player == null || monster.agent == null)
+            return;
 
-        Vector3 dir = (monster.player.position - monster.transform.position).normalized;
-        monster.transform.position += dir * speed * Time.deltaTime;
-        monster.transform.LookAt(monster.player);
+        // 设置目标位置为玩家当前位置
+        monster.agent.SetDestination(monster.player.position);
+
+        // 保持朝向玩家方向（若需要）
+        Vector3 lookDir = monster.player.position - monster.transform.position;
+        lookDir.y = 0; // 避免垂直旋转
+        if (lookDir.sqrMagnitude > 0.1f)
+            monster.transform.rotation = Quaternion.Slerp(monster.transform.rotation, Quaternion.LookRotation(lookDir), 5f * Time.deltaTime);
+
+        // 如果距离足够近就停止移动
+        if (monster.agent.remainingDistance <= monster.agent.stoppingDistance)
+            monster.agent.isStopped = true;
+        else
+            monster.agent.isStopped = false;
     }
 
     public void Exit()
     {
-        // 离开 Walk 状态
+        if (monster.agent != null)
+            monster.agent.isStopped = true;
+
+        monster.animator.SetBool("isWalk", false);
     }
 }
 
-// ==========================
-// ⚔️ Fight 状态
-// ==========================
-public class StoneFightState : IEnemyState
+/// <summary>
+/// Fight 状态
+/// </summary>
+public class StoneFightState : IState
 {
     private StoneMonster monster;
-    private float attackCooldown = 2f;
-    private float timer;
 
     public StoneFightState(StoneMonster monster)
+    {
+        this.monster = monster;
+        monster.agent = monster.GetComponent<UnityEngine.AI.NavMeshAgent>(); // 获取 NavMeshAgent
+    }
+
+    public void Enter()
+    {
+        monster.animator.SetBool("isFight", true);
+        
+        monster.agent.SetDestination(monster.transform.position);
+    }
+
+    public void Execute()
+    {
+        if (monster.player == null) return;
+
+        Vector3 lookDir = monster.player.position - monster.transform.position;
+        lookDir.y = 0; // 避免垂直旋转
+        if (lookDir.sqrMagnitude > 0.1f)
+            monster.transform.rotation = Quaternion.Slerp(monster.transform.rotation, Quaternion.LookRotation(lookDir), 5f * Time.deltaTime);
+        
+    }
+
+    public void Exit()
+    {
+        // 离开攻击状态
+        monster.animator.SetBool("isFight", false);
+    }
+}
+
+
+public class StoneDieState : IState
+{
+    private StoneMonster monster;
+ 
+
+    public StoneDieState(StoneMonster monster)
     {
         this.monster = monster;
     }
 
     public void Enter()
     {
-        monster.PlayAnimation("Fight");
-        timer = 0f;
+        monster.animator.SetBool("isDie", true);
     }
 
-    public void Update()
+    public void Execute()
     {
-        timer += Time.deltaTime;
-        if (timer >= attackCooldown)
-        {
-            monster.PlayAnimation("Fight"); // 播放攻击动画
-            timer = 0f;
-        }
-
-        monster.transform.LookAt(monster.player);
+        
     }
 
     public void Exit()
     {
-        // 离开 Fight 状态
+        // 离开攻击状态
     }
 }
+
+#endregion
