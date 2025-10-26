@@ -1,8 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
-
+[System.Serializable]
 public class SaveData 
 {
+    /// <summary>
+    /// 储存人物的运行
+    /// </summary>
+    public PlayerSaveData playerData;
 }
 [System.Serializable]
 public class PlayerSaveData

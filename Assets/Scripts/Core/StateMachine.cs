@@ -1,15 +1,19 @@
+using System.Collections.Generic;
 using UnityEngine;
-
-public enum StateName
+public enum StateID
 {
-    idle=0,
-    walk=1,
-    fight=2,
+    Idle,//空闲
+    Walking,//行走
+    Running,//奔跑
+    Jumping,//跳跃
+    Attacking//攻击
+    
 }
 public class StateMachine 
 {
     private IState currentState;//当前状态
-    public StateName stateName;
+    public StateID CurrentStateID { get; private set; }//当前状态ID
+    public Dictionary<IState, StateID> StatesDictionary = new Dictionary<IState, StateID>();//状态字典
     public void ChangeState(IState newState)
     {
         if (currentState != null)
@@ -26,10 +30,14 @@ public class StateMachine
             currentState.Execute();
         }
     }
-
-    public void AddState(StateName stateName, StoneIdleState p1)
+    /// <summary>
+    /// 根据状态ID添加状态和动画
+    /// </summary>
+    /// <param name="stateID"></param>
+    /// <param name="state"></param>
+    public void AddState(StateID stateID, IState state)
     {
-        throw new System.NotImplementedException();
+        StatesDictionary.Add(state, stateID);
     }
 }
 public interface IState//状态
