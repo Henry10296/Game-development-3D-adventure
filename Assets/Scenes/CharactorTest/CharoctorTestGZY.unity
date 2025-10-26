@@ -539,6 +539,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   walkSpeed: 2
   runSpeed: 4
+  gravity: -9.8
+  cameraTransform: {fileID: 989746991}
 --- !u!114 &1173565708
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,14 +1,17 @@
 using UnityEngine;
 
 [RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {
+    [Header("Movement Settings")]
     public float walkSpeed = 2f;   // 行走速度
     public float runSpeed = 4f;    // 奔跑速度
+    public float gravity = -9.8f;
+    public Transform cameraTransform; // 主摄像机（拖入）
+
     private Animator animator;
     private CharacterController controller;
-
-    private float gravity = -9.8f;
     private Vector3 velocity;
     private bool isGrounded;
 
@@ -26,43 +29,55 @@ public class PlayerController : MonoBehaviour
 
     void HandleMovement()
     {
-        // 是否在地面
+        // 地面检测
         isGrounded = controller.isGrounded;
         if (isGrounded && velocity.y < 0)
             velocity.y = -2f;
 
-        // 方向输入
+        // 获取输入方向
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
+        Vector3 move = new Vector3(horizontal, 0, vertical);
 
-        Vector3 move = transform.right * horizontal + transform.forward * vertical;
-        bool isMoving = move.magnitude > 0.1f;
+        if (move.magnitude >= 0.1f)
+        {
+            // 计算与摄像机方向对齐的角度
+            float targetAngle = Mathf.Atan2(move.x, move.z) * Mathf.Rad2Deg + cameraTransform.eulerAngles.y;
+            Vector3 moveDir = Quaternion.Euler(0, targetAngle, 0) * Vector3.forward;
 
-        // 是否按下 Shift（奔跑）
-        bool isRunning = Input.GetKey(KeyCode.LeftShift) && isMoving;
-        float currentSpeed = isRunning ? runSpeed : (isMoving ? walkSpeed : 0);
+            // 转向角色
+            transform.rotation = Quaternion.Euler(0, targetAngle, 0);
 
-        // 移动角色（如果动画带 Root Motion 可关闭此部分）
-        controller.Move(move * currentSpeed * Time.deltaTime);
+            // 是否按住Shift（跑步）
+            bool isRunning = Input.GetKey(KeyCode.LeftShift);
+            float currentSpeed = isRunning ? runSpeed : walkSpeed;
 
-        // 应用重力
+            // 实际移动
+            controller.Move(moveDir.normalized * currentSpeed * Time.deltaTime);
+
+            // 设置动画速度参数
+            animator.SetFloat("Speed", isRunning ? 1f : 0.5f, 0.1f, Time.deltaTime);
+        }
+        else
+        {
+            // 不移动时速度为0
+            animator.SetFloat("Speed", 0f, 0.1f, Time.deltaTime);
+        }
+
+        // 重力处理
         velocity.y += gravity * Time.deltaTime;
         controller.Move(velocity * Time.deltaTime);
-
-        // 更新动画参数
-        float animSpeed = isRunning ? 1f : (isMoving ? 0.5f : 0f);
-        animator.SetFloat("Speed", animSpeed, 0.1f, Time.deltaTime);
     }
 
     void HandleActions()
     {
-        // 跳跃
+        // 跳跃动画
         if (Input.GetKeyDown(KeyCode.Space))
         {
             animator.SetTrigger("Jump");
         }
 
-        // 攻击（改为Bool控制）
+        // 攻击动画（Bool 控制）
         if (Input.GetMouseButtonDown(0))
         {
             animator.SetBool("Attack", true);
@@ -71,14 +86,5 @@ public class PlayerController : MonoBehaviour
         {
             animator.SetBool("Attack", false);
         }
-
-        // 模拟重力（防止飘）
-        if (!controller.isGrounded)
-            velocity.y += gravity * Time.deltaTime;
-        else
-            velocity.y = -2f;
-
-        controller.Move(velocity * Time.deltaTime);
     }
-
 }
