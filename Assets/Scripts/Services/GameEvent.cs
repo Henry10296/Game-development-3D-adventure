@@ -36,6 +36,20 @@ public struct PlayerLevelUpEvent : IGameEvent
         NewLevel = newLevel;
     }
 }
+/// <summary>
+/// 玩家蓄气值改变
+/// </summary>
+public struct PlayerPneumaChangedEvent : IGameEvent
+{
+    public float CurrentPneuma;
+    public float MaxPneuma;
+
+    public PlayerPneumaChangedEvent(float currentPneuma, float maxPneuma)
+    {
+        CurrentPneuma = currentPneuma;
+        MaxPneuma = maxPneuma;
+    }
+}
 
 #endregion
     
@@ -71,7 +85,21 @@ public struct OnGameResumedEvent : IGameEvent
 {
     
 }
+/// <summary>
+/// UI关闭
+/// </summary>
+public struct OnUIClosed : IGameEvent
+{
+    
+}
 
+/// <summary>
+/// 升级界面
+/// </summary>
+public struct OnLevelUpUIOpenedEvent : IGameEvent
+{
+    
+}
 
 #endregion
 
