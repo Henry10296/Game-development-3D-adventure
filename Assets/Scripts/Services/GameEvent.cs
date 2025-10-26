@@ -30,10 +30,12 @@ public struct PlayerHealthChangedEvent : IGameEvent
 public struct PlayerLevelUpEvent : IGameEvent
 {
     public int NewLevel;
+    public int PreviousLevel;
 
-    public PlayerLevelUpEvent(int newLevel)
+    public PlayerLevelUpEvent(int newLevel, int previousLevel)
     {
         NewLevel = newLevel;
+        PreviousLevel = previousLevel;
     }
 }
 /// <summary>

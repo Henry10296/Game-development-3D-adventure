@@ -1,21 +1,48 @@
+using System;
 using UnityEngine;
 
 public class PlayerManager : MonoBehaviour
 {
     [SerializeField] private PlayerStat statConfig;  // 绑定 ScriptableObject 配置
-    private PlayerRuntimeStat _runtimeStat;           // 运行时实例
-
+    [SerializeField]private PlayerRuntimeStat _runtimeStat;           // 运行时实例
+    public PlayerManager Instance { get; private set; }
+    
     private void Awake()
     {
-        // 从配置拷贝一份运行时数据
+        // 初始化运行时数据
+        if(Instance==null)
+            Instance=this;
+        Init();
+        
+    }
+    
+    public void LevelUp()
+    {
+        _runtimeStat.level += 1;
        
     }
 
-    private void Update()
+    void Init()
     {
-        // 示例：每帧减少蓄气
-        _runtimeStat.pneuma = Mathf.Max(0, _runtimeStat.pneuma - Time.deltaTime * 2);
-    }
+        _runtimeStat.pneuma = statConfig.PlayerStatData.pneuma;
+        _runtimeStat.maxHealth= statConfig.PlayerStatData.maxHealth;
+        _runtimeStat.currentHealth = statConfig.PlayerStatData.maxHealth;
+        _runtimeStat.level= statConfig.PlayerStatData.level;
+        _runtimeStat.defense= statConfig.PlayerStatData.defense;
+        _runtimeStat.attack= statConfig.PlayerStatData.attack;
 
+    }
+    /// <summary>
+    /// 是否升级
+    /// </summary>
+    /// <returns></returns>
+    /*public bool isLevelUp()
+    {
+        if () 
+        { 
+            return true;
+        }
+        return false;
+    }*/
     public PlayerRuntimeStat RuntimeStat => _runtimeStat;
 }
