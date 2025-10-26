@@ -6,8 +6,7 @@ public enum StateID
     Walking,//行走
     Running,//奔跑
     Jumping,//跳跃
-    Attacking,//攻击
-    Die
+    Attacking//攻击
     
 }
 public class StateMachine 
