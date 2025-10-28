@@ -5,10 +5,13 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour
 {
     [Header("Movement Settings")]
-    public float walkSpeed = 2f;   // 行走速度
-    public float runSpeed = 4f;    // 奔跑速度
+    public float walkSpeed = 2f;        // 行走速度
+    public float runSpeed = 4f;         // 奔跑速度
     public float gravity = -9.8f;
-    public Transform cameraTransform; // 主摄像机（拖入）
+    public float rotationSpeed = 720f;  // 角色平滑旋转速度（角度/秒）
+
+    [Header("Camera Reference")]
+    public Transform cameraTransform;   // 主摄像机（拖入）
 
     private Animator animator;
     private CharacterController controller;
@@ -34,33 +37,35 @@ public class PlayerController : MonoBehaviour
         if (isGrounded && velocity.y < 0)
             velocity.y = -2f;
 
-        // 获取输入方向
+        // 获取输入
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
-        Vector3 move = new Vector3(horizontal, 0, vertical);
+        Vector3 moveInput = new Vector3(horizontal, 0, vertical).normalized;
 
-        if (move.magnitude >= 0.1f)
+        if (moveInput.magnitude >= 0.1f)
         {
-            // 计算与摄像机方向对齐的角度
-            float targetAngle = Mathf.Atan2(move.x, move.z) * Mathf.Rad2Deg + cameraTransform.eulerAngles.y;
-            Vector3 moveDir = Quaternion.Euler(0, targetAngle, 0) * Vector3.forward;
+            // 计算与摄像机方向对齐的目标旋转角度
+            float targetAngle = Mathf.Atan2(moveInput.x, moveInput.z) * Mathf.Rad2Deg + cameraTransform.eulerAngles.y;
+            float smoothedAngle = Mathf.LerpAngle(transform.eulerAngles.y, targetAngle, rotationSpeed * Time.deltaTime / 360f);
 
-            // 转向角色
-            transform.rotation = Quaternion.Euler(0, targetAngle, 0);
+            // 应用平滑旋转
+            transform.rotation = Quaternion.Euler(0f, smoothedAngle, 0f);
 
-            // 是否按住Shift（跑步）
+            // 计算移动方向
+            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+
+            // 判断是否按住Shift（跑步）
             bool isRunning = Input.GetKey(KeyCode.LeftShift);
             float currentSpeed = isRunning ? runSpeed : walkSpeed;
 
             // 实际移动
             controller.Move(moveDir.normalized * currentSpeed * Time.deltaTime);
 
-            // 设置动画速度参数
+            // 动画参数
             animator.SetFloat("Speed", isRunning ? 1f : 0.5f, 0.1f, Time.deltaTime);
         }
         else
         {
-            // 不移动时速度为0
             animator.SetFloat("Speed", 0f, 0.1f, Time.deltaTime);
         }
 
