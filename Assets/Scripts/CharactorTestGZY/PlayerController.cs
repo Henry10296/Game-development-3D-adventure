@@ -57,11 +57,14 @@ public class PlayController : MonoBehaviour
 
         anim.SetFloat("Speed", targetBlend, 0.1f, Time.deltaTime);
 
-        // ✅ 新增攻击逻辑
+        // ✅ 攻击逻辑（随机播放）
         if (Input.GetMouseButtonDown(0))
         {
-            anim.SetTrigger("Attack");
+            int randomAttack = Random.Range(0, 2); // 0 或 1
+            anim.SetInteger("AttackIndex", randomAttack);
+            anim.SetTrigger("Attack"); // 触发攻击
         }
+
 
         // ✅ 跳跃逻辑
         if (Input.GetKeyDown(KeyCode.Space))
