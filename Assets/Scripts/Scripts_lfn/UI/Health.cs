@@ -52,6 +52,8 @@ public class Health : MonoBehaviour
         float before = CurrentHealth;
         CurrentHealth = Mathf.Clamp(CurrentHealth - amount, 0f, maxHealth);
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth, CurrentHealth - before);
+    
+        // 触发死亡事件
         if (IsDead) OnDied?.Invoke();
     }
 
