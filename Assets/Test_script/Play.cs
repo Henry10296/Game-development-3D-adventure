@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public class Play : MonoBehaviour
 {
     public static Play instance;
@@ -14,10 +13,14 @@ public class Play : MonoBehaviour
     int jumpCount = 0; // 当前跳跃次数
     int maxJumpCount = 2; // 允许两次跳跃
 
+    // 新增：攻击状态
+    private bool isAttacking = false;
+
     private void Awake()
     {
         instance = this;
     }
+
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -56,6 +59,16 @@ public class Play : MonoBehaviour
         }
 
         anim.SetFloat("Speed", targetBlend, 0.1f, Time.deltaTime);
+
+        // ✅ 新增攻击逻辑
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (!isAttacking)  // 确保不在攻击过程中重复攻击
+            {
+                isAttacking = true;
+                anim.SetTrigger("Attack");
+            }
+        }
 
         // ✅ 跳跃逻辑
         if (Input.GetKeyDown(KeyCode.Space))
@@ -102,8 +115,20 @@ public class Play : MonoBehaviour
         }
     }
 
+    // 结束攻击时重置攻击状态
+    public void ResetAttack()
+    {
+        isAttacking = false;
+    }
+
     public void SetControl(bool hasControl)
     {
         CC.enabled = hasControl;
+    }
+
+    // 获取攻击状态
+    public bool IsAttacking()
+    {
+        return isAttacking;
     }
 }
