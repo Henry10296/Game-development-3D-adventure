@@ -1,4 +1,5 @@
 using UnityEngine;
+
 public class Play : MonoBehaviour
 {
     public static Play instance;
@@ -9,12 +10,14 @@ public class Play : MonoBehaviour
     CharacterController CC;
 
     [SerializeField] float fallingSpeed;
-    [SerializeField] float jumpForce = 5f; // 起跳力度
-    int jumpCount = 0; // 当前跳跃次数
-    int maxJumpCount = 2; // 允许两次跳跃
+    [SerializeField] float jumpForce = 5f;
+    int jumpCount = 0;
+    int maxJumpCount = 2;
 
-    // 新增：攻击状态
     private bool isAttacking = false;
+
+    // ✅ 引用剑的碰撞脚本
+    [SerializeField] private SwordColliderScript swordCollider;
 
     private void Awake()
     {
@@ -60,13 +63,17 @@ public class Play : MonoBehaviour
 
         anim.SetFloat("Speed", targetBlend, 0.1f, Time.deltaTime);
 
-        // ✅ 新增攻击逻辑
+        // ✅ 攻击逻辑
         if (Input.GetMouseButtonDown(0))
         {
-            if (!isAttacking)  // 确保不在攻击过程中重复攻击
+            if (!isAttacking)
             {
                 isAttacking = true;
                 anim.SetTrigger("Attack");
+
+                // ✅ 攻击开始时启用伤害检测
+                if (swordCollider != null)
+                    swordCollider.EnableDamageDetection(true);
             }
         }
 
@@ -75,25 +82,22 @@ public class Play : MonoBehaviour
         {
             if (CC.isGrounded)
             {
-                // 第一次跳跃
                 jumpCount = 1;
                 fallingSpeed = jumpForce;
                 anim.SetTrigger("Jump");
             }
             else if (jumpCount < maxJumpCount)
             {
-                // 二段跳
                 jumpCount++;
                 fallingSpeed = jumpForce;
                 anim.SetTrigger("DoubleJump");
             }
         }
 
-        // ✅ 重力与落地检测
         if (CC.isGrounded && fallingSpeed < 0)
         {
             fallingSpeed = -1f;
-            jumpCount = 0; // 落地后重置跳跃次数
+            jumpCount = 0;
         }
         else
         {
@@ -115,10 +119,14 @@ public class Play : MonoBehaviour
         }
     }
 
-    // 结束攻击时重置攻击状态
+    // ✅ 动画事件调用（在动画最后一帧添加事件）
     public void ResetAttack()
     {
         isAttacking = false;
+
+        // ✅ 攻击结束时关闭伤害检测
+        if (swordCollider != null)
+            swordCollider.EnableDamageDetection(false);
     }
 
     public void SetControl(bool hasControl)
@@ -126,7 +134,6 @@ public class Play : MonoBehaviour
         CC.enabled = hasControl;
     }
 
-    // 获取攻击状态
     public bool IsAttacking()
     {
         return isAttacking;

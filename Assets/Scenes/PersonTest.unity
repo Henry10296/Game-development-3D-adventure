@@ -2434,6 +2434,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 158.25023
       objectReference: {fileID: 0}
+    - target: {fileID: 5828721468503093965, guid: ce63efc3578be45a09e1e9e8635dc239, type: 3}
+      propertyPath: BarrierLayer.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7297659661205493570, guid: ce63efc3578be45a09e1e9e8635dc239, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 89.687836
