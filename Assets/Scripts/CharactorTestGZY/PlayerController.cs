@@ -1,8 +1,8 @@
 ﻿using UnityEngine;
 
-public class PlayController : MonoBehaviour
+public class PlayerController : MonoBehaviour
 {
-    public static PlayController instance;
+    public static PlayerController instance;
     public float movementSpeed = 3f;
     Quaternion requiredRotation;
     public float rotationSpeed = 450f;
