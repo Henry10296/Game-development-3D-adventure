@@ -18,10 +18,11 @@ public class HandColliderScript : MonoBehaviour
     {
         if (canDealDamage && other.CompareTag("Player"))
         {
+            Debug.Log(other.name);
             Health playerHealth = other.GetComponent<Health>();
             if (playerHealth != null)
             {
-                
+                Debug.Log(playerHealth);
                 // 扣除血量
                 playerHealth.TakeDamage(damageAmount);
             }
