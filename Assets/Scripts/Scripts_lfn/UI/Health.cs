@@ -21,6 +21,7 @@ public class Health : MonoBehaviour
         CurrentHealth = maxHealth;
     }
 
+    //♿ Model：在 Health 里“发布领域事件”
     public void SetMaxHealth(float newMax, bool keepRatio = true)
     {
         newMax = Mathf.Max(1f, newMax);
@@ -36,14 +37,7 @@ public class Health : MonoBehaviour
             CurrentHealth = Mathf.Clamp(CurrentHealth, 0f, maxHealth);
         }
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth, 0f);
-    }
-
-    public void Heal(float amount)
-    {
-        if (IsDead || amount <= 0f) return;
-        float before = CurrentHealth;
-        CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 0f, maxHealth);
-        OnHealthChanged?.Invoke(CurrentHealth, maxHealth, CurrentHealth - before);
+        EventBus.Publish(new GameEvent.PlayerHealthChangedEvent(CurrentHealth, MaxHealth));
     }
 
     public void TakeDamage(float amount)
@@ -52,8 +46,19 @@ public class Health : MonoBehaviour
         float before = CurrentHealth;
         CurrentHealth = Mathf.Clamp(CurrentHealth - amount, 0f, maxHealth);
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth, CurrentHealth - before);
+        EventBus.Publish(new GameEvent.PlayerHealthChangedEvent(CurrentHealth, MaxHealth));
         if (IsDead) OnDied?.Invoke();
     }
+
+    public void Heal(float amount)
+    {
+        if (IsDead || amount <= 0f) return;
+        float before = CurrentHealth;
+        CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 0f, maxHealth);
+        OnHealthChanged?.Invoke(CurrentHealth, maxHealth, CurrentHealth - before);
+        EventBus.Publish(new GameEvent.PlayerHealthChangedEvent(CurrentHealth, MaxHealth));
+    }
+
 
     public void Kill()
     {
@@ -61,6 +66,7 @@ public class Health : MonoBehaviour
         float before = CurrentHealth;
         CurrentHealth = 0f;
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth, CurrentHealth - before);
+        EventBus.Publish(new GameEvent.PlayerHealthChangedEvent(CurrentHealth, MaxHealth));
         OnDied?.Invoke();
     }
 
