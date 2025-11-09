@@ -58,6 +58,8 @@ public class StoneMonster : MonoBehaviour
             stateMachine.ChangeState(states[StateID.Idle]);
         }
     }
+    
+   
  
 }
 
@@ -154,6 +156,8 @@ public class StoneFightState : IState
 {
     private StoneMonster monster;
     private UnityEngine.AI.NavMeshAgent agent;
+    private HandColliderScript handColliderScript;
+
     public StoneFightState(StoneMonster monster)
     {
         this.monster = monster;
@@ -164,6 +168,32 @@ public class StoneFightState : IState
     {
         monster.animator.SetBool("isFight", true);
         agent.SetDestination(monster.transform.position);
+
+        // 获取 HandCollider 物体上的 Collider
+        Collider[] colliders = monster.GetComponentsInChildren<Collider>();
+        
+        foreach (var collider in colliders)
+        {
+            if (collider.gameObject.name == "HandCollider") // 判断是否是目标物体
+            {
+                // 获取 HandColliderScript 组件
+                handColliderScript = collider.GetComponent<HandColliderScript>();
+                if (handColliderScript != null)
+                {
+                    handColliderScript.EnableDamageDetection(true); // 开启伤害检测
+                }
+                else
+                {
+                    Debug.LogError("HandCollider 上未找到 HandColliderScript 脚本！");
+                }
+                break; // 找到之后退出循环
+            }
+        }
+
+        if (handColliderScript == null)
+        {
+            Debug.LogError("未找到 HandCollider 或 HandColliderScript 脚本！");
+        }
     }
 
     public void Execute()
@@ -174,12 +204,14 @@ public class StoneFightState : IState
         lookDir.y = 0; // 避免垂直旋转
         if (lookDir.sqrMagnitude > 0.1f)
             monster.transform.rotation = Quaternion.Slerp(monster.transform.rotation, Quaternion.LookRotation(lookDir), 5f * Time.deltaTime);
-        
     }
 
     public void Exit()
     {
-        // 离开攻击状态
+        if (handColliderScript != null)
+        {
+            handColliderScript.EnableDamageDetection(false); // 退出战斗时禁用伤害检测
+        }
         monster.animator.SetBool("isFight", false);
     }
 }
@@ -209,5 +241,7 @@ public class StoneDieState : IState
         // 离开攻击状态
     }
 }
+
+
 
 #endregion
