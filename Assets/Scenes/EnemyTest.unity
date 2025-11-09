@@ -789,6 +789,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5828721468503093965, guid: ce63efc3578be45a09e1e9e8635dc239, type: 3}
+      propertyPath: BarrierLayer.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7874062925709067593, guid: ce63efc3578be45a09e1e9e8635dc239, type: 3}
       propertyPath: m_Name
       value: 9CG_Sword

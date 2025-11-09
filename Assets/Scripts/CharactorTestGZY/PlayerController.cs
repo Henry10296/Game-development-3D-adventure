@@ -1,115 +1,95 @@
 ﻿using UnityEngine;
 
-public class PlayController : MonoBehaviour
+[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(CharacterController))]
+public class PlayerController : MonoBehaviour
 {
-    public static PlayController instance;
-    public float movementSpeed = 3f;
-    Quaternion requiredRotation;
-    public float rotationSpeed = 450f;
-    Animator anim;
-    CharacterController CC;
+    [Header("Movement Settings")]
+    public float walkSpeed = 2f;        // �����ٶ�
+    public float runSpeed = 4f;         // �����ٶ�
+    public float gravity = -9.8f;
+    public float rotationSpeed = 720f;  // ��ɫƽ����ת�ٶȣ��Ƕ�/�룩
 
-    [SerializeField] float fallingSpeed;
-    [SerializeField] float jumpForce = 5f; // 起跳力度
-    int jumpCount = 0; // 当前跳跃次数
-    int maxJumpCount = 2; // 允许两次跳跃
+    [Header("Camera Reference")]
+    public Transform cameraTransform;   // ������������룩
 
-    private void Awake()
-    {
-        instance = this;
-    }
+    private Animator animator;
+    private CharacterController controller;
+    private Vector3 velocity;
+    private bool isGrounded;
+
     void Start()
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        CC = GetComponent<CharacterController>();
-        anim = GetComponent<Animator>();
+        animator = GetComponent<Animator>();
+        controller = GetComponent<CharacterController>();
     }
 
     void Update()
     {
-        float horizontal = Input.GetAxis("Horizontal");
-        float vertical = Input.GetAxis("Vertical");
-
-        Vector3 camForward = Camera.main.transform.forward;
-        camForward.y = 0;
-        camForward.Normalize();
-        Vector3 camRight = Camera.main.transform.right;
-        camRight.y = 0;
-        camRight.Normalize();
-
-        Vector3 MovementDirection = (camForward * vertical) + (camRight * horizontal);
-        float movementAmount = Mathf.Clamp01(MovementDirection.magnitude);
-
-        bool isRunning = Input.GetKey(KeyCode.LeftShift);
-        float currentSpeed;
-        float targetBlend;
-
-        if (isRunning)
-        {
-            currentSpeed = movementSpeed * 2;
-            targetBlend = movementAmount * 1f;
-        }
-        else
-        {
-            currentSpeed = movementSpeed;
-            targetBlend = movementAmount * 0.7f;
-        }
-
-        anim.SetFloat("Speed", targetBlend, 0.1f, Time.deltaTime);
-
-        // ✅ 新增攻击逻辑
-        if (Input.GetMouseButtonDown(0))
-        {
-            anim.SetTrigger("Attack");
-        }
-
-        // ✅ 跳跃逻辑
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            if (CC.isGrounded)
-            {
-                // 第一次跳跃
-                jumpCount = 1;
-                fallingSpeed = jumpForce;
-                anim.SetTrigger("Jump");
-            }
-            else if (jumpCount < maxJumpCount)
-            {
-                // 二段跳
-                jumpCount++;
-                fallingSpeed = jumpForce;
-                anim.SetTrigger("DoubleJump");
-            }
-        }
-
-        // ✅ 重力与落地检测
-        if (CC.isGrounded && fallingSpeed < 0)
-        {
-            fallingSpeed = -1f;
-            jumpCount = 0; // 落地后重置跳跃次数
-        }
-        else
-        {
-            fallingSpeed += (Physics.gravity.y * Time.deltaTime);
-        }
-
-        Vector3 finalMove = MovementDirection.normalized * currentSpeed;
-        finalMove.y = fallingSpeed;
-
-        if (CC.enabled)
-        {
-            CC.Move(finalMove * Time.deltaTime);
-        }
-
-        if (movementAmount > 0.01f)
-        {
-            Quaternion lookRotation = Quaternion.LookRotation(MovementDirection);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, lookRotation, rotationSpeed * Time.deltaTime);
-        }
+        HandleMovement();
+        HandleActions();
     }
 
-    public void SetControl(bool hasControl)
+    void HandleMovement()
     {
-        CC.enabled = hasControl;
+        // ������
+        isGrounded = controller.isGrounded;
+        if (isGrounded && velocity.y < 0)
+            velocity.y = -2f;
+
+        // ��ȡ����
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+        Vector3 moveInput = new Vector3(horizontal, 0, vertical).normalized;
+
+        if (moveInput.magnitude >= 0.1f)
+        {
+            // �������������������Ŀ����ת�Ƕ�
+            float targetAngle = Mathf.Atan2(moveInput.x, moveInput.z) * Mathf.Rad2Deg + cameraTransform.eulerAngles.y;
+            float smoothedAngle = Mathf.LerpAngle(transform.eulerAngles.y, targetAngle, rotationSpeed * Time.deltaTime / 360f);
+
+            // Ӧ��ƽ����ת
+            transform.rotation = Quaternion.Euler(0f, smoothedAngle, 0f);
+
+            // �����ƶ�����
+            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+
+            // �ж��Ƿ�סShift���ܲ���
+            bool isRunning = Input.GetKey(KeyCode.LeftShift);
+            float currentSpeed = isRunning ? runSpeed : walkSpeed;
+
+            // ʵ���ƶ�
+            controller.Move(moveDir.normalized * currentSpeed * Time.deltaTime);
+
+            // ��������
+            animator.SetFloat("Speed", isRunning ? 1f : 0.5f, 0.1f, Time.deltaTime);
+        }
+        else
+        {
+            animator.SetFloat("Speed", 0f, 0.1f, Time.deltaTime);
+        }
+
+        // ��������
+        velocity.y += gravity * Time.deltaTime;
+        controller.Move(velocity * Time.deltaTime);
+    }
+
+    void HandleActions()
+    {
+        // ��Ծ����
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            animator.SetTrigger("Jump");
+        }
+
+        // ����������Bool ���ƣ�
+        if (Input.GetMouseButtonDown(0))
+        {
+            animator.SetBool("Attack", true);
+        }
+        else if (Input.GetMouseButtonUp(0))
+        {
+            animator.SetBool("Attack", false);
+        }
     }
 }

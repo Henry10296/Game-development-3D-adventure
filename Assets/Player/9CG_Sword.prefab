@@ -2225,7 +2225,7 @@ MonoBehaviour:
   rayLength: 2
   BarrierLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 0
   HeightRayLength: 6
 --- !u!114 &7440795675595292111
 MonoBehaviour:
