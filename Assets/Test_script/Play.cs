@@ -14,6 +14,10 @@ public class Play : MonoBehaviour
     int jumpCount = 0; // 当前跳跃次数
     int maxJumpCount = 2; // 允许两次跳跃
 
+    private void Awake()
+    {
+        instance = this;
+    }
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
@@ -96,5 +100,10 @@ public class Play : MonoBehaviour
             Quaternion lookRotation = Quaternion.LookRotation(MovementDirection);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, lookRotation, rotationSpeed * Time.deltaTime);
         }
+    }
+
+    public void SetControl(bool hasControl)
+    {
+        CC.enabled = hasControl;
     }
 }
