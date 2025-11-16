@@ -262,7 +262,7 @@ public class StoneDieState : IState
         monster.animator.SetTrigger("isDie");
 
         // 可选：几秒后销毁尸体
-         Object.Destroy(monster.gameObject, 5f);
+         Object.Destroy(monster.gameObject, 2f);
     }
 
     public void Execute()
