@@ -11,7 +11,7 @@ namespace Presentation
     MenuPanel,
     
     }
-    public class UIPanel 
+    public class UIPanel : MonoBehaviour
     {
         
     }
