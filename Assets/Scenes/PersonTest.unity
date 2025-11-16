@@ -2634,6 +2634,9 @@ MonoBehaviour:
   rotationSpeed: 450
   fallingSpeed: 0
   jumpForce: 5
+  holdThreshold: 2
+  comboThreshold: 3
+  comboTimeWindow: 0.8
   swordCollider: {fileID: 643127119117034236}
 --- !u!1 &694135166355713752
 GameObject:
