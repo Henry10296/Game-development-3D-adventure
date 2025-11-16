@@ -7,6 +7,12 @@ TagManager:
   - Enemy
   - Wall
   - Ground
+  - Pole
+  - Reach
+  - Vault
+  - Slide
+  - Deep Jump
+  - Animal
   layers:
   - Default
   - TransparentFX
@@ -16,9 +22,9 @@ TagManager:
   - UI
   - 
   - 
-  - 
-  - 
-  - 
+  - Ledge
+  - Wall
+  - Player
   - 
   - 
   - 
