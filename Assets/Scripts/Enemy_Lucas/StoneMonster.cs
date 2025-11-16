@@ -85,9 +85,6 @@ public class StoneMonster : MonoBehaviour
 }
 #region ==== 各个状态实现 ====
 
-/// <summary>
-/// Idle 状态
-/// </summary>
 public class StoneIdleState : IState
 {
     private StoneMonster monster;
@@ -113,9 +110,6 @@ public class StoneIdleState : IState
     }
 }
 
-/// <summary>
-/// Walk 状态
-/// </summary>
 public class StoneWalkState : IState
 {
     private StoneMonster monster;
@@ -169,9 +163,6 @@ public class StoneWalkState : IState
     }
 }
 
-/// <summary>
-/// Fight 状态
-/// </summary>
 public class StoneFightState : IState
 {
     private StoneMonster monster;
@@ -284,7 +275,5 @@ public class StoneDieState : IState
         // 一般不会离开死亡状态
     }
 }
-
-
 
 #endregion
