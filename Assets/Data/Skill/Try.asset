@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6cf65b0275b85f241b477e7dfad31eae, type: 3}
+  m_Name: Try
+  m_EditorClassIdentifier: 
+  skillName: 1
+  skillType: 0
+  skillIcon: {fileID: 0}
+  Cost: 10
+  cooldown: 10
+  damage: 50
+  range: 5
+  effectPrefab: {fileID: 6209209559741118489, guid: d5de1dc6c85bbe0449c1bc360a23628b, type: 3}

@@ -4,7 +4,7 @@ using UnityEngine;
 public class PlayerManager : MonoBehaviour
 {
     [SerializeField] private PlayerStat statConfig;  // 绑定 ScriptableObject 配置
-    [SerializeField]private PlayerRuntimeStat _runtimeStat;           // 运行时实例
+    [SerializeField]public PlayerRuntimeStat _runtimeStat;           // 运行时实例
     public PlayerManager Instance { get; private set; }
     
     private void Awake()

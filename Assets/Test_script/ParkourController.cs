@@ -52,7 +52,7 @@ public class ParkourController : MonoBehaviour
         while (timeCounter <= anim.GetCurrentAnimatorStateInfo(0).length)
         {
             timeCounter += Time.deltaTime;
-            if (action.LookAtBarrier)
+            if (action.lookAtBarrier)
             {
                 transform.rotation = Quaternion.RotateTowards(transform.rotation,action.RequiredRotation,Play.instance.rotationSpeed * Time.deltaTime);
             }
@@ -63,6 +63,8 @@ public class ParkourController : MonoBehaviour
             }
             yield return null;
         }
+
+        yield return new WaitForSeconds(action.parkourActionDelay);
  
         //yield return new WaitForSeconds(anim.GetCurrentAnimatorStateInfo(0).length);
         Play.instance.SetControl(true);
