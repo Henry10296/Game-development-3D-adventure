@@ -84,12 +84,14 @@ public class Play : MonoBehaviour
             {
                 jumpCount = 1;
                 fallingSpeed = jumpForce;
+                Debug.Log(jumpCount);
                 anim.SetTrigger("Jump");
             }
-            else if (jumpCount < maxJumpCount)
+            else if (!CC.isGrounded && jumpCount < maxJumpCount && jumpCount > 0)
             {
                 jumpCount++;
                 fallingSpeed = jumpForce;
+                Debug.Log(jumpCount);
                 anim.SetTrigger("DoubleJump");
             }
         }
