@@ -3,23 +3,45 @@ using UnityEngine;
 public class TestItemCollect : MonoBehaviour
 {
     public ItemCollectUIController itemUI;
-    public Sprite testIcon1;
-    public Sprite testIcon2;
 
-    void Update()
+    public Sprite iconSword;
+    public Sprite iconPotion;
+    public Sprite iconCoin;
+    public Sprite iconScroll;
+    public Sprite iconGem;
+
+    private void Update()
     {
-        // 按 1：捡到物品 A 1 个
+        if (itemUI == null) return;
+
+        // 1: Sword
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            if (itemUI != null)
-                itemUI.OnItemCollected("itemA", testIcon1, "古币", 1);
+            itemUI.OnItemCollected("sword", iconSword, "Rusty Sword", 1);
         }
 
-        // 按 2：捡到物品 B 1 个
+        // 2: Potion
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            if (itemUI != null)
-                itemUI.OnItemCollected("itemB", testIcon2, "破旧的竹简", 1);
+            itemUI.OnItemCollected("potion", iconPotion, "Healing Potion", 1);
+        }
+
+        // 3: Coin
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            itemUI.OnItemCollected("coin", iconCoin, "Ancient Coin", 3);
+        }
+
+        // 4: Scroll
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            itemUI.OnItemCollected("scroll", iconScroll, "Old Scroll", 1);
+        }
+
+        // 5: Gem
+        if (Input.GetKeyDown(KeyCode.Alpha5))
+        {
+            itemUI.OnItemCollected("gem", iconGem, "Spirit Gem", 1);
         }
     }
 }
