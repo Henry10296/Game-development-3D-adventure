@@ -360,7 +360,7 @@ GameObject:
   - component: {fileID: 3721317034939564383}
   - component: {fileID: 519572297819413227}
   m_Layer: 0
-  m_Name: Golem_1_Stones-Runes
+  m_Name: Stone_Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

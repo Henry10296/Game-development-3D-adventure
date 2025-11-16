@@ -3,21 +3,43 @@ using UnityEngine;
 public class Play : MonoBehaviour
 {
     public static Play instance;
-    public float movementSpeed = 3f;
-    Quaternion requiredRotation;
-    public float rotationSpeed = 450f;
-    Animator anim;
-    CharacterController CC;
 
+    [Header("Movement Settings")]
+    public float movementSpeed = 3f;
+    public float rotationSpeed = 450f;
+
+    private Animator anim;
+    private CharacterController CC;
+
+    // 摄像机方向移动
+    Vector3 MovementDirection;
+
+    // 跳跃
     [SerializeField] float fallingSpeed;
     [SerializeField] float jumpForce = 5f;
     int jumpCount = 0;
     int maxJumpCount = 2;
 
+    // 攻击系统
+    private int attackIndex = 0;
+    private bool isHolding = false;
+    private float holdTime = 0f;
+
+    [Header("Charge Settings")]
+    public float holdThreshold = 2f;
+
+    [Header("Combo Settings")]
+    public int comboThreshold = 3;
+    public float comboTimeWindow = 0.8f;
+    private int clickCount = 0;
+    private float lastClickTime = 0f;
+
+    // 攻击锁（✔ 只禁止再触发攻击，不禁止移动！）
     private bool isAttacking = false;
 
-    // ✅ 引用剑的碰撞脚本
+    // 武器伤害检测
     [SerializeField] private SwordColliderScript swordCollider;
+
 
     private void Awake()
     {
@@ -27,15 +49,29 @@ public class Play : MonoBehaviour
     void Start()
     {
         Cursor.lockState = CursorLockMode.Locked;
+
         CC = GetComponent<CharacterController>();
         anim = GetComponent<Animator>();
     }
 
     void Update()
     {
+        HandleMovement();
+        HandleAttack();
+        HandleJump();
+        ApplyGravity();
+    }
+
+    // ======================
+    //   摄像机方向移动逻辑
+    // ======================
+    void HandleMovement()
+    {
+
         float horizontal = Input.GetAxis("Horizontal");
         float vertical = Input.GetAxis("Vertical");
 
+        // 摄像机方向
         Vector3 camForward = Camera.main.transform.forward;
         camForward.y = 0;
         camForward.Normalize();
@@ -43,41 +79,119 @@ public class Play : MonoBehaviour
         camRight.y = 0;
         camRight.Normalize();
 
-        Vector3 MovementDirection = (camForward * vertical) + (camRight * horizontal);
+        MovementDirection = camForward * vertical + camRight * horizontal;
+
         float movementAmount = Mathf.Clamp01(MovementDirection.magnitude);
 
+        // 跑步
         bool isRunning = Input.GetKey(KeyCode.LeftShift);
-        float currentSpeed;
-        float targetBlend;
-
-        if (isRunning)
-        {
-            currentSpeed = movementSpeed * 2;
-            targetBlend = movementAmount * 1f;
-        }
-        else
-        {
-            currentSpeed = movementSpeed;
-            targetBlend = movementAmount * 0.7f;
-        }
+        float currentSpeed = isRunning ? movementSpeed * 2 : movementSpeed;
+        float targetBlend = isRunning ? movementAmount * 1f : movementAmount * 0.7f;
 
         anim.SetFloat("Speed", targetBlend, 0.1f, Time.deltaTime);
 
-        // ✅ 攻击逻辑
+        Vector3 finalMove = MovementDirection.normalized * currentSpeed;
+        finalMove.y = fallingSpeed;
+
+        if (CC.enabled)
+            CC.Move(finalMove * Time.deltaTime);
+
+        // 转向角色（✔ 攻击时也可以旋转）
+        if (movementAmount > 0.01f)
+        {
+            Quaternion lookRotation = Quaternion.LookRotation(MovementDirection);
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation,
+                lookRotation,
+                rotationSpeed * Time.deltaTime
+            );
+        }
+    }
+
+    // ======================
+    //     攻击与蓄力系统
+    // ======================
+    void HandleAttack()
+    {
+        // 鼠标按下：准备计时蓄力
         if (Input.GetMouseButtonDown(0))
         {
-            if (!isAttacking)
-            {
-                isAttacking = true;
-                anim.SetTrigger("Attack");
+            if (isAttacking) return; // ✔ 只禁止连打，不禁止移动
 
-                // ✅ 攻击开始时启用伤害检测
-                if (swordCollider != null)
-                    swordCollider.EnableDamageDetection(true);
+            isHolding = true;
+            holdTime = 0f;
+
+            // 连击计时
+            float dt = Time.time - lastClickTime;
+            if (dt <= comboTimeWindow)
+                clickCount++;
+            else
+                clickCount = 1;
+
+            lastClickTime = Time.time;
+        }
+
+        // 长按蓄力
+        if (isHolding)
+        {
+            holdTime += Time.deltaTime;
+
+            if (holdTime >= holdThreshold)
+            {
+                anim.SetTrigger("Charge");
+                Debug.Log("⚡ 蓄力动画");
+
+                isHolding = false;
+                clickCount = 0;
+                isAttacking = true;   // ✔ 进入攻击锁
             }
         }
 
-        // ✅ 跳跃逻辑
+        // 松开触发普通攻击或连击
+        if (Input.GetMouseButtonUp(0))
+        {
+            if (holdTime < holdThreshold && !isAttacking)
+            {
+                if (clickCount >= comboThreshold)
+                {
+                    anim.SetTrigger("ComboAttack");
+                    clickCount = 0;
+                }
+                else
+                {
+                    PlayNextAttack();
+                }
+
+                isAttacking = true; // ✔ 进入攻击锁
+            }
+
+            isHolding = false;
+            holdTime = 0f;
+        }
+
+        // 超时自动取消连击
+        if (Time.time - lastClickTime > comboTimeWindow)
+            clickCount = 0;
+    }
+
+
+    void PlayNextAttack()
+    {
+        string name = "Attack" + (attackIndex + 1);
+        anim.SetTrigger(name);
+        attackIndex = (attackIndex + 1) % 3;
+
+        // 开启伤害检测
+        if (swordCollider != null)
+            swordCollider.EnableDamageDetection(true);
+    }
+
+
+    // ======================
+    //       跳跃系统
+    // ======================
+    void HandleJump()
+    {
         if (Input.GetKeyDown(KeyCode.Space))
         {
             if (CC.isGrounded)
@@ -93,7 +207,13 @@ public class Play : MonoBehaviour
                 anim.SetTrigger("DoubleJump");
             }
         }
+    }
 
+    // ======================
+    //        重力系统
+    // ======================
+    void ApplyGravity()
+    {
         if (CC.isGrounded && fallingSpeed < 0)
         {
             fallingSpeed = -1f;
@@ -101,41 +221,37 @@ public class Play : MonoBehaviour
         }
         else
         {
-            fallingSpeed += (Physics.gravity.y * Time.deltaTime);
-        }
-
-        Vector3 finalMove = MovementDirection.normalized * currentSpeed;
-        finalMove.y = fallingSpeed;
-
-        if (CC.enabled)
-        {
-            CC.Move(finalMove * Time.deltaTime);
-        }
-
-        if (movementAmount > 0.01f)
-        {
-            Quaternion lookRotation = Quaternion.LookRotation(MovementDirection);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, lookRotation, rotationSpeed * Time.deltaTime);
+            fallingSpeed += Physics.gravity.y * Time.deltaTime;
         }
     }
 
-    // ✅ 动画事件调用（在动画最后一帧添加事件）
+    // ======================
+    //  动画事件：攻击结束
+    // ======================
     public void ResetAttack()
     {
-        isAttacking = false;
+        isAttacking = false;   // ✔ 恢复攻击权限
 
-        // ✅ 攻击结束时关闭伤害检测
         if (swordCollider != null)
             swordCollider.EnableDamageDetection(false);
     }
 
+    public bool IsAttacking() => isAttacking;
+
+    // ======================
+    //  外部控制（例如剧情过场禁用玩家）
+    // ======================
     public void SetControl(bool hasControl)
     {
-        CC.enabled = hasControl;
-    }
+        if (CC != null)
+            CC.enabled = hasControl;
 
-    public bool IsAttacking()
-    {
-        return isAttacking;
+        if (!hasControl)
+        {
+            isHolding = false;
+            holdTime = 0;
+            clickCount = 0;
+            isAttacking = false;
+        }
     }
 }

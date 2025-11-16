@@ -1,61 +1,56 @@
-using UnityEditor;
 using UnityEngine;
+ 
 [CreateAssetMenu(menuName = "Parkour Menu/Create New Parkour Action")]
+ 
 public class NewParkourSystem : ScriptableObject
 {
-
     [Header("Checking Obstacle Height")]
     public string animationName;
+    [SerializeField] string barrierTag;
     [SerializeField] float minimumHeight;
     [SerializeField] float maximumHeight;
-    
+ 
     [Header("Rotating Player toward Barrier")]
-    public bool LookAtBarrier;
-    
-    public Quaternion RequiredRotation {get; set; }
-    
+    public bool lookAtBarrier;
+    public Quaternion RequiredRotation { get; set; }
+ 
     [Header("Target Matching")]
     public bool AllowTargetMatching = true;
-
     public AvatarTarget compareBodyPart;
     public float startTime;
     public float endTime;
+    public Vector3 ComparePosition {  get; set; }
+    public float parkourActionDelay;
     
-    public Vector3 ComparePosition {get; set;}
     public Vector3 PositionAXIS;
-
-    public bool CheckBarrierHeight(BarrierChecker.BarrierInfo hitInfo, Transform player)
+ 
+    public bool CheckBarrierHeight(BarrierChecker.BarrierInfo hitData, Transform player)
     {
-        float checkHeight = hitInfo.heightInfo.point.y - player.position.y;
-        //Debug.Log("Height of barrier = "+ checkHeight);
-        if (checkHeight < minimumHeight || checkHeight > maximumHeight)
+        //CHeck Barrier Tag
+        if(!string.IsNullOrEmpty(barrierTag) && hitData.hitInfo.transform.tag != barrierTag)
+        {  
+            return false; 
+        }
+ 
+        float checkHeightBarrier = hitData.heightInfo.point.y - player.position.y;
+        // Debug.Log("Barrier Height = " + checkHeightBarrier);
+        if(checkHeightBarrier < minimumHeight || checkHeightBarrier > maximumHeight)
         {
             return false;
         }
         else
         {
-            if (LookAtBarrier)
+            if(lookAtBarrier)
             {
-                Debug.Log("Look at barrier");
-                RequiredRotation = Quaternion.LookRotation(-hitInfo.hitInfo.normal);
+                //Debug.Log("Looking at the barrier");
+                RequiredRotation = Quaternion.LookRotation(-hitData.hitInfo.normal);
             }
-
-            if (AllowTargetMatching)
+            if(AllowTargetMatching)
             {
-                ComparePosition = hitInfo.heightInfo.point;
+                ComparePosition = hitData.heightInfo.point;
             }
             return true;
         }
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+ 
     }
 }

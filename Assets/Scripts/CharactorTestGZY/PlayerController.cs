@@ -208,7 +208,7 @@ public class PlayerController : MonoBehaviour
     void PlayComboAttack()
     {
         anim.SetTrigger("ComboAttack"); // 你的连击动画 Trigger
-        Debug.Log("💥 触发连击动画！");
+        Debug.Log("触发连击动画！");
         attackIndex = 0; // 连击后重置普通攻击序列
     }
 }
