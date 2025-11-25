@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public enum GameState
@@ -43,11 +44,11 @@ public class GameManager : MonoBehaviour
     /// <summary>
     /// 游戏状态
     /// </summary>
-    public GameState CurrentState { get; private set; } = GameState.MainMenu;
+    public GameState CurrentState { get;   set; } = GameState.MainMenu;
 
     [SerializeField] private PlayerManager _playerManager;
     // 假设有技能池
-    //public List<SkillData_SO> allSkills;
+    public List<SkillData> allSkills;
 
     /// <summary>
     /// 注册单例（Game）
@@ -71,9 +72,29 @@ public class GameManager : MonoBehaviour
     /// </summary>
     void InitCore()
     {
-
+        _playerManager = FindObjectOfType<PlayerManager>();
     }
-    
+    public void ChangeState(GameState newState)
+    {
+        CurrentState = newState;
+
+        switch (newState)
+        {
+            case GameState.Playing:
+                Time.timeScale = 1f;
+                break;
+            case GameState.Paused:
+            case GameState.LevelUp:
+            case GameState.Cutscene:
+                Time.timeScale = 0f;
+                break;
+            default:
+                Time.timeScale = 1f;
+                break;
+        }
+
+        EventBus.Publish(new GameEvent.GameStateChangedEvent(newState));
+    }
     #region 游戏状态管理
     public void StartGame()
     {
@@ -107,12 +128,22 @@ public class GameManager : MonoBehaviour
 
     public void OnPlayerLevelUp()
     {
-        /*Time.timeScale = 0;
-        if
+        Time.timeScale = 0;
+        
         CurrentState = GameState.LevelUp;
-        EventBus.Publish(new GameEvent.PlayerLevelUpEvent(_playerManager.RuntimeStat.level));*/
+        EventBus.Publish(new GameEvent.PlayerLevelUpEvent(_playerManager.RuntimeStat.level,_playerManager.RuntimeStat.prelevel));
 
         // 随机选3个未学技能,让玩家选择
+        
+        /*var availableSkills = allSkills
+            .FindAll(s => !_playerManager.HasLearnedSkill(s));
+        var randomSkills = availableSkills
+            .OrderBy(x => Random.value)
+            .Take(3)
+            .ToList();
+
+        // 显示升级 UI
+        LevelUpUI.Show(randomSkills);*/
         //todo:显示升级UI
         
 
@@ -122,5 +153,10 @@ public class GameManager : MonoBehaviour
     
     
     public GameState ReturnCurrentState()=> CurrentState;
+    
+}
 
+public interface IGameInitial
+{
+    public void OnGameRaedy();
 }

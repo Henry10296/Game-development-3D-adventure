@@ -1157,7 +1157,7 @@ GameObject:
   - component: {fileID: 1570945642}
   m_Layer: 0
   m_Name: Ground (1)
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1351,6 +1351,8 @@ MonoBehaviour:
   newParkourSystems:
   - {fileID: 11400000, guid: 2e977429cc4bc4ef5a1eca72d67d5adb, type: 2}
   - {fileID: 11400000, guid: f2f22dd69693a4e0eaa9e87552f51ec4, type: 2}
+  - {fileID: 11400000, guid: 513e233afc0734665a9608a711b0456d, type: 2}
+  - {fileID: 11400000, guid: f56b01670e5154d4298ae3ede2a2b2f4, type: 2}
 --- !u!114 &1741136052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1367,7 +1369,7 @@ MonoBehaviour:
   rayLength: 2
   BarrierLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   HeightRayLength: 6
 --- !u!143 &1741136054
 CharacterController:
@@ -1423,7 +1425,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5862810150392056071}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a5495632fee2fd24c8a32c0ff82e7c84, type: 3}
   m_Name: 
@@ -3384,9 +3386,10 @@ GameObject:
   - component: {fileID: 1741136052}
   - component: {fileID: 1741136051}
   - component: {fileID: 1741136056}
+  - component: {fileID: 6491712812100621246}
   m_Layer: 0
   m_Name: 9CG_Sword
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3551,6 +3554,26 @@ Transform:
   - {fileID: 6921812911667976233}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6491712812100621246
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5862810150392056071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c87da05dbc7a94f5cb2bbf0326906fcc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  movementSpeed: 3
+  rotationSpeed: 450
+  fallingSpeed: 0
+  jumpForce: 5
+  holdThreshold: 2
+  comboThreshold: 3
+  comboTimeWindow: 0.8
+  swordCollider: {fileID: 0}
 --- !u!4 &6514774234070343901
 Transform:
   m_ObjectHideFlags: 0

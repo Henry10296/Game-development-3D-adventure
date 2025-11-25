@@ -19,4 +19,4 @@ MonoBehaviour:
   cooldown: 10
   damage: 50
   range: 5
-  effectPrefab: {fileID: 6209209559741118489, guid: d5de1dc6c85bbe0449c1bc360a23628b, type: 3}
+  effectPrefab: {fileID: 6456574692248079188, guid: adcb046f114673c4d9a3e9d7599300c1, type: 3}

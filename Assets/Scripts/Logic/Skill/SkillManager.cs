@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SkillManager : MonoBehaviour
 {
-    public PlayerController player;
+    public Play player;
 
     public PlayerManager PlayerManager;
     // 角色
@@ -11,6 +11,7 @@ public class SkillManager : MonoBehaviour
 
     private Dictionary<KeyCode, ISkill> skillSlots = new Dictionary<KeyCode, ISkill>();
     private KeyCode[] skillKeys = { KeyCode.Q, KeyCode.E, KeyCode.R, KeyCode.F };
+    private Animator _animator;
     void Start()
     {
         PlayerManager = GetComponent<PlayerManager>();
@@ -20,9 +21,11 @@ public class SkillManager : MonoBehaviour
 
             // 使用绑定的 SkillData 创建具体技能
             ISkill skill = CreateSkillFromData(data);
+          
             skillSlots[skillKeys[i]] = skill;
         }
-
+    
+        _animator = GetComponent<Animator>();
     } 
 
     void Update()
@@ -37,6 +40,7 @@ public class SkillManager : MonoBehaviour
             {
                 if (skill != null && skill.CanCast())
                 {
+                    _animator.SetTrigger("Attack");
                     skill.Execute();
                     Debug.Log($"Cast {skill.Data.skillName}");
                 }
