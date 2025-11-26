@@ -1,0 +1,6 @@
+id,nextId,speaker,portrait,text,audio,animTrigger,choices
+D1,D2,Wukong,,师父，你看前面那妖气……,,, 
+D2,D3,Master,,不要鲁莽，先观察一下再说。,,,
+D3,,Wukong,,要不要先打探一下消息？,,,D3_A去打探消息;D3_B直接闯进去
+D3_A,END,Wukong,,那我先去附近问问路人。,,,
+D3_B,END,Wukong,,管他呢，直接杀进去！,,,
