@@ -27,7 +27,7 @@ public struct PlayerHealthChangedEvent : IGameEvent
 /// <summary>
 /// 玩家升级
 /// </summary>
-public struct PlayerLevelUpEvent : IGameEvent
+public struct PlayerLevelUpEvent: IGameEvent
 {
     public int NewLevel;
     public int PreviousLevel;
@@ -105,7 +105,21 @@ public struct OnLevelUpUIOpenedEvent : IGameEvent
 
 #endregion
 
+#region GameGlobalEvent
 
+public struct GameStateChangedEvent : IGameEvent
+{
+    public GameState NewState;
+
+    public GameStateChangedEvent(GameState newState)
+    {
+        NewState = newState;
+    }
+
+ 
+}
+
+#endregion
     // 封装一层 EventBus 的静态调用
     /// <summary>
     /// 订阅事件

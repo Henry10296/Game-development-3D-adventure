@@ -57,3 +57,4 @@ sysinfo.txt
 !Assets/Scenes/**
 !Assets/**/*.meta
 /Assets/Art
+/Assets/TextMesh Pro

@@ -34,6 +34,13 @@ public class Play : MonoBehaviour
     private int clickCount = 0;
     private float lastClickTime = 0f;
 
+    [Header("Surface Check Settings")] 
+    public float surfaceCheckRadius = 0.1f;
+    public Vector3 surfaceCheckOffset;
+    public bool onSurface;
+    public LayerMask surfaceLayer;
+    
+
     // 攻击锁（✔ 只禁止再触发攻击，不禁止移动！）
     private bool isAttacking = false;
 
@@ -60,6 +67,7 @@ public class Play : MonoBehaviour
         HandleAttack();
         HandleJump();
         ApplyGravity();
+        SurfaceCheck();
     }
 
     // ======================
@@ -253,5 +261,16 @@ public class Play : MonoBehaviour
             clickCount = 0;
             isAttacking = false;
         }
+    }
+
+    private void SurfaceCheck()
+    {
+        onSurface = Physics.CheckSphere(transform.TransformPoint(surfaceCheckOffset),surfaceCheckRadius,surfaceLayer);
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawSphere(transform.TransformPoint(surfaceCheckOffset), surfaceCheckRadius);
     }
 }

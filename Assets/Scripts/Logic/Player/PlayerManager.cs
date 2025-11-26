@@ -13,9 +13,15 @@ public class PlayerManager : MonoBehaviour
         if(Instance==null)
             Instance=this;
         Init();
+       
         
     }
-    
+
+    private void Start()
+    {
+        
+    }
+
     public void LevelUp()
     {
         _runtimeStat.level += 1;

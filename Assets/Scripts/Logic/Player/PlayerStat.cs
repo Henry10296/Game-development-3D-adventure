@@ -53,9 +53,11 @@ public class PlayerStatData
 /// <summary>
 /// 玩家在游戏运行时的动态状态（不会污染资源）
 /// </summary>
+[System.Serializable]
 public class PlayerRuntimeStat
 {
     public int level;
+    public int prelevel;
     public float maxHealth;
     public float currentHealth;
     public float attack;

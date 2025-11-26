@@ -2,7 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
- 
+using NUnit.Framework;
+using HoaxGames;
 public class ParkourController : MonoBehaviour
 {
     
@@ -10,11 +11,13 @@ public class ParkourController : MonoBehaviour
     bool playerInAction; 
     Animator anim;
     public List<NewParkourSystem> newParkourSystems;
+    FootIK footIK;
 
  
     private void Start()
     {
         anim = GetComponent<Animator>();
+        footIK  = GetComponent<FootIK>();
     }
  
     // Update is called once per frame
@@ -42,7 +45,8 @@ public class ParkourController : MonoBehaviour
  
     IEnumerator PerformAction(NewParkourSystem action)
     {
-        playerInAction = true;  
+        playerInAction = true;
+        footIK.enabled = false;
         Play.instance.SetControl(false);
         anim.CrossFade(action.animationName, 0.2f);
         yield return null;
@@ -69,6 +73,13 @@ public class ParkourController : MonoBehaviour
         //yield return new WaitForSeconds(anim.GetCurrentAnimatorStateInfo(0).length);
         Play.instance.SetControl(true);
         playerInAction = false;
+        StartCoroutine(switchOnFootIk());
+    }
+
+    IEnumerator switchOnFootIk()
+    {
+        yield return new WaitForSeconds(0.1f);
+        footIK.enabled = true;
     }
 
     void CompareTarget(NewParkourSystem action)
