@@ -49,6 +49,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PlayerManager _playerManager;
     // 假设有技能池
     public List<SkillData> allSkills;
+    public IEventBus _eventBus;
 
     /// <summary>
     /// 注册单例（Game）
@@ -65,6 +66,8 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        _eventBus = Service.Events;
     }
 
     /// <summary>
@@ -93,7 +96,7 @@ public class GameManager : MonoBehaviour
                 break;
         }
 
-        EventBus.Publish(new GameEvent.GameStateChangedEvent(newState));
+        _eventBus.Publish(new GameEvent.GameStateChangedEvent(newState));
     }
     #region 游戏状态管理
     public void StartGame()
@@ -131,7 +134,7 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0;
         
         CurrentState = GameState.LevelUp;
-        EventBus.Publish(new GameEvent.PlayerLevelUpEvent(_playerManager.RuntimeStat.level,_playerManager.RuntimeStat.prelevel));
+        _eventBus.Publish(new GameEvent.PlayerLevelUpEvent(_playerManager.RuntimeStat.level,_playerManager.RuntimeStat.prelevel));
 
         // 随机选3个未学技能,让玩家选择
         

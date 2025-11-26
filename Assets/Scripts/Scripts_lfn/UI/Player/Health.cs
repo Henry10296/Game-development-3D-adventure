@@ -15,10 +15,12 @@ public class Health : MonoBehaviour
     public event Action<float, float, float> OnHealthChanged;
     // 当死亡
     public event Action OnDied;
+    public IEventBus _eventBus;
 
     private void Awake()
     {
         CurrentHealth = maxHealth;
+        _eventBus = Service.Events;
     }
 
     public void SetMaxHealth(float newMax, bool keepRatio = true)
@@ -73,12 +75,12 @@ public class Health : MonoBehaviour
     private void fabu()
     {
         //受到伤害，计算=>当前生命值-伤害值
-        EventBus.Publish(new GameEvent.PlayerHealthChangedEvent(1,2));
+        _eventBus.Publish(new GameEvent.PlayerHealthChangedEvent(1,2));
     }
     //订阅
     private void OnEnable()
     {
-        EventBus.Subscribe<GameEvent.PlayerHealthChangedEvent>(OnPlayerHealthChanged);
+        _eventBus.Subscribe<GameEvent.PlayerHealthChangedEvent>(OnPlayerHealthChanged);
     }
     //订阅后的执行
     private void OnPlayerHealthChanged(GameEvent.PlayerHealthChangedEvent e)
