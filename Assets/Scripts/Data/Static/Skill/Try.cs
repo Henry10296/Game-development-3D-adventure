@@ -45,7 +45,11 @@ public class Try : SkillBase
 
             Collider projCol = projectileObj.GetComponent<Collider>();
             if (projCol == null)
+            {
                 projCol = projectileObj.AddComponent<MeshCollider>();
+                projCol.isTrigger = true;
+            }
+                
 
             Collider playerCol = player.GetComponent<Collider>();
             if (projCol != null && playerCol != null)
@@ -58,6 +62,7 @@ public class Try : SkillBase
                 projectile.speed = 12f;
                 projectile.lifetime = Data.range / projectile.speed + 0.5f;
                 projectile.direction = player.transform.forward;
+                projectile.hitEffect = Data.hiteffectPrefab;
             }
 
             Debug.Log($"[Skill] {Data.skillName} 发射投射物 at {firePoint}");
