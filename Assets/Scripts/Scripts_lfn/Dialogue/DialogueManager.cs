@@ -112,6 +112,8 @@ public class DialogueManager : MonoBehaviour
 
     void RenderChoicesIfAny()
     {
+        Debug.Log($"[Choices] called. id={currentLine?.id}, count={(currentLine?.choices==null?0:currentLine.choices.Count)}, prefabNull={choiceButtonPrefab==null}, containerNull={choicesContainer==null}");
+
         ClearChoices();
 
         if (currentLine == null) return;
@@ -132,6 +134,8 @@ public class DialogueManager : MonoBehaviour
                 continue;
 
             var btn = Instantiate(choiceButtonPrefab, choicesContainer);
+            Debug.Log("[Choices] instantiated one button");
+
 
             var tmp = btn.GetComponentInChildren<TextMeshProUGUI>();
             if (tmp != null) tmp.text = choiceText;
