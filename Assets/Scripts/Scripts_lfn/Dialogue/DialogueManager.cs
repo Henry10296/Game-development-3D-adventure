@@ -26,10 +26,13 @@ public class DialogueManager : MonoBehaviour
     bool isTyping;
     bool lineFullyShown;
 
+    private const string EndToken = "END";
+
     private void Awake()
     {
         Instance = this;
-        dialoguePanel.SetActive(false);
+        if (dialoguePanel != null)
+            dialoguePanel.SetActive(false);
     }
 
     public void LoadDialogue(Dictionary<string, DialogueLine> loadedLines, string startId)
@@ -40,6 +43,12 @@ public class DialogueManager : MonoBehaviour
 
     public void StartDialogue(string startId)
     {
+        if (dialoguePanel == null)
+        {
+            Debug.LogError("[DialogueManager] dialoguePanel 未绑定。");
+            return;
+        }
+
         dialoguePanel.SetActive(true);
         ShowLine(startId);
         // TODO: 禁用玩家移动
@@ -47,23 +56,31 @@ public class DialogueManager : MonoBehaviour
 
     void ShowLine(string id)
     {
-        if (!lines.ContainsKey(id))
+        // 允许用 END 结束对话
+        if (string.IsNullOrWhiteSpace(id) || id == EndToken)
         {
             EndDialogue();
             return;
         }
 
+        if (lines == null || !lines.ContainsKey(id))
+        {
+            Debug.LogWarning($"[DialogueManager] 找不到对话ID：{id}，将结束对话。");
+            EndDialogue();
+            return;
+        }
+
         currentLine = lines[id];
-        nameText.text = currentLine.speaker;
-        // TODO: 根据 currentLine.portrait 换头像
+
+        // 基础UI
+        if (nameText != null) nameText.text = currentLine.speaker;
+        // TODO: 根据 currentLine.portrait 换头像（portraitImage.sprite = ...）
         // TODO: 播放对应 animTrigger / audio
 
-        // 清空旧选项
-        foreach (Transform child in choicesContainer)
-            Destroy(child.gameObject);
+        ClearChoices();
 
         // 开始打字
-        if (typingCoroutine != null) StopCoroutine(typingCoroutine);
+        StopTypingIfAny();
         typingCoroutine = StartCoroutine(TypeLine(currentLine.text));
     }
 
@@ -71,30 +88,78 @@ public class DialogueManager : MonoBehaviour
     {
         isTyping = true;
         lineFullyShown = false;
-        contentText.text = "";
-        
+
+        if (contentText != null)
+            contentText.text = "";
+
+        if (string.IsNullOrEmpty(text))
+            text = "";
+
         foreach (char c in text)
         {
-            contentText.text += c;
+            if (contentText != null)
+                contentText.text += c;
+
             yield return new WaitForSeconds(typeSpeed);
         }
 
         isTyping = false;
         lineFullyShown = true;
 
-        // 如果有选项，生成按钮
-        if (currentLine.choices != null && currentLine.choices.Count > 0)
-        {
-            foreach (var kvp in currentLine.choices)
-            {
-                string targetId = kvp.Key;
-                string choiceText = kvp.Value;
+        // ✅ 打字自然结束后，渲染选项（关键）
+        RenderChoicesIfAny();
+    }
 
-                var btn = Instantiate(choiceButtonPrefab, choicesContainer);
-                btn.GetComponentInChildren<TextMeshProUGUI>().text = choiceText;
-                btn.onClick.AddListener(() => OnChoiceSelected(targetId));
-            }
+    void RenderChoicesIfAny()
+    {
+        ClearChoices();
+
+        if (currentLine == null) return;
+        if (currentLine.choices == null || currentLine.choices.Count == 0) return;
+
+        if (choiceButtonPrefab == null || choicesContainer == null)
+        {
+            Debug.LogError("[DialogueManager] choiceButtonPrefab 或 choicesContainer 未绑定，无法生成选项按钮。");
+            return;
         }
+
+        foreach (var kvp in currentLine.choices)
+        {
+            string targetId = kvp.Key != null ? kvp.Key.Trim() : "";
+            string choiceText = kvp.Value != null ? kvp.Value.Trim() : "";
+
+            if (string.IsNullOrEmpty(targetId))
+                continue;
+
+            var btn = Instantiate(choiceButtonPrefab, choicesContainer);
+
+            var tmp = btn.GetComponentInChildren<TextMeshProUGUI>();
+            if (tmp != null) tmp.text = choiceText;
+
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(() => OnChoiceSelected(targetId));
+        }
+    }
+
+    void ClearChoices()
+    {
+        if (choicesContainer == null) return;
+
+        foreach (Transform child in choicesContainer)
+        {
+            if (child != null)
+                Destroy(child.gameObject);
+        }
+    }
+
+    void StopTypingIfAny()
+    {
+        if (typingCoroutine != null)
+        {
+            StopCoroutine(typingCoroutine);
+            typingCoroutine = null;
+        }
+        isTyping = false;
     }
 
     void OnChoiceSelected(string targetId)
@@ -104,29 +169,44 @@ public class DialogueManager : MonoBehaviour
 
     void EndDialogue()
     {
-        dialoguePanel.SetActive(false);
+        StopTypingIfAny();
+        ClearChoices();
+
+        if (dialoguePanel != null)
+            dialoguePanel.SetActive(false);
+
         // TODO: 恢复玩家移动
     }
 
     private void Update()
     {
-        if (!dialoguePanel.activeSelf) return;
+        if (dialoguePanel == null || !dialoguePanel.activeSelf) return;
 
         // 键位待定，这里示例用 Space
         if (Input.GetKeyDown(KeyCode.Space))
         {
+            if (currentLine == null) return;
+
             if (isTyping)
             {
-                // 跳过打字，瞬间显示完整
-                if (typingCoroutine != null) StopCoroutine(typingCoroutine);
-                contentText.text = currentLine.text;
-                isTyping = false;
+                // ✅ 跳过打字：必须同时生成选项（关键修复点）
+                StopTypingIfAny();
+
+                if (contentText != null)
+                    contentText.text = currentLine.text;
+
                 lineFullyShown = true;
+
+                RenderChoicesIfAny();
             }
-            else if (lineFullyShown && (currentLine.choices == null || currentLine.choices.Count == 0))
+            else
             {
-                // 没有选项 → 进入下一句
-                if (string.IsNullOrEmpty(currentLine.nextId))
+                // 如果有选项，Space 不推进（等玩家点按钮）
+                if (currentLine.choices != null && currentLine.choices.Count > 0)
+                    return;
+
+                // 没有选项 → 进入下一句/结束
+                if (string.IsNullOrEmpty(currentLine.nextId) || currentLine.nextId == EndToken)
                 {
                     EndDialogue();
                 }

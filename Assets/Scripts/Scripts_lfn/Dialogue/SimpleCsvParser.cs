@@ -2,46 +2,46 @@ using System.Collections.Generic;
 
 public static class SimpleCsvParser
 {
-    // 解析 CSV 文件文本，返回 <id, DialogueLine>
     public static Dictionary<string, DialogueLine> Parse(string csvText)
     {
         var dict = new Dictionary<string, DialogueLine>();
-        var lines = csvText.Split('\n');
 
-        // 第一行是标题，跳过
-        for (int i = 1; i < lines.Length; i++)
+        // 兼容 Windows \r\n
+        var rows = csvText.Split('\n');
+
+        // 第一行是表头
+        for (int i = 1; i < rows.Length; i++)
         {
-            string line = lines[i].Trim();
-            if (string.IsNullOrWhiteSpace(line)) continue;
+            string row = rows[i];
+            if (string.IsNullOrWhiteSpace(row)) continue;
 
-            // 简单切割：要求你的 CSV 中不要包含英文逗号
-            string[] cols = line.Split(',');
+            // 去掉行尾 \r
+            row = row.Replace("\r", "").Trim();
+            if (row.Length == 0) continue;
 
-            if (cols.Length < 5)
-                continue; // 防止空行或格式错误
+            // 简单切割：要求你的 CSV 文本字段里不要包含英文逗号
+            string[] cols = row.Split(',');
+
+            // 至少要有 5 列：id,nextId,speaker,portrait,text
+            if (cols.Length < 5) continue;
+
+            // 每一列都 Trim，防止 " D3" / "D3 " / "D3\r"
+            string GetCol(int idx) => idx < cols.Length ? (cols[idx] ?? "").Replace("\r", "").Trim() : "";
 
             DialogueLine dl = new DialogueLine();
+            dl.id = GetCol(0);
+            dl.nextId = GetCol(1);
+            dl.speaker = GetCol(2);
+            dl.portrait = GetCol(3);
+            dl.text = GetCol(4);
+            dl.audio = GetCol(5);
+            dl.animTrigger = GetCol(6);
 
-            dl.id = cols[0];
-            dl.nextId = cols[1];
-            dl.speaker = cols[2];
-            dl.portrait = cols[3];
-            dl.text = cols[4];
+            string choicesRaw = GetCol(7);
+            if (!string.IsNullOrEmpty(choicesRaw))
+                dl.choices = ParseChoices(choicesRaw);
 
-            // 如果有音频（可选）
-            if (cols.Length > 5) dl.audio = cols[5];
-
-            // 如果有动画触发（可选）
-            if (cols.Length > 6) dl.animTrigger = cols[6];
-
-            // 如果有 choices（可选）
-            if (cols.Length > 7 && !string.IsNullOrEmpty(cols[7]))
-            {
-                dl.choices = ParseChoices(cols[7]);
-            }
-
-            // 放入字典
-            if (!dict.ContainsKey(dl.id))
+            if (!string.IsNullOrEmpty(dl.id) && !dict.ContainsKey(dl.id))
                 dict.Add(dl.id, dl);
         }
 
@@ -50,18 +50,26 @@ public static class SimpleCsvParser
 
     private static Dictionary<string, string> ParseChoices(string text)
     {
-        // 示例格式：D3_A:去问路人;D3_B:直接闯进去
+        // 格式：D3_A:Go...;D3_B:Charge...
         var result = new Dictionary<string, string>();
+        text = (text ?? "").Replace("\r", "").Trim();
+
         var pairs = text.Split(';');
-
-        foreach (var p in pairs)
+        foreach (var p0 in pairs)
         {
-            if (string.IsNullOrWhiteSpace(p)) continue;
-            var kv = p.Split(':');
-            if (kv.Length == 2)
-                result.Add(kv[0], kv[1]);
-        }
+            var p = (p0 ?? "").Trim();
+            if (p.Length == 0) continue;
 
+            var kv = p.Split(':');
+            if (kv.Length != 2) continue;
+
+            string id = (kv[0] ?? "").Trim();
+            string label = (kv[1] ?? "").Trim();
+
+            if (id.Length == 0) continue;
+            if (!result.ContainsKey(id))
+                result.Add(id, label);
+        }
         return result;
     }
 }
