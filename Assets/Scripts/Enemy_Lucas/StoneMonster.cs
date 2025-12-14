@@ -142,19 +142,13 @@ public class StoneMonster : MonoBehaviour
     private void HandleDied()
     {
         if (isDead) return;
-        
-        // ★ 如果死的时候正在被定身，必须强制解除，否则死亡动画播不出来
-        if (isFrozen)
-        {
-            if (freezeCoroutine != null) StopCoroutine(freezeCoroutine);
-            isFrozen = false;
-            if (animator != null) animator.speed = 1f; // 恢复动画速度以便播放死亡
-            if (agent != null) { agent.updatePosition = true; agent.updateRotation = true; }
-        }
-
         isDead = true;
+        
+        PlayerManager.Instance.AddPneuma(pneumaReward);
         stateMachine.ChangeState(states[StateID.Die]);
     }
+
+    public float pneumaReward=10f;
 }
 
 

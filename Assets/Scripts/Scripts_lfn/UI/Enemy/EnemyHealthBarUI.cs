@@ -8,7 +8,7 @@ public class EnemyHealthBarUI : MonoBehaviour
     public EnemyHealth targetHealth;   // 敌人生命脚本
     public Slider slider;              // World Space Slider
     public Image fillImage;            // Slider Fill 的 Image（可空）
-    public Gradient colorGradient;     // 渐变（可空）
+    public UnityEngine.Gradient colorGradient;     // 渐变（可空）
     public Image heartOverlay;         // 低血时显示的心形图层（可空）
 
     [Header("显示控制")]

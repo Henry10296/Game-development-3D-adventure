@@ -122,31 +122,34 @@ public class Play : MonoBehaviour
     void HandleAttack()
     {
         // // 鼠标按下：准备计时蓄力
-        // if (Input.GetMouseButtonDown(0))
-        // {
-        //     if (isAttacking) return; // ✔ 只禁止连打，不禁止移动
-        //
-        //     isHolding = true;
-        //     holdTime = 0f;
-        //
-        //     // 连击计时
-        //     float dt = Time.time - lastClickTime;
-        //     if (dt <= comboTimeWindow)
-        //         clickCount++;
-        //     else
-        //         clickCount = 1;
-        //
-        //     lastClickTime = Time.time;
-        // }
+        if (Input.GetMouseButtonDown(0))
+        {
+            if (isAttacking) return; // ✔ 只禁止连打，不禁止移动
+
+            isHolding = true;
+            holdTime = 0f;
+
+            // 连击计时
+            float dt = Time.time - lastClickTime;
+            // 如果两次点击间隔在连击窗口时间内，则增加连击数
+            if (dt <= comboTimeWindow)
+                clickCount++;
+            // 否则，重置为第一次点击
+            else
+                clickCount = 1;
+
+            lastClickTime = Time.time;
+        }
 
         // 长按蓄力
         if (isHolding)
         {
             holdTime += Time.deltaTime;
 
+            // 如果长按时间达到蓄力阈值
             if (holdTime >= holdThreshold)
             {
-                anim.SetTrigger("Charge");
+                anim.SetTrigger("Charge"); // 触发蓄力动画
                 Debug.Log("⚡ 蓄力动画");
 
                 isHolding = false;
@@ -156,28 +159,32 @@ public class Play : MonoBehaviour
         }
 
         // 松开触发普通攻击或连击
-        // if (Input.GetMouseButtonUp(0))
-        // {
-        //     if (holdTime < holdThreshold && !isAttacking)
-        //     {
-        //         if (clickCount >= comboThreshold)
-        //         {
-        //             anim.SetTrigger("ComboAttack");
-        //             clickCount = 0;
-        //         }
-        //         else
-        //         {
-        //             PlayNextAttack();
-        //         }
-        //
-        //         isAttacking = true; // ✔ 进入攻击锁
-        //     }
-        //
-        //     isHolding = false;
-        //     holdTime = 0f;
-        // }
+        if (Input.GetMouseButtonUp(0))
+        {
+            // 只有在【长按时间未达到蓄力阈值】 并且 【当前不在攻击状态】时，才判定为普通攻击/连击
+            if (holdTime < holdThreshold && !isAttacking)
+            {
+                // 如果连击数达到连击阈值
+                if (clickCount >= comboThreshold)
+                {
+                    anim.SetTrigger("ComboAttack"); // 触发连击动画
+                    clickCount = 0; // 连击结束，重置连击数
+                }
+                else
+                {
+                    PlayNextAttack(); // 播放普通攻击的下一段
+                }
 
-        // 超时自动取消连击
+                isAttacking = true; // ✔ 进入攻击锁
+            }
+
+            // 无论是否触发攻击，鼠标松开时都停止蓄力计时
+            isHolding = false;
+            holdTime = 0f;
+        }
+
+        // 超时自动取消连击 (此行通常放置在 Update() 循环中)
+        // 如果上一次点击的时间与现在的时间差超过了连击窗口，则重置连击数
         if (Time.time - lastClickTime > comboTimeWindow)
             clickCount = 0;
     }

@@ -7,7 +7,7 @@ public class HealthBarView : MonoBehaviour
     [Header("UGUI")]
     public Slider slider;      // Slider 方案：Fill Rect 指向 Fill
     public Image fillImage;    // 可空（不用渐变就留空）
-    public Gradient gradient;  // 可空
+    public UnityEngine.Gradient gradient;  // 可空
 
     [Header("效果")]
     public bool smooth = true;

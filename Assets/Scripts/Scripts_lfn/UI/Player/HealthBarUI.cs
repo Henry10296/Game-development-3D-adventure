@@ -9,7 +9,7 @@ public class HealthBarUI : MonoBehaviour
     public Health targetHealth;    // 指向玩家的 Health
     public Slider slider;          // Slider 方案：Fill Rect 指向 Fill（你的层级已正确）
     public Image fillImage;        // 不用渐变可留空
-    public Gradient colorGradient; // 不用渐变可留空
+    public UnityEngine.Gradient colorGradient; // 不用渐变可留空
 
     [Header("Display")]
     public bool smooth = true;
