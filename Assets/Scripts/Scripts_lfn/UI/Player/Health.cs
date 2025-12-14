@@ -1,13 +1,15 @@
 // Health.cs
 using System;
 using UnityEngine;
+using Action = System.Action;
 
 public class Health : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100f;
     public float MaxHealth => maxHealth;
 
-    public float CurrentHealth { get; private set; }
+
+    public float CurrentHealth;
 
     public bool IsDead => CurrentHealth <= 0f;
 
@@ -15,10 +17,12 @@ public class Health : MonoBehaviour
     public event Action<float, float, float> OnHealthChanged;
     // 当死亡
     public event Action OnDied;
+    public IEventBus _eventBus;
 
     private void Awake()
     {
         CurrentHealth = maxHealth;
+        _eventBus = Service.Events;
     }
 
     public void SetMaxHealth(float newMax, bool keepRatio = true)
@@ -65,25 +69,22 @@ public class Health : MonoBehaviour
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth, CurrentHealth - before);
         OnDied?.Invoke();
     }
-
-    ///
-    ///案例
-    ///
-    //发布
+    
+    /*//发布
     private void fabu()
     {
         //受到伤害，计算=>当前生命值-伤害值
-        EventBus.Publish(new GameEvent.PlayerHealthChangedEvent(1,2));
+        _eventBus.Publish(new GameEvent.PlayerHealthChangedEvent(1,2));
     }
     //订阅
     private void OnEnable()
     {
-        EventBus.Subscribe<GameEvent.PlayerHealthChangedEvent>(OnPlayerHealthChanged);
+        _eventBus.Subscribe<GameEvent.PlayerHealthChangedEvent>(OnPlayerHealthChanged);
     }
     //订阅后的执行
     private void OnPlayerHealthChanged(GameEvent.PlayerHealthChangedEvent e)
     {
         e.CurrentHealth=1; //当前生命值
         e.MaxHealth=2; //最大生命值
-    }
+    }*/
 }

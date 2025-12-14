@@ -104,14 +104,14 @@ public class SkillBase : ISkill
 
     public virtual bool CanCast()
     {
-        return currentCooldown <= 0 /*&& player.currentMana >= Data.manaCost*/;
+        return currentCooldown <= 0 && PlayerStat.pneuma >= Data.Cost;
     }
 
     public void Cast()
     {
         if (!CanCast()) return;
-        /*player.currentMana -= Data.manaCost;
-        currentCooldown = Data.cooldown;*/
+        PlayerStat.pneuma = Mathf.Max(0f, PlayerStat.pneuma - Data.Cost);
+        currentCooldown = Data.cooldown;
         Execute();
     }
 
