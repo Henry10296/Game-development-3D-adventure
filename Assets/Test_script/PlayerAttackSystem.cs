@@ -77,7 +77,7 @@ public class PlayerAttackSystem : MonoBehaviour
     {
         HandleSkillSwitching(); 
 
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetKeyDown(KeyCode.Alpha0))
         {
             Debug.Log(">>> [输入] 点击鼠标，尝试攻击...");
             PerformAttack();
@@ -88,11 +88,11 @@ public class PlayerAttackSystem : MonoBehaviour
 
     void HandleSkillSwitching()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1)) SwitchSkill(0);
-        if (Input.GetKeyDown(KeyCode.Alpha2)) SwitchSkill(1);
-        if (Input.GetKeyDown(KeyCode.Alpha3)) SwitchSkill(2);
-        if (Input.GetKeyDown(KeyCode.Alpha4)) SwitchSkill(3);
-        if (Input.GetKeyDown(KeyCode.Alpha5)) SwitchSkill(4);
+        if (Input.GetKeyDown(KeyCode.Alpha5)) SwitchSkill(0);
+        if (Input.GetKeyDown(KeyCode.Alpha6)) SwitchSkill(1);
+        if (Input.GetKeyDown(KeyCode.Alpha7)) SwitchSkill(2);
+        if (Input.GetKeyDown(KeyCode.Alpha8)) SwitchSkill(3);
+        if (Input.GetKeyDown(KeyCode.Alpha9)) SwitchSkill(4);
     }
 
     void SwitchSkill(int index)
