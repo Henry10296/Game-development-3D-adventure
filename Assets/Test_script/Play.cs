@@ -71,7 +71,7 @@ public class Play : MonoBehaviour
 
     void Update()
     {
-        HandleLockOn();   // 新增锁敌逻辑
+        HandleLockOn();   // 锁敌逻辑
         HandleMovement();
         HandleAttack();
         HandleJump();

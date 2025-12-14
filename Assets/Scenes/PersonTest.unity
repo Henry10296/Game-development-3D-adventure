@@ -494,10 +494,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: baa08b03fecec2f49b019bb1e3816d87, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  detectRadius: 6
-  enemyLayer:
-    m_Bits: 2048
-  player: {fileID: 0}
 --- !u!1 &281537151
 GameObject:
   m_ObjectHideFlags: 0
@@ -2393,6 +2389,10 @@ PrefabInstance:
       propertyPath: targetEnemy
       value: 
       objectReference: {fileID: 255368515}
+    - target: {fileID: 632697199197115710, guid: c6562921b5f4e4ff2a56f092f512283c, type: 3}
+      propertyPath: enemyLayer.m_Bits
+      value: 2048
+      objectReference: {fileID: 0}
     - target: {fileID: 1297308350485506887, guid: c6562921b5f4e4ff2a56f092f512283c, type: 3}
       propertyPath: m_Name
       value: Plyer
