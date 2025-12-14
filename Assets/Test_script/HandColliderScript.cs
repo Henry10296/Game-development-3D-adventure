@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class HandColliderScript : MonoBehaviour
@@ -16,16 +17,15 @@ public class HandColliderScript : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (canDealDamage && other.CompareTag("Player"))
+   
+        if (other.CompareTag("Player"))
         {
-            Debug.Log(other.name);
-            Health playerHealth = other.GetComponent<Health>();
-            if (playerHealth != null)
-            {
-                Debug.Log(playerHealth);
+            //Debug.LogError(other.name);
                 // 扣除血量
-                playerHealth.TakeDamage(damageAmount);
-            }
+                //playerHealth.TakeDamage(damageAmount);
+                PlayerManager.Instance.Damage(damageAmount);
         }
     }
+
+    
 }

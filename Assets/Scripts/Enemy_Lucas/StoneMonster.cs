@@ -318,12 +318,6 @@ public class StoneDieState : IState
             agent.ResetPath();
         }
 
-        // 关闭所有碰撞，避免继续打/被打
-        foreach (var c in allColliders)
-        {
-            c.enabled = false;
-        }
-
         // 播放死亡动画（你也可以改用触发器：SetTrigger("Die")）
         monster.animator.SetBool("isIdle",  false);
         monster.animator.SetBool("isWalk",  false);
@@ -331,7 +325,7 @@ public class StoneDieState : IState
         monster.animator.SetTrigger("isDie");
 
         // 可选：几秒后销毁尸体
-         Object.Destroy(monster.gameObject, 10f);
+         Object.Destroy(monster.gameObject, 5f);
     }
 
     public void Execute()
