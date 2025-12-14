@@ -46449,7 +46449,7 @@ MonoBehaviour:
   - SkillName: Skill2
     MainEffectPrefab: {fileID: 7874116379278853802, guid: ecc2e8cc4a10a3b4cb34d810e17464b1, type: 3}
     HandEffectPrefab: {fileID: 7874116379278853802, guid: ecc2e8cc4a10a3b4cb34d810e17464b1, type: 3}
-    Damage: 50
+    Damage: 20
     SpawnType: 0
     AnimationTrigger: Attack1
     MaxTargets: 5
@@ -46457,6 +46457,13 @@ MonoBehaviour:
     MainEffectPrefab: {fileID: 2706316186762128524, guid: 0f03ae0641da45a4cb8ebaf5721df43f, type: 3}
     HandEffectPrefab: {fileID: 5903238659776939750, guid: 57e33d2b9813abc4284b4fb02d628178, type: 3}
     Damage: 100
+    SpawnType: 1
+    AnimationTrigger: Attack1
+    MaxTargets: 5
+  - SkillName: Skill4
+    MainEffectPrefab: {fileID: 2822181308121892111, guid: b4c214f00282f57488588e9ed301788a, type: 3}
+    HandEffectPrefab: {fileID: 3867717889414720448, guid: 11903bff9583dd040924256f90c0c437, type: 3}
+    Damage: 30
     SpawnType: 1
     AnimationTrigger: Attack1
     MaxTargets: 5
