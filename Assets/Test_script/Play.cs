@@ -131,23 +131,23 @@ public class Play : MonoBehaviour
 
     void HandleAttack()
     {
-        // 鼠标按下：准备计时蓄力
-        if (Input.GetMouseButtonDown(0))
-        {
-            if (isAttacking) return; // ✔ 只禁止连打，不禁止移动
-
-            isHolding = true;
-            holdTime = 0f;
-
-            // 连击计时
-            float dt = Time.time - lastClickTime;
-            if (dt <= comboTimeWindow)
-                clickCount++;
-            else
-                clickCount = 1;
-
-            lastClickTime = Time.time;
-        }
+        // // 鼠标按下：准备计时蓄力
+        // if (Input.GetMouseButtonDown(0))
+        // {
+        //     if (isAttacking) return; // ✔ 只禁止连打，不禁止移动
+        //
+        //     isHolding = true;
+        //     holdTime = 0f;
+        //
+        //     // 连击计时
+        //     float dt = Time.time - lastClickTime;
+        //     if (dt <= comboTimeWindow)
+        //         clickCount++;
+        //     else
+        //         clickCount = 1;
+        //
+        //     lastClickTime = Time.time;
+        // }
 
         // 长按蓄力
         if (isHolding)
@@ -166,26 +166,26 @@ public class Play : MonoBehaviour
         }
 
         // 松开触发普通攻击或连击
-        if (Input.GetMouseButtonUp(0))
-        {
-            if (holdTime < holdThreshold && !isAttacking)
-            {
-                if (clickCount >= comboThreshold)
-                {
-                    anim.SetTrigger("ComboAttack");
-                    clickCount = 0;
-                }
-                else
-                {
-                    PlayNextAttack();
-                }
-
-                isAttacking = true; // ✔ 进入攻击锁
-            }
-
-            isHolding = false;
-            holdTime = 0f;
-        }
+        // if (Input.GetMouseButtonUp(0))
+        // {
+        //     if (holdTime < holdThreshold && !isAttacking)
+        //     {
+        //         if (clickCount >= comboThreshold)
+        //         {
+        //             anim.SetTrigger("ComboAttack");
+        //             clickCount = 0;
+        //         }
+        //         else
+        //         {
+        //             PlayNextAttack();
+        //         }
+        //
+        //         isAttacking = true; // ✔ 进入攻击锁
+        //     }
+        //
+        //     isHolding = false;
+        //     holdTime = 0f;
+        // }
 
         // 超时自动取消连击
         if (Time.time - lastClickTime > comboTimeWindow)

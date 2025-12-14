@@ -24,7 +24,6 @@ public class SwordColliderScript : MonoBehaviour
             EnemyHealth Health = other.GetComponent<EnemyHealth>();
             if (Health != null)
             {
-                
                 // 扣除血量
                 Health.TakeDamage(damageAmount);
             }

@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI; // 引用 AI
 
 public class WolfMonster : MonoBehaviour
 {
@@ -14,28 +16,34 @@ public class WolfMonster : MonoBehaviour
     private StateMachine stateMachine;
     private Dictionary<StateID, IState> states = new Dictionary<StateID, IState>();
 
-    // ★ 新增：生命与死亡标记
+    // 生命与死亡标记
     private EnemyHealth health;
-    private bool isDead = false;
+    private NavMeshAgent agent; // 缓存 Agent
     
-    [Header("Blend Tree 配置")]
-    public string speedParamName = "Speed";   // BlendTree 参数名
-    public float walkBlendValue = 0.5f;       // 走路时 Speed 的值
-    public float runBlendValue  = 1.0f;       // 奔跑时 Speed 的值
-    public float blendDampTime  = 0.1f;       // Animator damping 时间
+    // 状态标记
+    private bool isDead = false;
+    public bool isFrozen = false; // ★ 新增：定身开关
+    private Coroutine freezeCoroutine;
 
-    [HideInInspector] public float currentBlend;  // 当前动画 Speed，用于平滑
-    [HideInInspector] public float targetBlend;   // 目标动画 Speed
+    [Header("Blend Tree 配置")]
+    public string speedParamName = "Speed";   
+    public float walkBlendValue = 0.5f;       
+    public float runBlendValue  = 1.0f;       
+    public float blendDampTime  = 0.1f;       
+
+    [HideInInspector] public float currentBlend;  
+    [HideInInspector] public float targetBlend;   
 
     private void Start()
     {
+        agent = GetComponent<NavMeshAgent>();
         stateMachine = new StateMachine();
 
-        // ★ 获取 EnemyHealth 并订阅死亡事件
+        // 获取 EnemyHealth 并订阅死亡事件
         health = GetComponent<EnemyHealth>();
         if (health == null)
         {
-            Debug.LogError("[StoneMonster] 缺少 EnemyHealth 组件！");
+            Debug.LogError("[WolfMonster] 缺少 EnemyHealth 组件！");
         }
         else
         {
@@ -48,13 +56,11 @@ public class WolfMonster : MonoBehaviour
         states[StateID.Attacking] = new WolfFightState(this);
         states[StateID.Die]       = new WolfDieState(this);
 
-        // 注册状态到状态机（★ 补上 Die 的注册）
         stateMachine.AddState(StateID.Idle,      states[StateID.Idle]);
         stateMachine.AddState(StateID.Walking,   states[StateID.Walking]);
         stateMachine.AddState(StateID.Attacking, states[StateID.Attacking]);
-        stateMachine.AddState(StateID.Die,       states[StateID.Die]);  // ★
+        stateMachine.AddState(StateID.Die,       states[StateID.Die]);
 
-        // 设置初始状态
         stateMachine.ChangeState(states[StateID.Idle]);
     }
 
@@ -63,16 +69,74 @@ public class WolfMonster : MonoBehaviour
         if (health != null) health.OnDied -= HandleDied;
     }
 
+    // ★★★ 外部调用的定身接口 ★★★
+    public void Freeze(float duration)
+    {
+        if (isDead) return;
+
+        if (freezeCoroutine != null) StopCoroutine(freezeCoroutine);
+        freezeCoroutine = StartCoroutine(FreezeRoutine(duration));
+    }
+
+    // ★★★ 绝对定身逻辑 ★★★
+    IEnumerator FreezeRoutine(float duration)
+    {
+        isFrozen = true;
+
+        // 1. 物理刹车
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.velocity = Vector3.zero;
+            agent.isStopped = true;
+            agent.updatePosition = false;
+            agent.updateRotation = false;
+            agent.ResetPath();
+        }
+
+        // 2. 动画暂停
+        float originalAnimSpeed = 1f;
+        if (animator != null)
+        {
+            originalAnimSpeed = animator.speed;
+            animator.speed = 0f; 
+        }
+
+        yield return new WaitForSeconds(duration);
+
+        // 3. 恢复
+        if (!isDead)
+        {
+            isFrozen = false;
+            if (animator != null) animator.speed = originalAnimSpeed;
+
+            if (agent != null && agent.isOnNavMesh)
+            {
+                agent.updatePosition = true;
+                agent.updateRotation = true;
+                agent.isStopped = false;
+                // 速度会在 WalkingState 的 Execute 里被 BlendTree 逻辑重新接管
+            }
+        }
+    }
+
     private void Update()
     {
-        // ★ 死亡后不再进行距离状态切换，只让当前死亡状态运行
+        // 1. 死亡优先级最高
         if (isDead)
         {
             stateMachine.Update();
             return;
         }
 
+        // 2. ★ 定身优先级第二
+        if (isFrozen)
+        {
+            return; // 彻底切断 AI 思考
+        }
+
         stateMachine.Update();
+
+        if (player == null) return;
 
         float distance = Vector3.Distance(transform.position, player.position);
 
@@ -84,14 +148,24 @@ public class WolfMonster : MonoBehaviour
             stateMachine.ChangeState(states[StateID.Idle]);
     }
 
-    // ★ 收到死亡事件 → 切换到 Die
     private void HandleDied()
     {
         if (isDead) return;
+
+        // ★ 如果死的时候正在被定身，必须强制解除
+        if (isFrozen)
+        {
+            if (freezeCoroutine != null) StopCoroutine(freezeCoroutine);
+            isFrozen = false;
+            if (animator != null) animator.speed = 1f;
+            if (agent != null) { agent.updatePosition = true; agent.updateRotation = true; }
+        }
+
         isDead = true;
         stateMachine.ChangeState(states[StateID.Die]);
     }
 }
+
 #region ==== 各个状态实现 ====
 
 public class WolfIdleState : IState
@@ -136,18 +210,23 @@ public class WolfWalkState : IState
 
         if (agent != null)
         {
-            agent.isStopped = false;
-            agent.speed = 8f; // 或者后面根据 blend 再调
+            // ★ 修复：如果是被定身状态切进来（虽然 Update 拦截了不太可能，但保险起见），不开启 Agent
+            if (!monster.isFrozen)
+            {
+                agent.isStopped = false;
+                agent.speed = 8f; 
+            }
         }
 
-        // 初始先用走路的 blend 值
         monster.currentBlend = monster.runBlendValue;
         monster.targetBlend  = monster.runBlendValue;
-        //monster.animator.SetFloat("Speed", monster.currentBlend);
     }
 
     public void Execute()
     {
+        // ★ 核心修复：定身时禁止 BlendTree 计算和位移
+        if (monster.isFrozen) return;
+
         if (monster.player == null || agent == null)
             return;
 
@@ -168,32 +247,23 @@ public class WolfWalkState : IState
         else
             agent.isStopped = false;
 
-        // ===== 2. 决定是“走得慢”还是“跑得快” =====
+        // ===== 2. BlendTree 计算 =====
         float distance = Vector3.Distance(monster.transform.position, monster.player.position);
 
-        // 举例：离玩家远一点 → 跑；离得近 → 比较像走
-        // 你可以按自己需求调整这个 InverseLerp 的区间和方向
         float t = Mathf.InverseLerp(monster.fightDistance, monster.walkDistance, distance);
-        // t: 0 附近 = fightDistance(比较近)，1 附近 = walkDistance(比较远)
-
-        // 根据 t 在 walk 和 run 之间插值
         monster.targetBlend = Mathf.Lerp(monster.runBlendValue, monster.walkBlendValue, t);
-        // 也可以反过来，视你想远处跑还是近处跑
+        
         monster.animator.SetFloat("Speed", monster.targetBlend, 0.1f, Time.deltaTime);
         
-
-        // （可选）让 NavMeshAgent 的 speed 也跟动画同步
-        float maxMoveSpeed = 10f;   // 跑步速度
-        float minMoveSpeed = 3.5f; // 慢走速度
+        // 同步 Agent 速度
+        float maxMoveSpeed = 10f;   
+        float minMoveSpeed = 3.5f; 
         float moveSpeed = Mathf.Lerp(minMoveSpeed, maxMoveSpeed, Mathf.InverseLerp(
             monster.walkBlendValue,
             monster.runBlendValue,
             monster.targetBlend
         ));
         agent.speed = moveSpeed;
-        
-        Debug.Log("blend value"+monster.targetBlend);
-        Debug.Log("move speed"+moveSpeed);
     }
 
     public void Exit()
@@ -202,7 +272,6 @@ public class WolfWalkState : IState
             agent.isStopped = true;
 
         monster.animator.SetBool("isWalk", false);
-        // 离开状态可以不用强行改 Speed，交给下一个状态自己设置
     }
 }
 
@@ -221,51 +290,36 @@ public class WolfFightState : IState
     public void Enter()
     {
         monster.animator.SetBool("isFight", true);
-        agent.SetDestination(monster.transform.position);
+        if(agent != null) agent.SetDestination(monster.transform.position);
 
-        // 获取 HandCollider 物体上的 Collider
         Collider[] colliders = monster.GetComponentsInChildren<Collider>();
-        
         foreach (var collider in colliders)
         {
-            if (collider.gameObject.name == "HandCollider") // 判断是否是目标物体
+            if (collider.gameObject.name == "HandCollider") 
             {
-                // 获取 HandColliderScript 组件
                 handColliderScript = collider.GetComponent<HandColliderScript>();
-                if (handColliderScript != null)
-                {
-                    handColliderScript.EnableDamageDetection(true); // 开启伤害检测
-                }
-                else
-                {
-                    Debug.LogError("HandCollider 上未找到 HandColliderScript 脚本！");
-                }
-                break; // 找到之后退出循环
+                if (handColliderScript != null) handColliderScript.EnableDamageDetection(true);
+                break; 
             }
-        }
-
-        if (handColliderScript == null)
-        {
-            Debug.LogError("未找到 HandCollider 或 HandColliderScript 脚本！");
         }
     }
 
     public void Execute()
     {
+        // ★ 修复：定身时禁止旋转
+        if (monster.isFrozen) return;
+
         if (monster.player == null) return;
 
         Vector3 lookDir = monster.player.position - monster.transform.position;
-        lookDir.y = 0; // 避免垂直旋转
+        lookDir.y = 0; 
         if (lookDir.sqrMagnitude > 0.1f)
             monster.transform.rotation = Quaternion.Slerp(monster.transform.rotation, Quaternion.LookRotation(lookDir), 5f * Time.deltaTime);
     }
 
     public void Exit()
     {
-        if (handColliderScript != null)
-        {
-            handColliderScript.EnableDamageDetection(false); // 退出战斗时禁用伤害检测
-        }
+        if (handColliderScript != null) handColliderScript.EnableDamageDetection(false);
         monster.animator.SetBool("isFight", false);
     }
 }
@@ -285,38 +339,24 @@ public class WolfDieState : IState
 
     public void Enter()
     {
-        // 停止寻路
         if (agent != null)
         {
             agent.isStopped = true;
             agent.ResetPath();
         }
 
-        // 关闭所有碰撞，避免继续打/被打
-        foreach (var c in allColliders)
-        {
-            c.enabled = false;
-        }
+        foreach (var c in allColliders) c.enabled = false;
 
-        // 播放死亡动画（你也可以改用触发器：SetTrigger("Die")）
         monster.animator.SetBool("isIdle",  false);
         monster.animator.SetBool("isWalk",  false);
         monster.animator.SetBool("isFight", false);
         monster.animator.SetTrigger("isDie");
 
-        // 可选：几秒后销毁尸体
-         Object.Destroy(monster.gameObject, 2f);
+         Object.Destroy(monster.gameObject, 4f); // 配合消融延迟
     }
 
-    public void Execute()
-    {
-        // 死亡状态通常无需执行逻辑；可等待动画事件回调做掉落/销毁
-    }
-
-    public void Exit()
-    {
-        // 一般不会离开死亡状态
-    }
+    public void Execute() { }
+    public void Exit() { }
 }
 
 #endregion
