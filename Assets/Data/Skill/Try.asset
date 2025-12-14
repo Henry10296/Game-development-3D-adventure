@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillName: 1
   skillType: 0
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 21300000, guid: 85bae189d75697f4c8d35789cb1102fc, type: 3}
   Cost: 10
   cooldown: 10
   damage: 3

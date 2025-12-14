@@ -1,13 +1,15 @@
 // Health.cs
 using System;
 using UnityEngine;
+using Action = System.Action;
 
 public class Health : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100f;
     public float MaxHealth => maxHealth;
 
-    public float CurrentHealth { get; private set; }
+
+    public float CurrentHealth;
 
     public bool IsDead => CurrentHealth <= 0f;
 
@@ -67,11 +69,8 @@ public class Health : MonoBehaviour
         OnHealthChanged?.Invoke(CurrentHealth, maxHealth, CurrentHealth - before);
         OnDied?.Invoke();
     }
-
-    ///
-    ///案例
-    ///
-    //发布
+    
+    /*//发布
     private void fabu()
     {
         //受到伤害，计算=>当前生命值-伤害值
@@ -87,5 +86,5 @@ public class Health : MonoBehaviour
     {
         e.CurrentHealth=1; //当前生命值
         e.MaxHealth=2; //最大生命值
-    }
+    }*/
 }
