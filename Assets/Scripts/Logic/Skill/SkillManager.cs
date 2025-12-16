@@ -41,7 +41,7 @@ public class SkillManager : MonoBehaviour
                 if (skill != null && skill.CanCast())
                 {
                     _animator.SetTrigger("Attack");
-                    skill.Execute();
+                    skill.Cast();
                     Debug.Log($"Cast {skill.Data.skillName}");
                 }
             }

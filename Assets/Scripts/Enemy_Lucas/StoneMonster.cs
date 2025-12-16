@@ -142,19 +142,13 @@ public class StoneMonster : MonoBehaviour
     private void HandleDied()
     {
         if (isDead) return;
-        
-        // ★ 如果死的时候正在被定身，必须强制解除，否则死亡动画播不出来
-        if (isFrozen)
-        {
-            if (freezeCoroutine != null) StopCoroutine(freezeCoroutine);
-            isFrozen = false;
-            if (animator != null) animator.speed = 1f; // 恢复动画速度以便播放死亡
-            if (agent != null) { agent.updatePosition = true; agent.updateRotation = true; }
-        }
-
         isDead = true;
+        
+        PlayerManager.Instance.AddPneuma(pneumaReward);
         stateMachine.ChangeState(states[StateID.Die]);
     }
+
+    public float pneumaReward=10f;
 }
 
 
@@ -324,12 +318,6 @@ public class StoneDieState : IState
             agent.ResetPath();
         }
 
-        // 关闭所有碰撞，避免继续打/被打
-        foreach (var c in allColliders)
-        {
-            c.enabled = false;
-        }
-
         // 播放死亡动画（你也可以改用触发器：SetTrigger("Die")）
         monster.animator.SetBool("isIdle",  false);
         monster.animator.SetBool("isWalk",  false);
@@ -337,7 +325,7 @@ public class StoneDieState : IState
         monster.animator.SetTrigger("isDie");
 
         // 可选：几秒后销毁尸体
-         Object.Destroy(monster.gameObject, 10f);
+         Object.Destroy(monster.gameObject, 5f);
     }
 
     public void Execute()

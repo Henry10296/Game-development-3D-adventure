@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-public static class EventBus
+public class EventBus:IEventBus
 {
     /// <summary>
     /// 事件表，存储事件类型和对应的委托
@@ -13,7 +13,7 @@ public static class EventBus
     /// </summary>
     /// <param name="listener"></param>
     /// <typeparam name="T"></typeparam>
-    public static void Subscribe<T>(Action<T> listener)
+    public void Subscribe<T>(Action<T> listener)
     {
         if (eventTable.TryGetValue(typeof(T), out var del))
             eventTable[typeof(T)] = Delegate.Combine(del, listener);
@@ -26,7 +26,7 @@ public static class EventBus
     /// </summary>
     /// <param name="listener"></param>
     /// <typeparam name="T"></typeparam>
-    public static void Unsubscribe<T>(Action<T> listener)
+    public  void Unsubscribe<T>(Action<T> listener)
     {
         if (eventTable.TryGetValue(typeof(T), out var del))
         {
@@ -41,7 +41,7 @@ public static class EventBus
     /// </summary>
     /// <param name="eventData"></param>
     /// <typeparam name="T"></typeparam>
-    public static void Publish<T>(T eventData)
+    public  void Publish<T>(T eventData)
     {
         if (eventTable.TryGetValue(typeof(T), out var del))
             (del as Action<T>)?.Invoke(eventData);
@@ -50,11 +50,17 @@ public static class EventBus
     /// 取消发布事件
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public static void UnPublish<T>()
+    public  void UnPublish<T>()
     {
         if (eventTable.ContainsKey(typeof(T)))
         {
             eventTable.Remove(typeof(T));
         }
     }
+}
+
+public interface IEventBus
+{
+    public void Publish<T>(T eventData);
+    public void Subscribe<T>(Action<T> listener);
 }

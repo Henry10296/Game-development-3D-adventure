@@ -32,7 +32,9 @@ public class WolfMonster : MonoBehaviour
     public float blendDampTime  = 0.1f;       
 
     [HideInInspector] public float currentBlend;  
-    [HideInInspector] public float targetBlend;   
+    [HideInInspector] public float targetBlend; 
+    
+    public float pneumaReward=10f;
 
     private void Start()
     {
@@ -162,6 +164,9 @@ public class WolfMonster : MonoBehaviour
         }
 
         isDead = true;
+        
+        PlayerManager.Instance.AddPneuma(pneumaReward);
+        
         stateMachine.ChangeState(states[StateID.Die]);
     }
 }
