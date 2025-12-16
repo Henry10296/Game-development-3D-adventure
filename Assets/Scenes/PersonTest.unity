@@ -36949,6 +36949,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2141216285}
     - target: {fileID: 8952120734613437360, guid: 97909ded206dc6f40b4fb9b6b4a3262f, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: 5b0b430c0b2562b47b49b7841ac9e085, type: 2}
+    - target: {fileID: 8952120734613437360, guid: 97909ded206dc6f40b4fb9b6b4a3262f, type: 3}
       propertyPath: m_WarningMessage
       value: 
       objectReference: {fileID: 0}
