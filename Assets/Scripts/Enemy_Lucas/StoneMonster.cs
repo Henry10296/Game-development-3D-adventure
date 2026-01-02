@@ -198,7 +198,7 @@ public class StoneWalkState : IState
         if (agent != null)
         {
             agent.isStopped = false;
-            agent.speed = 8f; // 你可以根据怪物类型自定义
+            agent.speed = 2f; // 你可以根据怪物类型自定义
         }
     }
 
