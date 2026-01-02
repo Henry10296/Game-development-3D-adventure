@@ -4,14 +4,6 @@ public class Play : MonoBehaviour
 {
     public static Play instance;
 
-    [Header("Lock-On Settings")]
-    public LayerMask enemyLayer;          // 敌人所在的层
-    public bool isLockingOn = false;      // 是否正在锁敌
-    public float lockRotationSpeed = 720f; // 锁敌旋转速度
-    private Transform targetEnemy;        // 当前锁定的敌人
-
-
-
     [Header("Movement Settings")]
     public float movementSpeed = 3f;
     public float rotationSpeed = 450f;
@@ -71,7 +63,6 @@ public class Play : MonoBehaviour
 
     void Update()
     {
-        HandleLockOn();   // 锁敌逻辑
         HandleMovement();
         HandleAttack();
         HandleJump();
@@ -113,8 +104,8 @@ public class Play : MonoBehaviour
         if (CC.enabled)
             CC.Move(finalMove * Time.deltaTime);
 
-        // 转向角色
-        if (!isLockingOn && movementAmount > 0.01f)
+        // 转向角色（✔ 攻击时也可以旋转）
+        if (movementAmount > 0.01f)
         {
             Quaternion lookRotation = Quaternion.LookRotation(MovementDirection);
             transform.rotation = Quaternion.RotateTowards(
@@ -123,12 +114,11 @@ public class Play : MonoBehaviour
                 rotationSpeed * Time.deltaTime
             );
         }
-
     }
 
-
-    #region 攻击与蓄力系统
-
+    // ======================
+    //     攻击与蓄力系统
+    // ======================
     void HandleAttack()
     {
         // // 鼠标按下：准备计时蓄力
@@ -198,7 +188,7 @@ public class Play : MonoBehaviour
         if (Time.time - lastClickTime > comboTimeWindow)
             clickCount = 0;
     }
-    
+
 
     void PlayNextAttack()
     {
@@ -211,7 +201,7 @@ public class Play : MonoBehaviour
             swordCollider.EnableDamageDetection(true);
     }
 
-#endregion
+
     // ======================
     //       跳跃系统
     // ======================
@@ -279,53 +269,6 @@ public class Play : MonoBehaviour
             isAttacking = false;
         }
     }
-
-    void HandleLockOn()
-    {
-        isLockingOn = Input.GetMouseButton(2); // 按住鼠标中键
-
-        if (isLockingOn)
-        {
-            // 找到最近敌人
-            targetEnemy = FindClosestEnemy();
-
-            if (targetEnemy != null)
-            {
-                Vector3 directionToEnemy = targetEnemy.position - transform.position;
-                directionToEnemy.y = 0; // 只水平旋转
-                if (directionToEnemy.sqrMagnitude > 0.001f)
-                {
-                    Quaternion targetRotation = Quaternion.LookRotation(directionToEnemy);
-                    transform.rotation = Quaternion.RotateTowards(
-                        transform.rotation,
-                        targetRotation,
-                        lockRotationSpeed * Time.deltaTime
-                    );
-                }
-            }
-        }
-    }
-
-    Transform FindClosestEnemy()
-    {
-        Collider[] enemies = Physics.OverlapSphere(transform.position, 10f, enemyLayer);
-        Transform closest = null;
-        float minDist = Mathf.Infinity;
-
-        foreach (Collider col in enemies)
-        {
-            float dist = (col.transform.position - transform.position).sqrMagnitude;
-            if (dist < minDist)
-            {
-                minDist = dist;
-                closest = col.transform;
-            }
-        }
-
-        return closest;
-    }
-
-
 
     private void SurfaceCheck()
     {
