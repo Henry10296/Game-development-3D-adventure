@@ -22,22 +22,27 @@ namespace Scripts_lfn.UI.Player
 
         private void OnEnable()
         {
-            //if (targetHealth != null)
-            PlayerManager.Instance.OnHealthChanged += HandleHealthChanged;
-
-            // —— 初始化：第一时间按当前生命值刷新一次 UI
-            ImmediateRefresh();
-
-            // —— 抗时序兜底：等到一帧结束，再强制刷新一次
+            // 1. 先检查单例是否存在
+            if (PlayerManager.Instance != null)
+            {
+                PlayerManager.Instance.OnHealthChanged += HandleHealthChanged;
+        
+                // 只有单例存在时，才能去读它的数据
+                ImmediateRefresh(); 
+            }
+    
+            // 2. Coroutine 可以保留，作为“下一帧”的补救措施（那时候单例肯定好了）
             StartCoroutine(RefreshAtEndOfFrame());
         }
 
         private void OnDisable()
         {
-            //if (targetHealth != null)
-            PlayerManager.Instance.OnHealthChanged -= HandleHealthChanged;
+            // 同样要检查，防止游戏退出时单例已经被销毁了导致报错
+            if (PlayerManager.Instance != null)
+            {
+                PlayerManager.Instance.OnHealthChanged -= HandleHealthChanged;
+            }
         }
-
         private IEnumerator RefreshAtEndOfFrame()
         {
             yield return new WaitForEndOfFrame();
