@@ -3178,6 +3178,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Game
       objectReference: {fileID: 0}
+    - target: {fileID: 8086926042224520135, guid: 8dfd172ac41e3418dbe0829e560066cc, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8795721773854515617, guid: 8dfd172ac41e3418dbe0829e560066cc, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3865,7 +3873,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_MinRegionArea: 2
-  m_NavMeshData: {fileID: 23800000, guid: fc54f714e8e2e4dcc93af67d4b357412, type: 2}
+  m_NavMeshData: {fileID: 23800000, guid: fc2b707276e13416fbdaf7f572bf929c, type: 2}
   m_BuildHeightMesh: 0
 --- !u!4 &1701090256
 Transform:
@@ -19802,7 +19810,7 @@ RectTransform:
   m_Father: {fileID: 2123978980728333015}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 102, y: 16}
   m_SizeDelta: {x: 99.7128, y: -984.4227}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -33169,7 +33177,7 @@ RectTransform:
   m_Father: {fileID: 1707672184010796184}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 102, y: 16}
   m_SizeDelta: {x: 99.7128, y: -984.4227}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -36714,7 +36722,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3652741073285168740
 Transform:
   m_ObjectHideFlags: 0
@@ -40723,7 +40731,7 @@ RectTransform:
   m_Father: {fileID: 899461664770121464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 18.778694, y: -10}
   m_SizeDelta: {x: 297.5378, y: 213.7674}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -42703,7 +42711,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   walkDistance: 20
-  fightDistance: 2.5
+  fightDistance: 1.5
   player: {fileID: 1654731262277992238}
   animator: {fileID: 8213438742302793261}
   isFrozen: 0
@@ -45627,7 +45635,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &4971657568436914043
 GameObject:
   m_ObjectHideFlags: 0
@@ -72964,7 +72972,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!1 &8131900857352919217
 GameObject:
   m_ObjectHideFlags: 0
@@ -73428,7 +73436,7 @@ Animator:
   m_GameObject: {fileID: 4968208211368134561}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 5cda127c24def52448d3a52da7faf1fd, type: 3}
-  m_Controller: {fileID: 9100000, guid: 6295a56ebbc079246b077763199baea3, type: 2}
+  m_Controller: {fileID: 9100000, guid: bb66f31ab9788d8448a989aae762e9e2, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -74858,7 +74866,7 @@ RectTransform:
   m_Father: {fileID: 8216575845837840540}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 18.778694, y: -10}
   m_SizeDelta: {x: 297.5378, y: 213.7674}
   m_Pivot: {x: 0.5, y: 0.5}
