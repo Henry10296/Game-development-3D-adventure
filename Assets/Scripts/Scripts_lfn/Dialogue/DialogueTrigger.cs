@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 using System.Collections.Generic;
 
 public class DialogueTrigger : MonoBehaviour
@@ -44,4 +44,4 @@ public class DialogueTrigger : MonoBehaviour
         // 4. 开始对话
         DialogueManager.Instance.LoadDialogue(lines, startId);
     }
-}
+}*/

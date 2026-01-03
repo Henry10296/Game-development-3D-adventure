@@ -50,6 +50,7 @@ public class SkillData :ScriptableObject
     /// 效果预制体
     /// </summary>
     public GameObject effectPrefab;
+    public GameObject hiteffectPrefab;
 
 }
 [CreateAssetMenu(menuName = "Skills/ActiveSkill")]
@@ -91,6 +92,7 @@ public class SkillBase : ISkill
     public SkillData Data { get; private set; }
     protected float currentCooldown;
     protected Play player;
+    
     protected PlayerRuntimeStat PlayerStat;
 
     public SkillBase(SkillData data, Play player,PlayerRuntimeStat playerStat)
@@ -102,14 +104,14 @@ public class SkillBase : ISkill
 
     public virtual bool CanCast()
     {
-        return currentCooldown <= 0 /*&& player.currentMana >= Data.manaCost*/;
+        return currentCooldown <= 0 && PlayerStat.pneuma >= Data.Cost;
     }
 
     public void Cast()
     {
         if (!CanCast()) return;
-        /*player.currentMana -= Data.manaCost;
-        currentCooldown = Data.cooldown;*/
+        PlayerStat.pneuma = Mathf.Max(0f, PlayerStat.pneuma - Data.Cost);
+        currentCooldown = Data.cooldown;
         Execute();
     }
 

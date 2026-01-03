@@ -5,7 +5,8 @@ public class PlayerManager : MonoBehaviour
 {
     [SerializeField] private PlayerStat statConfig;  // 绑定 ScriptableObject 配置
     [SerializeField]public PlayerRuntimeStat _runtimeStat;           // 运行时实例
-    public PlayerManager Instance { get; private set; }
+    public static PlayerManager Instance { get; private set; }
+    public event Action<float, float, float> OnHealthChanged;
     
     private void Awake()
     {
@@ -38,17 +39,28 @@ public class PlayerManager : MonoBehaviour
         _runtimeStat.attack= statConfig.PlayerStatData.attack;
 
     }
+
     /// <summary>
     /// 是否升级
     /// </summary>
     /// <returns></returns>
     /*public bool isLevelUp()
     {
-        if () 
-        { 
+        if ()
+        {
             return true;
         }
         return false;
     }*/
+    public  void AddPneuma(float pneuma)
+    {
+        _runtimeStat.pneuma += pneuma;
+    }
+
+    public void Damage(float damage)
+    {
+       // Debug.LogError(damage );
+        _runtimeStat.currentHealth -= damage;
+    }
     public PlayerRuntimeStat RuntimeStat => _runtimeStat;
 }

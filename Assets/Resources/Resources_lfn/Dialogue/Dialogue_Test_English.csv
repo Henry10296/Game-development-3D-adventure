@@ -1,6 +1,6 @@
 id,nextId,speaker,portrait,text,audio,animTrigger,choices
-D1,D2,Wukong,,"Master, look at that demonic aura ahead...",,,
+D1,D2,Wukong,,"Master, look at that demonic aura ahead...",,, 
 D2,D3,Master,,Don't be rash. Just observe first.,,,
-D3,,Wukong,,Would you like to get some information first?,,,D3_A:Go gather information;D3_B:Charge in directly
+D3,,Wukong,,Would you like to get some information first?,,,D3_A goes to gather information; D3_B barged in directly
 D3_A,END,Wukong,,Then I'll go and ask passers-by nearby first.,,,
 D3_B,END,Wukong,,Who cares? Just charge in!,,,

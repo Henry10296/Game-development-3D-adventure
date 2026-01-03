@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class StoneMonster : MonoBehaviour
 {
@@ -14,38 +16,36 @@ public class StoneMonster : MonoBehaviour
     private StateMachine stateMachine;
     private Dictionary<StateID, IState> states = new Dictionary<StateID, IState>();
 
-    // ★ 新增：生命与死亡标记
     private EnemyHealth health;
+    private NavMeshAgent agent; // 缓存 Agent 引用
+
+    // 状态标记
     private bool isDead = false;
+    private bool isFrozen = false; // ★ 新增：定身开关
+    private Coroutine freezeCoroutine; // 记录当前的定身协程
 
     private void Start()
     {
+        agent = GetComponent<NavMeshAgent>();
         stateMachine = new StateMachine();
 
-        // ★ 获取 EnemyHealth 并订阅死亡事件
         health = GetComponent<EnemyHealth>();
-        if (health == null)
-        {
-            Debug.LogError("[StoneMonster] 缺少 EnemyHealth 组件！");
-        }
-        else
+        if (health != null)
         {
             health.OnDied += HandleDied;
         }
 
-        // 初始化各状态
+        // 初始化状态
         states[StateID.Idle]      = new StoneIdleState(this);
         states[StateID.Walking]   = new StoneWalkState(this);
         states[StateID.Attacking] = new StoneFightState(this);
         states[StateID.Die]       = new StoneDieState(this);
 
-        // 注册状态到状态机（★ 补上 Die 的注册）
         stateMachine.AddState(StateID.Idle,      states[StateID.Idle]);
         stateMachine.AddState(StateID.Walking,   states[StateID.Walking]);
         stateMachine.AddState(StateID.Attacking, states[StateID.Attacking]);
-        stateMachine.AddState(StateID.Die,       states[StateID.Die]);  // ★
+        stateMachine.AddState(StateID.Die,       states[StateID.Die]);
 
-        // 设置初始状态
         stateMachine.ChangeState(states[StateID.Idle]);
     }
 
@@ -54,16 +54,80 @@ public class StoneMonster : MonoBehaviour
         if (health != null) health.OnDied -= HandleDied;
     }
 
+    // ★★★ 外部调用的定身接口 ★★★
+    public void Freeze(float duration)
+    {
+        if (isDead) return; // 死了就不能被定身了
+
+        // 如果已经在定身，先停止旧的，重新计时
+        if (freezeCoroutine != null) StopCoroutine(freezeCoroutine);
+        freezeCoroutine = StartCoroutine(FreezeRoutine(duration));
+    }
+
+    // ★★★ 绝对定身逻辑 ★★★
+    IEnumerator FreezeRoutine(float duration)
+    {
+        isFrozen = true;
+
+        // 1. 物理层刹车
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.velocity = Vector3.zero;     // 动能归零
+            agent.isStopped = true;            // 逻辑停止
+            agent.updatePosition = false;      // 禁止修改位移
+            agent.updateRotation = false;      // 禁止修改旋转
+            agent.ResetPath();                 // 清空路径
+        }
+
+        // 2. 视觉层刹车 (暂停动画)
+        float originalAnimSpeed = 1f;
+        if (animator != null)
+        {
+            originalAnimSpeed = animator.speed;
+            animator.speed = 0f; // 动画暂停
+        }
+
+        // 等待定身时间
+        yield return new WaitForSeconds(duration);
+
+        // 3. 恢复
+        if (!isDead)
+        {
+            isFrozen = false; // 解锁 Update
+
+            // 恢复动画
+            if (animator != null) animator.speed = originalAnimSpeed;
+
+            // 恢复 Agent
+            if (agent != null && agent.isOnNavMesh)
+            {
+                agent.updatePosition = true;
+                agent.updateRotation = true;
+                agent.isStopped = false; 
+                // 此时状态机会在下一帧接管，根据距离重新 SetDestination
+            }
+        }
+    }
+
     private void Update()
     {
-        // ★ 死亡后不再进行距离状态切换，只让当前死亡状态运行
+        // 1. 死亡优先级最高
         if (isDead)
         {
             stateMachine.Update();
             return;
         }
 
+        // 2. ★ 定身优先级第二：如果被定身，直接 RETURN，完全切断 AI 思考
+        if (isFrozen)
+        {
+            return; 
+        }
+
+        // 3. 正常的 AI 状态机更新
         stateMachine.Update();
+
+        if (player == null) return;
 
         float distance = Vector3.Distance(transform.position, player.position);
 
@@ -75,14 +139,19 @@ public class StoneMonster : MonoBehaviour
             stateMachine.ChangeState(states[StateID.Idle]);
     }
 
-    // ★ 收到死亡事件 → 切换到 Die
     private void HandleDied()
     {
         if (isDead) return;
         isDead = true;
+        
+        PlayerManager.Instance.AddPneuma(pneumaReward);
         stateMachine.ChangeState(states[StateID.Die]);
     }
+
+    public float pneumaReward=10f;
 }
+
+
 #region ==== 各个状态实现 ====
 
 public class StoneIdleState : IState
@@ -129,7 +198,7 @@ public class StoneWalkState : IState
         if (agent != null)
         {
             agent.isStopped = false;
-            agent.speed = 8f; // 你可以根据怪物类型自定义
+            agent.speed = 2f; // 你可以根据怪物类型自定义
         }
     }
 
@@ -249,12 +318,6 @@ public class StoneDieState : IState
             agent.ResetPath();
         }
 
-        // 关闭所有碰撞，避免继续打/被打
-        foreach (var c in allColliders)
-        {
-            c.enabled = false;
-        }
-
         // 播放死亡动画（你也可以改用触发器：SetTrigger("Die")）
         monster.animator.SetBool("isIdle",  false);
         monster.animator.SetBool("isWalk",  false);
@@ -262,7 +325,7 @@ public class StoneDieState : IState
         monster.animator.SetTrigger("isDie");
 
         // 可选：几秒后销毁尸体
-         Object.Destroy(monster.gameObject, 2f);
+         Object.Destroy(monster.gameObject, 5f);
     }
 
     public void Execute()

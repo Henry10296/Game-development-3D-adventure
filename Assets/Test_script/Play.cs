@@ -4,6 +4,14 @@ public class Play : MonoBehaviour
 {
     public static Play instance;
 
+    [Header("Lock-On Settings")]
+    public LayerMask enemyLayer;          // 敌人所在的层
+    public bool isLockingOn = false;      // 是否正在锁敌
+    public float lockRotationSpeed = 720f; // 锁敌旋转速度
+    private Transform targetEnemy;        // 当前锁定的敌人
+
+
+
     [Header("Movement Settings")]
     public float movementSpeed = 3f;
     public float rotationSpeed = 450f;
@@ -63,6 +71,7 @@ public class Play : MonoBehaviour
 
     void Update()
     {
+        HandleLockOn();   // 锁敌逻辑
         HandleMovement();
         HandleAttack();
         HandleJump();
@@ -104,8 +113,8 @@ public class Play : MonoBehaviour
         if (CC.enabled)
             CC.Move(finalMove * Time.deltaTime);
 
-        // 转向角色（✔ 攻击时也可以旋转）
-        if (movementAmount > 0.01f)
+        // 转向角色
+        if (!isLockingOn && movementAmount > 0.01f)
         {
             Quaternion lookRotation = Quaternion.LookRotation(MovementDirection);
             transform.rotation = Quaternion.RotateTowards(
@@ -114,14 +123,15 @@ public class Play : MonoBehaviour
                 rotationSpeed * Time.deltaTime
             );
         }
+
     }
 
-    // ======================
-    //     攻击与蓄力系统
-    // ======================
+
+    #region 攻击与蓄力系统
+
     void HandleAttack()
     {
-        // 鼠标按下：准备计时蓄力
+        // // 鼠标按下：准备计时蓄力
         if (Input.GetMouseButtonDown(0))
         {
             if (isAttacking) return; // ✔ 只禁止连打，不禁止移动
@@ -131,8 +141,10 @@ public class Play : MonoBehaviour
 
             // 连击计时
             float dt = Time.time - lastClickTime;
+            // 如果两次点击间隔在连击窗口时间内，则增加连击数
             if (dt <= comboTimeWindow)
                 clickCount++;
+            // 否则，重置为第一次点击
             else
                 clickCount = 1;
 
@@ -144,9 +156,10 @@ public class Play : MonoBehaviour
         {
             holdTime += Time.deltaTime;
 
+            // 如果长按时间达到蓄力阈值
             if (holdTime >= holdThreshold)
             {
-                anim.SetTrigger("Charge");
+                anim.SetTrigger("Charge"); // 触发蓄力动画
                 Debug.Log("⚡ 蓄力动画");
 
                 isHolding = false;
@@ -158,30 +171,34 @@ public class Play : MonoBehaviour
         // 松开触发普通攻击或连击
         if (Input.GetMouseButtonUp(0))
         {
+            // 只有在【长按时间未达到蓄力阈值】 并且 【当前不在攻击状态】时，才判定为普通攻击/连击
             if (holdTime < holdThreshold && !isAttacking)
             {
+                // 如果连击数达到连击阈值
                 if (clickCount >= comboThreshold)
                 {
-                    anim.SetTrigger("ComboAttack");
-                    clickCount = 0;
+                    anim.SetTrigger("ComboAttack"); // 触发连击动画
+                    clickCount = 0; // 连击结束，重置连击数
                 }
                 else
                 {
-                    PlayNextAttack();
+                    PlayNextAttack(); // 播放普通攻击的下一段
                 }
 
                 isAttacking = true; // ✔ 进入攻击锁
             }
 
+            // 无论是否触发攻击，鼠标松开时都停止蓄力计时
             isHolding = false;
             holdTime = 0f;
         }
 
-        // 超时自动取消连击
+        // 超时自动取消连击 (此行通常放置在 Update() 循环中)
+        // 如果上一次点击的时间与现在的时间差超过了连击窗口，则重置连击数
         if (Time.time - lastClickTime > comboTimeWindow)
             clickCount = 0;
     }
-
+    
 
     void PlayNextAttack()
     {
@@ -194,7 +211,7 @@ public class Play : MonoBehaviour
             swordCollider.EnableDamageDetection(true);
     }
 
-
+#endregion
     // ======================
     //       跳跃系统
     // ======================
@@ -262,6 +279,53 @@ public class Play : MonoBehaviour
             isAttacking = false;
         }
     }
+
+    void HandleLockOn()
+    {
+        isLockingOn = Input.GetMouseButton(2); // 按住鼠标中键
+
+        if (isLockingOn)
+        {
+            // 找到最近敌人
+            targetEnemy = FindClosestEnemy();
+
+            if (targetEnemy != null)
+            {
+                Vector3 directionToEnemy = targetEnemy.position - transform.position;
+                directionToEnemy.y = 0; // 只水平旋转
+                if (directionToEnemy.sqrMagnitude > 0.001f)
+                {
+                    Quaternion targetRotation = Quaternion.LookRotation(directionToEnemy);
+                    transform.rotation = Quaternion.RotateTowards(
+                        transform.rotation,
+                        targetRotation,
+                        lockRotationSpeed * Time.deltaTime
+                    );
+                }
+            }
+        }
+    }
+
+    Transform FindClosestEnemy()
+    {
+        Collider[] enemies = Physics.OverlapSphere(transform.position, 10f, enemyLayer);
+        Transform closest = null;
+        float minDist = Mathf.Infinity;
+
+        foreach (Collider col in enemies)
+        {
+            float dist = (col.transform.position - transform.position).sqrMagnitude;
+            if (dist < minDist)
+            {
+                minDist = dist;
+                closest = col.transform;
+            }
+        }
+
+        return closest;
+    }
+
+
 
     private void SurfaceCheck()
     {
