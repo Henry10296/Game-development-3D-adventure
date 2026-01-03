@@ -3566,6 +3566,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c87da05dbc7a94f5cb2bbf0326906fcc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  isLockingOn: 0
+  lockRotationSpeed: 720
   movementSpeed: 3
   rotationSpeed: 450
   fallingSpeed: 0
@@ -3573,6 +3578,12 @@ MonoBehaviour:
   holdThreshold: 2
   comboThreshold: 3
   comboTimeWindow: 0.8
+  surfaceCheckRadius: 0.1
+  surfaceCheckOffset: {x: 0, y: 0, z: 0}
+  onSurface: 0
+  surfaceLayer:
+    serializedVersion: 2
+    m_Bits: 0
   swordCollider: {fileID: 0}
 --- !u!4 &6514774234070343901
 Transform:
