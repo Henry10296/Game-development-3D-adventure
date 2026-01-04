@@ -398,7 +398,7 @@ Animator:
   m_GameObject: {fileID: 1171359853931637977}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 87fc1a1ceb43fa449a316c4c2442423f, type: 3}
-  m_Controller: {fileID: 9100000, guid: 423646abe84c74af79bde90da6a83a2f, type: 2}
+  m_Controller: {fileID: 9100000, guid: 2559295462b76c442ae6fb461fcd314a, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -478,6 +478,7 @@ MonoBehaviour:
   fightDistance: 2
   player: {fileID: 0}
   animator: {fileID: 7448035288401907188}
+  pneumaReward: 10
 --- !u!136 &3721317034939564383
 CapsuleCollider:
   m_ObjectHideFlags: 0

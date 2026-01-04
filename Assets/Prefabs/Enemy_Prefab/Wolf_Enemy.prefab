@@ -5407,6 +5407,7 @@ MonoBehaviour:
   blendDampTime: 0.1
   currentBlend: 0
   targetBlend: 0
+  pneumaReward: 10
 --- !u!195 &6900079632836976603
 NavMeshAgent:
   m_ObjectHideFlags: 0

@@ -2836,6 +2836,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  disintegrationFX: {fileID: 0}
 --- !u!54 &877351856
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3334,8 +3335,7 @@ MonoBehaviour:
   playerTag: Player
   enemyTag: Enemy
   targetLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4031
 --- !u!1 &1054705359
 GameObject:
   m_ObjectHideFlags: 0
@@ -4446,7 +4446,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 1729177293}
   slider: {fileID: 1341964135}
   fillImage: {fileID: 351663756}
   colorGradient:
@@ -5664,7 +5663,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 1729177293}
   slider: {fileID: 1706102835}
   fillImage: {fileID: 1208300344}
   colorGradient:
@@ -5875,7 +5873,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 1729177293}
   slider: {fileID: 1341964135}
   fillImage: {fileID: 351663756}
   colorGradient:
@@ -5923,6 +5920,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  <CurrentHealth>k__BackingField: 0
 --- !u!54 &1729177294
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -6289,7 +6287,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 1729177293}
   slider: {fileID: 1801546835}
   fillImage: {fileID: 413752384}
   colorGradient:
