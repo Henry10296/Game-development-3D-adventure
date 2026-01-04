@@ -432,81 +432,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 78801254}
   m_CullTransparentMesh: 1
---- !u!1 &81420926
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 81420927}
-  - component: {fileID: 81420929}
-  - component: {fileID: 81420928}
-  m_Layer: 5
-  m_Name: Image
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &81420927
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 81420926}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1730896058187801146}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1920, y: 1080}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &81420928
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 81420926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 934768b532310af43a8f0625fdbca9fe, type: 3}
-  m_Type: 3
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 0
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &81420929
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 81420926}
-  m_CullTransparentMesh: 1
 --- !u!1 &150410333
 GameObject:
   m_ObjectHideFlags: 0
@@ -1510,6 +1435,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
+  disintegrationFX: {fileID: 0}
 --- !u!54 &877351856
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -2008,15 +1934,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 697417bc5cea3c3458cc9ef1a0ba2c4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  damageAmount: 10
-  damageCooldown: 1
-  affectPlayers: 0
-  affectEnemies: 1
-  playerTag: Player
-  enemyTag: Enemy
-  targetLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
 --- !u!1 &1054705359
 GameObject:
   m_ObjectHideFlags: 0
@@ -2115,7 +2032,6 @@ RectTransform:
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1143106631}
-  - {fileID: 1253605769}
   m_Father: {fileID: 477029560}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2587,81 +2503,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1236790032}
   m_CullTransparentMesh: 1
---- !u!1 &1253605768
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1253605769}
-  - component: {fileID: 1253605771}
-  - component: {fileID: 1253605770}
-  m_Layer: 5
-  m_Name: Image
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1253605769
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1253605768}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1054705363}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 774.96, y: 442.41}
-  m_SizeDelta: {x: 370.08, y: 195.18}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1253605770
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1253605768}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 853b6f284a139f1448489cacac4c452c, type: 3}
-  m_Type: 3
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 0
-  m_FillAmount: 0.95
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &1253605771
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1253605768}
-  m_CullTransparentMesh: 1
 --- !u!1 &1313311489
 GameObject:
   m_ObjectHideFlags: 0
@@ -2690,14 +2531,14 @@ RectTransform:
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1399598189}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 102, y: 16}
-  m_SizeDelta: {x: 99.7128, y: -984.4227}
+  m_AnchoredPosition: {x: 21.28955, y: 12.945007}
+  m_SizeDelta: {x: -18.09259, y: 246.78998}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1313311491
 MonoBehaviour:
@@ -2766,13 +2607,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2cc3a21046ca20540b556a8a48e322f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialoguePanel: {fileID: 366619959}
-  nameText: {fileID: 78801256}
-  portraitImage: {fileID: 511556220}
-  contentText: {fileID: 380463694}
-  choicesContainer: {fileID: 427830953}
-  choiceButtonPrefab: {fileID: 6935891371572849073, guid: 7ef481cdd1756ab4c9e9cdede469bed1, type: 3}
-  typeSpeed: 0.05
 --- !u!4 &1374747920
 Transform:
   m_ObjectHideFlags: 0
@@ -2856,8 +2690,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 730cb3267caefd74d9ff94fafea37826, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dialogueFileName: Dialogue_Test_English
-  startId: D1
 --- !u!65 &1460286991
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -3108,7 +2940,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 1729177293}
   slider: {fileID: 3191667309154066500}
   fillImage: {fileID: 5522577212577174927}
   colorGradient:
@@ -3155,7 +2986,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75013c002ff6dd5449f0203dd94c0ba0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 100
 --- !u!54 &1729177294
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -3268,7 +3098,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1899874881}
   - component: {fileID: 1899874883}
-  - component: {fileID: 1899874882}
   m_Layer: 5
   m_Name: "Slider \u5370\u6C14\u503C\u6761"
   m_TagString: Untagged
@@ -3291,62 +3120,15 @@ RectTransform:
   - {fileID: 2072682759}
   - {fileID: 1236790033}
   - {fileID: 1004171498}
-  - {fileID: 997599599}
   - {fileID: 1399598189}
+  - {fileID: 997599599}
   m_Father: {fileID: 1730896058187801146}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 357.02625, y: -214.9}
+  m_AnchoredPosition: {x: 338, y: -214.9}
   m_SizeDelta: {x: 774.7242, y: 157.12}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1899874882
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1899874880}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetHealth: {fileID: 1729177293}
-  slider: {fileID: 1899874883}
-  fillImage: {fileID: 2072682760}
-  colorGradient:
-    serializedVersion: 2
-    key0: {r: 1, g: 1, b: 1, a: 1}
-    key1: {r: 1, g: 1, b: 1, a: 1}
-    key2: {r: 0, g: 0, b: 0, a: 0}
-    key3: {r: 0, g: 0, b: 0, a: 0}
-    key4: {r: 0, g: 0, b: 0, a: 0}
-    key5: {r: 0, g: 0, b: 0, a: 0}
-    key6: {r: 0, g: 0, b: 0, a: 0}
-    key7: {r: 0, g: 0, b: 0, a: 0}
-    ctime0: 0
-    ctime1: 65535
-    ctime2: 0
-    ctime3: 0
-    ctime4: 0
-    ctime5: 0
-    ctime6: 0
-    ctime7: 0
-    atime0: 0
-    atime1: 65535
-    atime2: 0
-    atime3: 0
-    atime4: 0
-    atime5: 0
-    atime6: 0
-    atime7: 0
-    m_Mode: 0
-    m_ColorSpace: -1
-    m_NumColorKeys: 2
-    m_NumAlphaKeys: 2
-  smooth: 1
-  smoothSpeed: 10
 --- !u!114 &1899874883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3628,7 +3410,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillId: 2
   displayName: ChocolateCat-2
-  icon: {fileID: 21300000, guid: 48730323caa3ade4b8470a4cf438e0b5, type: 3}
+  icon: {fileID: 21300000, guid: 1f3595a266d982648bdc8f27a6ee0d7d, type: 3}
   group: 0
   owner: {fileID: 0}
 --- !u!1 &356957826582379756
@@ -4186,7 +3968,6 @@ RectTransform:
   - {fileID: 1899874881}
   - {fileID: 2731870249266235838}
   - {fileID: 3142508047422121450}
-  - {fileID: 81420927}
   m_Father: {fileID: 2879754840371163584}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -4372,8 +4153,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillId: 5
   displayName: ChocolateCat-5
-  icon: {fileID: 21300000, guid: 4666684802f7ba44f918c1996c037461, type: 3}
-  group: 1
+  icon: {fileID: 0}
+  group: 0
   owner: {fileID: 0}
 --- !u!222 &2124906928580823073
 CanvasRenderer:
@@ -4506,12 +4287,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Title
+  m_text: 'Task Title
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -4574,7 +4355,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -48.77411, y: 0, z: -69.67764, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -4625,8 +4406,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Objective: Complete the Final Project of Embedded Game Design and Development'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -4709,8 +4490,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillId: 4
   displayName: ChocolateCat-4
-  icon: {fileID: 21300000, guid: 61efcea804ef4214d925acf515bf29de, type: 3}
-  group: 1
+  icon: {fileID: 21300000, guid: fa3ba288b69bc934bb2fa62629e77604, type: 3}
+  group: 0
   owner: {fileID: 0}
 --- !u!1 &2698163626321708582
 GameObject:
@@ -4903,8 +4684,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: (2333/114514)
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -5494,7 +5275,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 1729177293}
   slider: {fileID: 3191667309154066500}
   fillImage: {fileID: 5522577212577174927}
   colorGradient:
@@ -5741,7 +5521,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 48730323caa3ade4b8470a4cf438e0b5, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 7df21770bd993504e8d00a8018aab498, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -5765,8 +5545,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillId: 3
   displayName: ChocolateCat-3
-  icon: {fileID: 21300000, guid: b09553b0bb6d53a45a2f3c65954bb556, type: 3}
-  group: 1
+  icon: {fileID: 21300000, guid: 6d5203c2fc057604faccd664fd491286, type: 3}
+  group: 0
   owner: {fileID: 0}
 --- !u!114 &4409780746913213585
 MonoBehaviour:
@@ -5780,7 +5560,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 1729177293}
   slider: {fileID: 7734301348893117101}
   fillImage: {fileID: 4741343656105804894}
   colorGradient:
@@ -5846,14 +5625,13 @@ MonoBehaviour:
   skillButtonsPanel: {fileID: 685300219511948599}
   activeSkillImage: {fileID: 4231777075777291864}
   activeSkillLabel: {fileID: 0}
-  passiveSkillImage: {fileID: 7088156274125601235}
+  passiveSkillImage: {fileID: 0}
   passiveSkillLabel: {fileID: 0}
   skillButtons:
   - {fileID: 5700482430808486637}
   - {fileID: 337449088128371748}
   - {fileID: 4399991335029585489}
   - {fileID: 2614361374191748252}
-  - {fileID: 2097411348751322490}
   toggleKey: 9
 --- !u!224 &4523166517143677406
 RectTransform:
@@ -6699,7 +6477,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.29803923}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6769,7 +6547,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   skillId: 1
   displayName: ChocolateCat-1
-  icon: {fileID: 21300000, guid: e7700b096f11c6540b8fcd0d2c6368dd, type: 3}
+  icon: {fileID: 21300000, guid: 7df21770bd993504e8d00a8018aab498, type: 3}
   group: 0
   owner: {fileID: 0}
 --- !u!114 &5773085289678237328
@@ -6863,7 +6641,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &5835009072327359792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6927,7 +6705,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5956841247716746430
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6961,7 +6739,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 1729177293}
   slider: {fileID: 6336411607519304348}
   fillImage: {fileID: 7473681238002044523}
   colorGradient:
@@ -7528,7 +7305,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &7075319399604732361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8415,8 +8192,8 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 7326333922492716015}
   - {fileID: 3119625893130637963}
+  - {fileID: 7326333922492716015}
   m_Father: {fileID: 6912017182963874093}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
