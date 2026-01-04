@@ -26312,10 +26312,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentComboList: {fileID: 11400000, guid: fe53ff30013e7c744bc47823bc730614, type: 2}
   multiplier: 2
-  canBeHit: 0
+  canBeHit: 1
   hitCoolDown: 0.5
   hitFXList:
-  - {fileID: 11400000, guid: f937dd40ba0a4e545bbc8e9929212aab, type: 2}
+  - {fileID: 11400000, guid: dbf1bc7720d258e4ba8e30ae02a8842e, type: 2}
   hitTransform: {fileID: 7434854884883677843}
   hitFXScale: {x: 0, y: 0, z: 0}
   rotationSpeed: 0
