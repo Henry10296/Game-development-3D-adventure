@@ -1,43 +1,64 @@
 using System;
 using System.Collections;
 using UnityEngine;
-// 引用 MagicFX5 命名空间 (如果找不到引用，请确保有 using MagicFX5;)
 using MagicFX5;
 using UnityEngine.AI;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField] private float maxHealth = 100f;
-    public float MaxHealth => maxHealth;
+    // --- 核心属性 ---
+    public float MaxHealth { get; private set; } 
     public float CurrentHealth { get; private set; }
 
     public bool IsDead => CurrentHealth <= 0f;
     public event Action<float, float, float> OnHealthChanged;
     public event Action OnDied;
 
-    // [新增] 引用消融特效脚本
+    // --- 引用 ---
     public MagicFX5_EnemyDisintegration disintegrationFX;
+    private EnemyBase _enemyBase; 
+    private Coroutine _freezeCoroutine; 
+
+    // ★★★ [新增] 受击反馈配置区域 ★★★
+    [Header("受击反馈 (Hit FX & Audio)")]
+    [Tooltip("受击时的粒子特效 (比如飙血、火花)")]
+    public GameObject hitFXPrefab;
     
-    
-    
-    private float _originalSpeed;
-    private StoneMonster _aiController;
+    [Tooltip("特效生成的偏移量 (默认(0,1,0)是在胸口位置)")]
+    public Vector3 hitFXOffset = new Vector3(0f, 1.0f, 0f);
+
+    [Tooltip("受击时的音效")]
+    public AudioClip hitSound;
+
+    [Tooltip("音效音量")]
+    [Range(0f, 1f)]
+    public float hitSoundVolume = 1.0f;
+
 
     private void Awake()
     {
-        // ... 原有的代码 ...
-        CurrentHealth = maxHealth;
-        // [新增] 自动获取消融组件
+        _enemyBase = GetComponent<EnemyBase>();
+
+        if (_enemyBase != null)
+        {
+            MaxHealth = (float)_enemyBase.health;
+        }
+        else
+        {
+            MaxHealth = 100f; 
+            Debug.LogWarning($"{name} 缺少 EnemyBase 组件，使用默认血量 100");
+        }
+
+        CurrentHealth = MaxHealth;
+
         if (disintegrationFX == null) disintegrationFX = GetComponent<MagicFX5_EnemyDisintegration>();
-        
     }
 
-    // [新增] 外部调用的定身方法
-    // duration = 定身持续时间（秒）
-    
+    // --- 统一的定身接口 (保持不变) ---
     public void FreezeMovement(float duration = 8.0f)
     {
-        // 尝试获取 StoneMonster
+        if (IsDead) return;
+
         var stone = GetComponent<StoneMonster>();
         if (stone != null) 
         {
@@ -45,60 +66,104 @@ public class EnemyHealth : MonoBehaviour
             return;
         }
 
-        // 如果没有，尝试获取 WolfMonster
         var wolf = GetComponent<WolfMonster>();
         if (wolf != null)
         {
             wolf.Freeze(duration);
             return;
         }
-    }
-    
 
-    public void TakeDamage(float amount)
-    {
-        if (IsDead || amount <= 0f) return;
-        float before = CurrentHealth;
-        CurrentHealth = Mathf.Clamp(CurrentHealth - amount, 0f, maxHealth);
-        OnHealthChanged?.Invoke(CurrentHealth, maxHealth, CurrentHealth - before);
-        
-        if (IsDead) 
+        var bossMovement = GetComponent<EnemyMovementController>();
+        if (bossMovement != null)
         {
-            OnDied?.Invoke();
-            Die(); // [新增] 调用死亡逻辑
+            if (_freezeCoroutine != null) StopCoroutine(_freezeCoroutine);
+            _freezeCoroutine = StartCoroutine(BossFreezeRoutine(bossMovement, duration));
+            return;
         }
     }
 
-    // [新增] 处理死亡表现
+    private IEnumerator BossFreezeRoutine(EnemyMovementController boss, float duration)
+    {
+        boss.SetFrozen(true);
+        yield return new WaitForSeconds(duration);
+        if (!IsDead) boss.SetFrozen(false);
+    }
+
+    // --- 伤害逻辑 ---
+    public void TakeDamage(float amount)
+    {
+        if (IsDead || amount <= 0f) return;
+
+        float before = CurrentHealth;
+        CurrentHealth = Mathf.Clamp(CurrentHealth - amount, 0f, MaxHealth);
+        
+        // 通知 UI 更新
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth, CurrentHealth - before);
+        
+        // ★★★ [新增] 只要扣血了，就播放受击反馈 ★★★
+        PlayHitReaction();
+
+        if (IsDead) 
+        {
+            OnDied?.Invoke();
+            Die();
+        }
+    }
+
+    // ★★★ [新增] 播放特效和声音的逻辑 ★★★
+    private void PlayHitReaction()
+    {
+        // 1. 播放特效
+        if (hitFXPrefab != null)
+        {
+            // 计算生成位置：脚底位置 + 偏移量
+            Vector3 spawnPos = transform.position + hitFXOffset;
+            
+            // 生成特效 (使用 Identity 不旋转，防止特效歪斜)
+            GameObject fx = Instantiate(hitFXPrefab, spawnPos, Quaternion.identity);
+            
+            // 2秒后自动销毁，防止场景里垃圾堆积
+            Destroy(fx, 2.0f);
+        }
+
+        // 2. 播放声音
+        if (hitSound != null)
+        {
+            // 使用 PlayClipAtPoint 不需要物体身上有 AudioSource
+            // 它会在指定位置创建一个临时发声源，播放完自动销毁
+            AudioSource.PlayClipAtPoint(hitSound, transform.position, hitSoundVolume);
+        }
+    }
+
     private void Die()
     {
         var col = GetComponent<Collider>();
         if (col) col.enabled = false;
+        
+        //var bossMovement = GetComponent<EnemyMovementController>();
+        //if (bossMovement != null) bossMovement.SetFrozen(true);
 
-        // --- 调试日志 ---
         if (disintegrationFX == null)
         {
-            //Debug.LogError("【严重错误】Die() 被调用，但找不到 disintegrationFX 组件！敌人将瞬间销毁。");
-            Destroy(gameObject); // 没特效只能瞬间删
+            Destroy(gameObject);
             return;
         }
 
-        Debug.Log($"【成功】开始消融！延迟 {disintegrationFX.FadeOutTime + 1f} 秒后销毁。");
         disintegrationFX.Disintegrate(0f);
-        Destroy(gameObject, disintegrationFX.FadeOutTime + 1f);
+        Destroy(gameObject, disintegrationFX.FadeOutTime);
     }
 
     public void Heal(float amount)
     {
         if (IsDead || amount <= 0f) return;
         float before = CurrentHealth;
-        CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 0f, maxHealth);
-        OnHealthChanged?.Invoke(CurrentHealth, maxHealth, CurrentHealth - before);
+        CurrentHealth = Mathf.Clamp(CurrentHealth + amount, 0f, MaxHealth);
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth, CurrentHealth - before);
     }
 
     public void ResetHealth()
     {
-        CurrentHealth = maxHealth;
-        OnHealthChanged?.Invoke(CurrentHealth, maxHealth, 0f);
+        CurrentHealth = MaxHealth;
+        OnHealthChanged?.Invoke(CurrentHealth, MaxHealth, 0f);
     }
 }
