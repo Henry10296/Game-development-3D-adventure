@@ -140,8 +140,8 @@ public class EnemyHealth : MonoBehaviour
         var col = GetComponent<Collider>();
         if (col) col.enabled = false;
         
-        var bossMovement = GetComponent<EnemyMovementController>();
-        if (bossMovement != null) bossMovement.SetFrozen(true);
+        //var bossMovement = GetComponent<EnemyMovementController>();
+        //if (bossMovement != null) bossMovement.SetFrozen(true);
 
         if (disintegrationFX == null)
         {
