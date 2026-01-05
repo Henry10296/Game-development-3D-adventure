@@ -116,6 +116,7 @@ public class EnemyHealth : MonoBehaviour
         // 1. 播放特效
         if (hitFXPrefab != null)
         {
+            Debug.Log("播放特效");
             // 计算生成位置：脚底位置 + 偏移量
             Vector3 spawnPos = transform.position + hitFXOffset;
             

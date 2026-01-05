@@ -53,6 +53,37 @@ public class SwapWeapon : MonoBehaviour
         currentRightHandIKConstraint.weight = animator.GetFloat("Right Hand Weight");
         currentLeftHandIKConstraint.weight = animator.GetFloat("Left Hand Weight");
     }
+
+    public void ForceWeaponType(E_WeaponType newType)
+    {
+        E_WeaponType prevType = weaponType;
+        if (newType == E_WeaponType.Empty && prevType != E_WeaponType.Empty)
+        {
+            int prevIndex = (int)prevType;
+            if (prevIndex >= 0 && prevIndex < weaponOnBack.Length && prevIndex < weaponInHand.Length)
+            {
+                //Force visual swap back to the weapon-on-back state.
+                PutGrabWeapon(prevIndex);
+            }
+        }
+
+        weaponType = newType;
+        thirdPersonController.isEquip = weaponType != E_WeaponType.Empty;
+
+        int index = (int)weaponType;
+        if (index >= 0 && index < rightHandIKConstraints.Length)
+        {
+            currentRightHandIKConstraint = rightHandIKConstraints[index];
+        }
+        if (index >= 0 && index < leftHandIKConstraints.Length)
+        {
+            currentLeftHandIKConstraint = leftHandIKConstraints[index];
+        }
+
+        attackCheck.weaponType = weaponType;
+        playerCombatController.weaponType = weaponType;
+        playerCombatController.SwitchComboList(weaponType);
+    }
     
     #region 动画片段调用函数
     
