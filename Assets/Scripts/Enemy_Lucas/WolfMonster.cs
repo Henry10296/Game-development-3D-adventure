@@ -219,7 +219,7 @@ public class WolfWalkState : IState
             if (!monster.isFrozen)
             {
                 agent.isStopped = false;
-                agent.speed = 8f; 
+                agent.speed = 3f; 
             }
         }
 

@@ -59,8 +59,13 @@ public class PlayerManager : MonoBehaviour
 
     public void Damage(float damage)
     {
-       // Debug.LogError(damage );
+        float before = _runtimeStat.currentHealth;
         _runtimeStat.currentHealth -= damage;
+        if (_runtimeStat.currentHealth < 0f)
+        {
+            _runtimeStat.currentHealth = 0f;
+        }
+        OnHealthChanged?.Invoke(_runtimeStat.currentHealth, _runtimeStat.maxHealth, _runtimeStat.currentHealth - before);
     }
     public PlayerRuntimeStat RuntimeStat => _runtimeStat;
 }
