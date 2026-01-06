@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Stone_Transition
   m_EditorClassIdentifier: 
   configStateData:
-  - fromState: {fileID: 11400000, guid: 596ffe713b94bb04384357629a87cdf3, type: 2}
+  - fromState: {fileID: 11400000, guid: 4310ce02f95b1474c9cb8b9e1abe597e, type: 2}
     toState: {fileID: 11400000, guid: a8a0b1fbac3104681847cfbf681e032e, type: 2}
     conditions:
-    - {fileID: 11400000, guid: 530fb5424965cfa4ca0f203d3f94508f, type: 2}
+    - {fileID: 11400000, guid: ed18e909d3ff144f59409d64b39f5341, type: 2}
   - fromState: {fileID: 11400000, guid: a8a0b1fbac3104681847cfbf681e032e, type: 2}
-    toState: {fileID: 11400000, guid: fdc435acde3b80b4e83751c47ba23f92, type: 2}
+    toState: {fileID: 11400000, guid: 54230090db8f64b9aa354e4f4788cbda, type: 2}
     conditions:
-    - {fileID: 11400000, guid: 82707e5d9ca13d849ac147aee984724f, type: 2}
+    - {fileID: 11400000, guid: accffcf82cdb1488c9901b8d23287d6b, type: 2}
