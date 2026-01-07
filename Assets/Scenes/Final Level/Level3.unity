@@ -341669,8 +341669,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slider: {fileID: 2610948057954894434}
-  fillImage: {fileID: 5644687934973972122}
+  slider: {fileID: 2612793457518402432}
+  fillImage: {fileID: 4793117036091467798}
   colorGradient:
     serializedVersion: 2
     key0: {r: 1, g: 1, b: 1, a: 1}
@@ -341701,8 +341701,8 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
-  pneumaSlider: {fileID: 0}
-  pneumaFillImage: {fileID: 0}
+  pneumaSlider: {fileID: 2610948057954894434}
+  pneumaFillImage: {fileID: 5644687934973972122}
   pneumaGradient:
     serializedVersion: 2
     key0: {r: 1, g: 1, b: 1, a: 1}
@@ -350193,8 +350193,8 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
-  pneumaSlider: {fileID: 0}
-  pneumaFillImage: {fileID: 0}
+  pneumaSlider: {fileID: 2610948057954894434}
+  pneumaFillImage: {fileID: 5644687934973972122}
   pneumaGradient:
     serializedVersion: 2
     key0: {r: 1, g: 1, b: 1, a: 1}
@@ -364488,7 +364488,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8523453559579377743
 Transform:
   m_ObjectHideFlags: 0

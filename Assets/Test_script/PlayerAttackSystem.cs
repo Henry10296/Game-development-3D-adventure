@@ -127,16 +127,6 @@ public class PlayerAttackSystem : MonoBehaviour
         if (Skills.Count == 0) return;
         var currentSkill = Skills[_currentIndex];
 
-        if (PlayerManager.Instance != null)
-        {
-            if (PlayerManager.Instance._runtimeStat.pneuma < pneumaCost)
-            {
-                Debug.LogWarning("印气不足，无法释放技能");
-                return;
-            }
-            PlayerManager.Instance.AddPneuma(-pneumaCost);
-        }
-
         // 1. 索敌 (结果存入 _lockedTargets)
         FindTargets(currentSkill.MaxTargets);
 
@@ -148,6 +138,16 @@ public class PlayerAttackSystem : MonoBehaviour
         {
             Debug.LogWarning(">>> [中止] 没有目标，无法释放此技能 (闪电链等需要目标才能生效)");
             return;
+        }
+
+        if (PlayerManager.Instance != null)
+        {
+            if (PlayerManager.Instance._runtimeStat.pneuma < pneumaCost)
+            {
+                Debug.LogWarning("印气不足，无法释放技能");
+                return;
+            }
+            PlayerManager.Instance.AddPneuma(-pneumaCost);
         }
 
         // 3. 定身逻辑
