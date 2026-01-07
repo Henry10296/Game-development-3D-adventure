@@ -96,6 +96,11 @@ public class EnemyHealth : MonoBehaviour
 
         float before = CurrentHealth;
         CurrentHealth = Mathf.Clamp(CurrentHealth - amount, 0f, MaxHealth);
+        float dealt = before - CurrentHealth;
+        if (dealt > 0f && PlayerManager.Instance != null)
+        {
+            PlayerManager.Instance.AddPneuma(dealt);
+        }
         
         // 通知 UI 更新
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth, CurrentHealth - before);

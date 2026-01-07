@@ -50,6 +50,9 @@ public class PlayerAttackSystem : MonoBehaviour
     [Header("技能列表")]
     public List<SkillData> Skills = new List<SkillData>(); 
 
+    [Header("印气消耗")]
+    [SerializeField] private float pneumaCost = 3000f;
+
     [Header("引用")]
     public Animator PlayerAnimator;
     public MagicFX5_AnimationEvents AnimEvents;
@@ -123,6 +126,16 @@ public class PlayerAttackSystem : MonoBehaviour
     {
         if (Skills.Count == 0) return;
         var currentSkill = Skills[_currentIndex];
+
+        if (PlayerManager.Instance != null)
+        {
+            if (PlayerManager.Instance._runtimeStat.pneuma < pneumaCost)
+            {
+                Debug.LogWarning("印气不足，无法释放技能");
+                return;
+            }
+            PlayerManager.Instance.AddPneuma(-pneumaCost);
+        }
 
         // 1. 索敌 (结果存入 _lockedTargets)
         FindTargets(currentSkill.MaxTargets);
