@@ -9,9 +9,9 @@ using Random = UnityEngine.Random;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.InputSystem.Interactions;
 using UnityEngine.Serialization;
-using UnityEngine.Rendering;
-using SCPE; // 后处理引用
-using TrailsFX; // 【新增】引入残影插件命名空间
+using UnityEngine.Rendering; // For Volume
+using SCPE; // For RadialBlur
+using TrailsFX; // For TrailEffect
 
 public class ThirdPersonController : MonoBehaviour
 {
@@ -24,27 +24,31 @@ public class ThirdPersonController : MonoBehaviour
     private PlayerSoundController playerSoundController;
     private CombatControllerBase combatController;
 
-    // --- 后处理特效 (Motion Blur) ---
-    [Header("后处理特效 (Motion Blur)")]
-    [Tooltip("请把场景中挂载了 Volume 组件的 FX Volume 物体拖进来")]
+    #endregion
+
+    #region Visual Effects
+
+    [Header("Motion Blur Effect")]
+    [Tooltip("Please drag the FX Volume object from the scene here")]
     public Volume fxVolume;
     private RadialBlur radialBlur;
-    [Tooltip("点按突进时的模糊强度 (建议 1.0)")]
+
+    [Tooltip("Blur intensity on dodge tap (Recommended 1.0)")]
     public float dodgeBlurAmount = 1.0f;
-    [Tooltip("模糊消失的速度 (值越大消失越快，建议 3-5)")]
+
+    [Tooltip("Speed at which blur fades (Higher is faster, Recommended 3-5)")]
     public float blurDecaySpeed = 3f;
 
-    // --- 【新增】残影特效 (Trail) ---
-    [Header("残影特效 (Trail FX)")]
-    [Tooltip("请把挂载在玩家身上或子物体上的 TrailEffect 组件拖进来")]
+    [Header("Trail Effect")]
+    [Tooltip("Drag the TrailEffect component from the player or child object here")]
     public TrailEffect playerTrail;
 
-    [Tooltip("残影持续生成的时间 (秒)，建议设置为闪避动画的时长，例如 0.5")]
+    [Tooltip("Duration of trail generation (Seconds), match with dodge animation length, e.g. 0.5")]
     public float trailGenDuration = 0.5f;
 
     #endregion
 
-    //角色姿态枚举
+    //Character posture enum
     public enum PlayerPosture
     {
         Crouch,
@@ -56,7 +60,7 @@ public class ThirdPersonController : MonoBehaviour
     [HideInInspector]
     public PlayerPosture playerPosture = PlayerPosture.Stand;
 
-    #region 动画状态机阈值
+    #region Animator Thresholds
 
     private float standThreshold = 0f;
     private float crouchThreshold = 1f;
@@ -65,7 +69,7 @@ public class ThirdPersonController : MonoBehaviour
 
     #endregion
 
-    //角色运动状态枚举
+    //Locomotion state enum
     public enum LocomotionState
     {
         Idle,
@@ -75,9 +79,8 @@ public class ThirdPersonController : MonoBehaviour
     [HideInInspector]
     public LocomotionState locomotionState = LocomotionState.Idle;
 
-    #region 角色手持装备
+    #region Character Equipment
 
-    //角色手持装备状态枚举
     public enum ArmState
     {
         Normal = 0,
@@ -89,13 +92,13 @@ public class ThirdPersonController : MonoBehaviour
     public GameObject weaponOnBack;
     public GameObject weaponInHand;
 
-    //TODO:检查此处修改
+    //TODO: Check modification here
     // public TwoBoneIKConstraint rightHandIKConstraint;
 
     #endregion
 
 
-    #region 角色速度
+    #region Character Speed
 
     float crouchSpeed = 0.8f;
     float walkSpeed = 1.27f;
@@ -103,18 +106,16 @@ public class ThirdPersonController : MonoBehaviour
 
     #endregion
 
-    //角色移动输入
+    //Movement input
     private Vector2 moveInput;
-    //玩家实际移动方向
+    //Actual movement direction
     private Vector3 playerMovement = Vector3.zero;
-    //角色是否可以急停
+    //Can emergency stop
     [SerializeField]
     private bool canStop = false;
-    //角色是否可以旋转
 
-    #region 角色状态
+    #region Character State
 
-    //角色状态输入
     private bool isRunPressed = false;
     private bool isCrouchPressed = false;
     [FormerlySerializedAs("isEquipPressed")] public bool isEquip = false;
@@ -125,7 +126,7 @@ public class ThirdPersonController : MonoBehaviour
 
     #endregion
 
-    #region Animator中动画状态机的哈希值
+    #region Animator Hashes
 
     private int postureHash;
     private int moveSpeedHash;
@@ -136,56 +137,38 @@ public class ThirdPersonController : MonoBehaviour
 
     #endregion
 
-    #region 角色跳跃相关
+    #region Jumping
 
-    //重力
     public float gravity = -9.81f;
-    //角色垂直方向速度
     private float verticalVelocity;
-    //角色跳跃高度
     public float maxHeight = 1.5f;
-    //玩家空中水平移动速度的缓存值
     private static readonly int CACHE_SIZE = 3;
-    //缓存池
     private Vector3[] velCache = new Vector3[CACHE_SIZE];
-    //缓存池中最老的向量的索引值
     private int currentCacheIndex = 0;
-    //平均速度变量
     private Vector3 averageVelocity = Vector3.zero;
-    //下坠时的加速度是上升时加速度的倍数
     public float fallMultiplier = 1.5f;
-    //角色是否落地
     [SerializeField]
     private bool isGrounded;
-    //射线检测偏移量
     private float groundCheckOffset = 0.5f;
-    //角色跳跃时的左右脚
     private float footTween;
-    //角色跳跃的CD时间
     private float jumpCD = 0.15f;
-    //角色是否处于跳跃CD中
     [SerializeField]
     private bool isLanding = false;
-    //角色长按跳跃键时的加速度是普通加速度的倍数
     public float longJumpMultiplier = 2.5f;
     [SerializeField]
-    //角色是否可以跌落
     private bool couldFall = false;
-    //角色跌落的最小高度，小于此高度则不会切换到跌落姿态
     private float fallHeight = 0.5f;
-    //角色跌落时，能够被判定为Landing状态的最小速度
     private float landdingMinVelocity;
 
     #endregion
 
-    #region 角色音效相关
+    #region Audio
 
-    //上一帧的动画nornalized时间
     private float lastFootCycle = 0f;
 
     #endregion
 
-    #region 角色急停相关
+    #region Emergency Stop
 
     private float currentFootCycle = 0f;
 
@@ -200,7 +183,9 @@ public class ThirdPersonController : MonoBehaviour
         playerSoundController = this.GetComponent<PlayerSoundController>();
         combatController = this.GetComponent<CombatControllerBase>();
 
-        // --- 初始化后处理组件 ---
+        // --- Initialize Visual Effects ---
+
+        // Initialize Motion Blur
         if (fxVolume != null)
         {
             if (fxVolume.profile.TryGet(out RadialBlur blur))
@@ -209,34 +194,31 @@ public class ThirdPersonController : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning("注意：FX Volume 中未找到 Radial Blur 配置，请检查 Profile。");
+                Debug.LogWarning("Note: Radial Blur effect not found in assigned FX Volume profile.");
             }
         }
 
-        // --- 【新增】初始化残影组件 ---
+        // Initialize Trail Effect
         if (playerTrail != null)
         {
-            // 游戏开始时默认关闭残影，防止平时走路有拖尾
-            playerTrail.active = false;
+            playerTrail.active = false; // Ensure it's off by default
         }
         else
         {
-            // 尝试自动获取
             playerTrail = GetComponentInChildren<TrailEffect>();
             if (playerTrail != null) playerTrail.active = false;
         }
 
-        //获取哈希值
+        // -------------------------------
+
         postureHash = Animator.StringToHash("Posture");
         moveSpeedHash = Animator.StringToHash("MoveSpeed");
         turnSpeedHash = Animator.StringToHash("TurnSpeed");
         verticalSpeedHash = Animator.StringToHash("VerticalSpeed");
         jumpTypeHash = Animator.StringToHash("JumpType");
 
-        //锁定鼠标
         Cursor.lockState = CursorLockMode.Locked;
 
-        //根据最小的跌落高度来计算落地CD速度的阈值（绝对值低于该速度则不计算落地CD）
         landdingMinVelocity = -Mathf.Sqrt(-2 * gravity * fallHeight);
         landdingMinVelocity -= 1f;
     }
@@ -245,19 +227,22 @@ public class ThirdPersonController : MonoBehaviour
     {
         CheckGrounded();
         SwitchPlayerStates();
+
         CaculateGravity();
         Jump();
+
         CaculateInputDirection();
         SetupAnimator();
         PlayFootStepSound();
+
         NoEquipEmergencyStop();
 
-        // 处理模糊特效的自动衰减
+        // Handle decay of motion blur effect
         HandleBlurDecay();
     }
 
     /// <summary>
-    /// 控制模糊自动衰减 (让特效慢慢消失)
+    /// Handles the smooth decay of the motion blur effect back to 0.
     /// </summary>
     private void HandleBlurDecay()
     {
@@ -274,77 +259,100 @@ public class ThirdPersonController : MonoBehaviour
     }
 
     /// <summary>
-    /// 【新增】触发残影的协程
+    /// Coroutine to activate trail effect for a set duration.
     /// </summary>
     private IEnumerator TriggerTrailEffect()
     {
         if (playerTrail != null)
         {
-            // 开启残影记录
             playerTrail.active = true;
-
-            // 等待设定好的时间（例如闪避动作时长）
             yield return new WaitForSeconds(trailGenDuration);
-
-            // 关闭残影记录（已经生成的残影会根据插件设置自动淡出）
             playerTrail.active = false;
         }
     }
 
-    /// <summary>
-    /// 更改玩家状态
-    /// </summary>
     private void SwitchPlayerStates()
     {
         switch (playerPosture)
         {
             case PlayerPosture.Stand:
                 if (verticalVelocity > 0)
+                {
                     playerPosture = PlayerPosture.Jumping;
+                }
                 else if (!isGrounded && couldFall)
+                {
                     playerPosture = PlayerPosture.Falling;
+                }
                 else if (isCrouchPressed)
+                {
                     playerPosture = PlayerPosture.Crouch;
+                }
                 break;
 
             case PlayerPosture.Crouch:
                 if (!isGrounded && couldFall)
+                {
                     playerPosture = PlayerPosture.Falling;
+                }
                 else if (!isCrouchPressed)
+                {
                     playerPosture = PlayerPosture.Stand;
+                }
                 break;
 
             case PlayerPosture.Falling:
                 if (verticalVelocity <= landdingMinVelocity && isGrounded)
+                {
                     StartCoroutine(CoolDownJump());
+                }
                 if (isLanding)
+                {
                     playerPosture = PlayerPosture.Landing;
+                }
                 break;
 
             case PlayerPosture.Jumping:
                 if (verticalVelocity < 0 && isGrounded)
+                {
                     StartCoroutine(CoolDownJump());
+                }
                 if (isLanding)
+                {
                     playerPosture = PlayerPosture.Landing;
+                }
                 break;
 
             case PlayerPosture.Landing:
                 if (!isLanding)
+                {
                     playerPosture = PlayerPosture.Stand;
+                }
                 break;
         }
 
         if (!isEquip)
+        {
             armState = ArmState.Normal;
+        }
         else
-            if (isEquip) armState = ArmState.Equip;
+        {
+            if (isEquip)
+                armState = ArmState.Equip;
+        }
 
         if (moveInput.magnitude == 0)
+        {
             locomotionState = LocomotionState.Idle;
+        }
         else if (isRunPressed)
+        {
             locomotionState = LocomotionState.Run;
+        }
         else
+        {
             locomotionState = LocomotionState.Walk;
+        }
     }
 
     private IEnumerator CoolDownJump()
@@ -461,10 +469,6 @@ public class ThirdPersonController : MonoBehaviour
 
     private void OnAnimatorMove()
     {
-        // 增加安全锁
-        if (characterController == null || !characterController.enabled)
-            return;
-
         if (playerPosture != PlayerPosture.Jumping)
         {
             Vector3 playerDeltaMovement = animator.deltaPosition;
@@ -485,20 +489,30 @@ public class ThirdPersonController : MonoBehaviour
         if (playerPosture != PlayerPosture.Jumping && playerPosture != PlayerPosture.Falling)
         {
             if (!isGrounded)
+            {
                 verticalVelocity += gravity * fallMultiplier * Time.deltaTime;
+            }
             else
+            {
                 verticalVelocity = gravity * Time.deltaTime;
+            }
         }
         else
         {
             if (verticalVelocity <= 0)
+            {
                 verticalVelocity += gravity * fallMultiplier * Time.deltaTime;
+            }
             else
             {
                 if (isJumpPressed)
+                {
                     verticalVelocity += gravity * Time.deltaTime;
+                }
                 else
+                {
                     verticalVelocity += gravity * longJumpMultiplier * Time.deltaTime;
+                }
             }
         }
     }
@@ -542,32 +556,57 @@ public class ThirdPersonController : MonoBehaviour
     public void NoEquipEmergencyStop()
     {
         if (locomotionState == LocomotionState.Run && armState == ArmState.Normal)
+        {
             canStop = true;
+        }
         else if (animator.velocity.magnitude < 3.5f)
+        {
             canStop = false;
+        }
 
         if (canStop && moveInput is { x: 0, y: 0 })
         {
             currentFootCycle = Mathf.Repeat(animator.GetCurrentAnimatorStateInfo(0).normalizedTime, 1f);
             if (currentFootCycle >= 0f && currentFootCycle < 0.5f)
+            {
                 animator.SetTrigger("StopRight");
+            }
             else if (currentFootCycle >= 0.5f && currentFootCycle < 1f)
+            {
                 animator.SetTrigger("StopLeft");
+            }
             canStop = false;
         }
     }
 
 
-    #region 公共接口
+    #region Public Interface
 
     public float GetWalkSpeed() => walkSpeed;
+
     public float GetRunSpeed() => runSpeed;
+
     public Vector3 GetPlayerMovement() => playerMovement;
+
     public Vector2 GetMoveInput() => moveInput;
+
+    // 动态模糊和残影特效
+    public void PlayDodgeEffects()
+    {
+        // 1. Trigger Motion Blur
+        if (radialBlur != null)
+        {
+            radialBlur.amount.value = dodgeBlurAmount;
+        }
+
+        // 2. Trigger Trail Effect
+        StartCoroutine(TriggerTrailEffect());
+    }
 
     #endregion
 
-    #region 玩家输入相关
+
+    #region Player Input
 
     public void GetMoveInput(InputAction.CallbackContext ctx)
     {
@@ -578,17 +617,16 @@ public class ThirdPersonController : MonoBehaviour
     {
         if (ctx.interaction is HoldInteraction)
         {
-            // 长按：跑步状态
             isRunPressed = ctx.ReadValueAsButton();
         }
         else if (ctx.interaction is TapInteraction)
         {
-            // 点按：闪避突进
+            // Trigger Roll and Effects
             if (isGrounded && armState == ArmState.Normal)
             {
                 animator.SetTrigger("Roll");
 
-      
+                // Call the helper method to play effects
                 PlayDodgeEffects();
             }
         }
@@ -596,29 +634,21 @@ public class ThirdPersonController : MonoBehaviour
 
     public void GetCrouchInput(InputAction.CallbackContext ctx)
     {
-        if (ctx.started) isCrouchPressed = !isCrouchPressed;
+        if (ctx.started)
+        {
+            isCrouchPressed = !isCrouchPressed;
+        }
     }
     public void GetEquipInput(InputAction.CallbackContext ctx)
     {
-        if (ctx.started) { }
+        if (ctx.started)
+        {
+            //isEquipPressed = !isEquipPressed;
+        }
     }
     public void GetJumpInput(InputAction.CallbackContext ctx)
     {
         isJumpPressed = ctx.ReadValueAsButton();
-    }
-
-
-    // PlayerCombatController 调用
-    public void PlayDodgeEffects()
-    {
-        // 动态模糊
-        if (radialBlur != null)
-        {
-            radialBlur.amount.value = dodgeBlurAmount;
-        }
-
-        // 残影
-        StartCoroutine(TriggerTrailEffect());
     }
 
     #endregion

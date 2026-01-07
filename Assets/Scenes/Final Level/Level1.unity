@@ -105172,6 +105172,46 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7227128216309928303, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.804
+      objectReference: {fileID: 0}
+    - target: {fileID: -7227128216309928303, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.094
+      objectReference: {fileID: 0}
+    - target: {fileID: -7227128216309928303, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.036
+      objectReference: {fileID: 0}
+    - target: {fileID: -7227128216309928303, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -7227128216309928303, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -7227128216309928303, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7227128216309928303, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7227128216309928303, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: -7227128216309928303, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -7227128216309928303, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -6775556581899466642, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -105223,6 +105263,10 @@ PrefabInstance:
     - target: {fileID: 373833227220232727, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 573235511770193444, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
+      propertyPath: m_Name
+      value: "\u9F0E"
       objectReference: {fileID: 0}
     - target: {fileID: 825156562957880139, guid: 8476b910d6b921547b8042262e277a7d, type: 3}
       propertyPath: m_IsActive
@@ -212004,6 +212048,8 @@ MonoBehaviour:
   fxVolume: {fileID: 0}
   dodgeBlurAmount: 1
   blurDecaySpeed: 3
+  playerTrail: {fileID: 0}
+  trailGenDuration: 0.5
   playerPosture: 1
   locomotionState: 0
   armState: 0
