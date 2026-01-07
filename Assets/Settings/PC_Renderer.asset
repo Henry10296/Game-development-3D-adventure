@@ -104,7 +104,8 @@ MonoBehaviour:
   - {fileID: -3072145885461255696}
   - {fileID: -162743215865222490}
   - {fileID: 8330185238631583165}
-  m_RendererFeatureMap: ad6b866f10d7b46c2326acdceeec3414
+  - {fileID: 6757609689358087801}
+  m_RendererFeatureMap: ad6b866f10d7b46c2326acdceeec34147936ed8835dac75d
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -181,6 +182,23 @@ MonoBehaviour:
     executionOrder: 0
     alwaysEnable: 0
     cameraTypes: 5
+--- !u!114 &6757609689358087801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 473a86c9e274347dfbdde619584cebe9, type: 3}
+  m_Name: HighlightPlusRenderPassFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  renderPassEvent: 500
+  clearStencil: 0
+  previewInEditMode: 1
+  showInPreviewCamera: 1
 --- !u!114 &6931686743982674597
 MonoBehaviour:
   m_ObjectHideFlags: 0

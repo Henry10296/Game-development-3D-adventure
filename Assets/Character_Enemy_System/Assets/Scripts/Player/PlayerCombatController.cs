@@ -16,14 +16,14 @@ public struct ComboDictStruct
 public class PlayerCombatController : CombatControllerBase
 {
     #region 组件
-    
+
     private CharacterController controller;
     private ThirdPersonController thirdPersonController;
     private AttackCheckGizmos attackCheck;
-    
+
     private InputAction movementInputAction;
     private InputAction attackAction;
-    
+
     #endregion
 
     public float attack = 1f;
@@ -32,19 +32,19 @@ public class PlayerCombatController : CombatControllerBase
     [SerializeField] private ComboDictStruct[] comboDictStructs;
     private Dictionary<E_WeaponType, ComboList> comboListDict;
     [SerializeField] private bool canPlayHitAnim;
-    
+
     [Header("无敌帧")]
     [SerializeField] private int invincibleFrame;
     private int countInvincibleFrame;
     private bool startToCountInvincibleFrame;
-    
+
     [Header("完美闪避")]
     [SerializeField] private float perfectDodgeTime;
     [SerializeField] private float canPerfectDodgeTime;
     [SerializeField][Range(0f, 1f)] private float perfectDodgeTimeScale;
     [SerializeField] public bool isPerfectDodging;
     [SerializeField] private string perfectDodgeAudioClipPath;
-    
+
     private int rollHash;
 
     void Awake()
@@ -56,17 +56,17 @@ public class PlayerCombatController : CombatControllerBase
             comboListDict.Add(comboDict.weaponType, comboDict.comboList);
         }
     }
-    
+
     void Start()
     {
         base.Start();
         controller = GetComponent<CharacterController>();
         thirdPersonController = GetComponent<ThirdPersonController>();
         attackCheck = GetComponent<AttackCheckGizmos>();
-        
+
         movementInputAction = GetComponent<UnityEngine.InputSystem.PlayerInput>().actions["PlayerMovement"];
         attackAction = GetComponent<UnityEngine.InputSystem.PlayerInput>().actions["Attack"];
-        
+
         rollHash = Animator.StringToHash("Roll");
 
         canPlayHitAnim = true;
@@ -74,7 +74,7 @@ public class PlayerCombatController : CombatControllerBase
         countInvincibleFrame = invincibleFrame; //初始化无敌帧
         isPerfectDodging = false;
     }
-    
+
     void Update()
     {
         base.Update();
@@ -98,17 +98,17 @@ public class PlayerCombatController : CombatControllerBase
     public void PlayerOnHit(EnemyAttackDetectionConfig attackConfig, Transform attackerTransform)
     {
         Debug.Log($"[PlayerCombatController] PlayerOnHit entry canBeHit={canBeHit} attacker={attackerTransform.name}");
-        if(!canBeHit)
+        if (!canBeHit)
             return;
         //canBeHit = false;
-        
+
         //停止攻击检测（防止攻击被打断时攻击检测一直开启）
         attackCheckSystem.EndAttacking();
-        
+
         //禁用玩家移动和攻击输入
         movementInputAction.Disable();
         attackAction.Disable();
-        
+
         int damage = attackConfig.damage + Random.Range(-10, 10);
         //扣除生命值
         if (PlayerManager.Instance != null)
@@ -122,7 +122,7 @@ public class PlayerCombatController : CombatControllerBase
             !animator.GetCurrentAnimatorStateInfo(0).IsTag("Equip"))
         {
             Vector3 dir = (attackerTransform.position - this.transform.position).normalized;
-        
+
             // 计算与前方和右侧的夹角
             float angleForward = Vector3.Angle(dir, transform.forward);
             float angleRight = Vector3.Angle(dir, transform.right);
@@ -145,15 +145,15 @@ public class PlayerCombatController : CombatControllerBase
                 animator.Play("Hit_Left_" + weaponType.ToString());
             }
         }
-        
+
         //生成受击特效
         string hitFXName = hitFXList[0].TryGetHitFXName();
         FXManager.Instance.PlayOneHitFX(hitFXName, hitTransform.position, hitFXScale);
-        
+
         //无敌时间计时
         StartCoroutine(IE_HitCoolDown(hitCoolDown));
     }
-    
+
     private IEnumerator IE_HitCoolDown(float coolDownTime)
     {
         while (coolDownTime > 0)
@@ -183,7 +183,7 @@ public class PlayerCombatController : CombatControllerBase
                     startToCountInvincibleFrame = false; //停止计算无敌帧
                     countInvincibleFrame = invincibleFrame; //重置无敌帧
                 }
-            }   
+            }
         }
     }
 
@@ -192,7 +192,7 @@ public class PlayerCombatController : CombatControllerBase
     /// </summary>
     public void PerfectDodge()
     {
-        if (isPerfectDodging || canBeHit || !startToCountInvincibleFrame) 
+        if (isPerfectDodging || canBeHit || !startToCountInvincibleFrame)
             return;
 
         isPerfectDodging = true;
@@ -204,7 +204,7 @@ public class PlayerCombatController : CombatControllerBase
 
         StartCoroutine(IE_CountPerfectDodge(perfectDodgeTime));
     }
-    
+
     IEnumerator IE_CountPerfectDodge(float duration)
     {
         yield return new WaitForSecondsRealtime(duration);
@@ -218,7 +218,7 @@ public class PlayerCombatController : CombatControllerBase
     public float GetCanPerfectDodgeTime() => canPerfectDodgeTime;
 
     #endregion
-    
+
     #region 动画事件
 
     public void StartInvincibleFrame()
@@ -235,19 +235,26 @@ public class PlayerCombatController : CombatControllerBase
     {
         if (ctx.started && weaponType != E_WeaponType.Empty)
         {
-            ExecuteCombo(); 
+            ExecuteCombo();
         }
     }
-    
+
     //获取玩家闪避输入
     public void GetSlideInput(InputAction.CallbackContext ctx)
     {
         if (ctx.interaction is TapInteraction && canExecuteCombo)
         {
             animator.SetTrigger(rollHash);
+
+            // 【新增】持武器状态下，调用 ThirdPersonController 里的特效方法
+            // 确保你已经在 ThirdPersonController.cs 里加了 PlayDodgeEffects()
+            if (thirdPersonController != null)
+            {
+                thirdPersonController.PlayDodgeEffects();
+            }
         }
     }
-    
+
     #endregion
-    
+
 }
