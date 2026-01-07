@@ -269053,17 +269053,17 @@ MonoBehaviour:
   ignoreVisibility: 0
   executeInEditMode: 0
   ignoreFrames: 0
-  duration: 1.8
+  duration: 1.2
   continuous: 0
   smooth: 0
-  checkWorldPosition: 0
-  minDistance: 0.1
+  checkWorldPosition: 1
+  minDistance: 1.5
   worldPositionRelativeOption: 0
   worldPositionRelativeTransform: {fileID: 0}
-  checkScreenPosition: 1
-  minPixelDistance: 700
+  checkScreenPosition: 0
+  minPixelDistance: 900
   stepsBufferSize: 1023
-  maxStepsPerFrame: 2
+  maxStepsPerFrame: 15
   checkTime: 0
   timeInterval: 1
   checkCollisions: 0
@@ -365863,7 +365863,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &8523453559579377743
 Transform:
   m_ObjectHideFlags: 0

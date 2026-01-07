@@ -10392,6 +10392,40 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  pneumaSlider: {fileID: 0}
+  pneumaFillImage: {fileID: 0}
+  pneumaGradient:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  pneumaSmooth: 1
+  pneumaSmoothSpeed: 10
   smooth: 1
   smoothSpeed: 10
 --- !u!114 &1358308588
@@ -25158,6 +25192,7 @@ MonoBehaviour:
     AnimationTrigger: Attack1
     ResetWeaponTypeDelay: 0.1
     MaxTargets: 5
+  pneumaCost: 3000
   PlayerAnimator: {fileID: 1832847962318275172}
   AnimEvents: {fileID: 603153142941123313}
   playerCombatController: {fileID: 976681650099623815}
@@ -30360,6 +30395,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 201522973d9f49c4386543af42f3ef77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  fxVolume: {fileID: 0}
+  dodgeBlurAmount: 1
+  blurDecaySpeed: 3
+  playerTrail: {fileID: 0}
+  trailGenDuration: 0.5
   playerPosture: 1
   locomotionState: 0
   armState: 0
@@ -74368,6 +74408,40 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  pneumaSlider: {fileID: 0}
+  pneumaFillImage: {fileID: 0}
+  pneumaGradient:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  pneumaSmooth: 1
+  pneumaSmoothSpeed: 10
   smooth: 1
   smoothSpeed: 10
 --- !u!4 &7823152360426373909
