@@ -1,3 +1,4 @@
+/*
 using UnityEditor;
 using UnityEngine;
 
@@ -55,3 +56,4 @@ public class WayPointWindowManager: EditorWindow
         Selection.activeGameObject = waypoint.gameObject;
     }
 }
+*/
