@@ -825,7 +825,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4031
 --- !u!1 &688114061072834651
 GameObject:
   m_ObjectHideFlags: 0
@@ -1561,7 +1561,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 0}
   slider: {fileID: 9116514307150585823}
   fillImage: {fileID: 2191963570033699348}
   colorGradient:
@@ -1775,7 +1774,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 0}
   slider: {fileID: 369362509716088071}
   fillImage: {fileID: 3852988407684657648}
   colorGradient:
@@ -3945,7 +3943,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d305c1c4fc44ef24aa8c53ec8cb2d9da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetHealth: {fileID: 0}
   slider: {fileID: 4150783863825216822}
   fillImage: {fileID: 1370197203521240005}
   colorGradient:
