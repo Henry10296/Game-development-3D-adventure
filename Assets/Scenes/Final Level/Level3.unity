@@ -106116,7 +106116,11 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
+<<<<<<< HEAD
   m_IsActive: 0
+=======
+  m_IsActive: 1
+>>>>>>> parent of 8453312 (Revert "Merge branch 'lucas' into GZY3.0")
 --- !u!4 &598312845
 Transform:
   m_ObjectHideFlags: 0
@@ -300934,7 +300938,11 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
+<<<<<<< HEAD
   m_IsActive: 1
+=======
+  m_IsActive: 0
+>>>>>>> parent of 8453312 (Revert "Merge branch 'lucas' into GZY3.0")
 --- !u!4 &1733331446
 Transform:
   m_ObjectHideFlags: 0
