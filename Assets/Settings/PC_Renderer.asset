@@ -123,6 +123,7 @@ MonoBehaviour:
   - {fileID: 8330185238631583165}
   - {fileID: 6757609689358087801}
   - {fileID: -6867026738373471869}
+  - {fileID: 5921505207623022478}
   m_RendererFeatureMap: ad6b866f10d7b46c2326acdceeec3414a5125f355e4c32603cafc4978a44bcd71ff324a868848f136adcf9333fcc0c848b3a36dc60cfb919f069e716988b5dd5a6aabf4ce8d1bdfdbd8dd6dd56c39a737936ed8835dac75d83d12384906bb3a0
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
@@ -194,6 +195,23 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aeb33d0a2cde6174b965861c37637b9f, type: 3}
   m_Name: '[SCPE] CloudShadowsRenderer'
+  m_EditorClassIdentifier: 
+  m_Active: 1
+  settings:
+    executionOrder: 0
+    alwaysEnable: 0
+    cameraTypes: 5
+--- !u!114 &5921505207623022478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7bfa6474aabeb14da9963ae803e9607, type: 3}
+  m_Name: '[SCPE] LUTRenderer'
   m_EditorClassIdentifier: 
   m_Active: 1
   settings:
