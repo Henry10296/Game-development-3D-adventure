@@ -9,20 +9,15 @@ public class DialogueManager : MonoBehaviour
 {
     [SerializeField] private GameObject dialoguePanel;
     
-    [SerializeField] private Text dialogueContent;
-    [SerializeField] private Text speakerName;
-    [SerializeField] private Image speakerAvatar;
-    
-    // 【新增】选项容器
-    [SerializeField] private Transform optionsListParent;
+    [SerializeField] private Text dialogueContent; //对话内容
+    [SerializeField] private Text speakerName; //对话者名字
+    [SerializeField] private Image speakerAvatar; //对话者头像
 
     private void Awake()
     {
-        // 如果没有手动赋值，尝试自动查找
-        if (optionsListParent == null)
-        {
-            optionsListParent = dialoguePanel.transform.Find("DialogueContent/OptionsList");
-        }
+        // dialogueContent = GameObject.Find("DialoguePanel").transform.Find("DialogueContent/Content").GetComponent<Text>();
+        // speakerName = GameObject.Find("DialoguePanel").transform.Find("DialogueContent/SpeakerName").GetComponent<Text>();
+        // speakerAvatar = GameObject.Find("DialoguePanel").transform.Find("DialogueContent/SpeakerAvatar").GetComponent<Image>();
     }
     
     /// <summary>
@@ -30,6 +25,7 @@ public class DialogueManager : MonoBehaviour
     /// </summary>
     public void StartDialogue()
     {
+        //TODO: 此处可以修改为使用UIManager统一管理
         dialoguePanel.SetActive(true);
     }
 
@@ -38,12 +34,10 @@ public class DialogueManager : MonoBehaviour
     /// </summary>
     public void EndDialogue()
     {
+        //TODO: 此处可以修改为使用UIManager统一管理
         dialoguePanel.SetActive(false);
     }
     
-    /// <summary>
-    /// 更新对话信息
-    /// </summary>
     public void UpdateDialogueInfo(string content, string name, Sprite avatar)
     {
         dialogueContent.text = content;
@@ -51,49 +45,12 @@ public class DialogueManager : MonoBehaviour
         {
             speakerName.text = name;
         }
-        if (avatar != null && speakerAvatar != null)
+        if (speakerAvatar)
         {
             speakerAvatar.sprite = avatar;   
         }
     }
 
-    // ============================================
-    // 【新增】任务选项相关方法
-    // ============================================
-    
-    /// <summary>
-    /// 生成任务选项按钮
-    /// </summary>
-    public void GenerateQuestOptions(List<string> options, QuestAcceptNode node)
-    {
-        ClearOptions();
-        
-        if (options.Count > 0)
-        {
-            CreateOptionButton(options[0], () => 
-            {
-                node.OnAcceptQuest();
-            });
-        }
-        
-        if (options.Count > 1)
-        {
-            CreateOptionButton(options[1], () => 
-            {
-                node.OnDeclineQuest();
-            });
-        }
-    }
-
-    public void QuestChoiceStop(QuestAcceptNode node)
-    {
-        ClearOptions();
-    }
-
-    // ============================================
-    // 分支对话选项相关方法
-    // ============================================
-    
     /// <summary>
     /// 对于多分支对话，生成分支选项
     /// </summary>
@@ -101,6 +58,7 @@ public class DialogueManager : MonoBehaviour
     {
         for (int i = 1; i <= optionsList.Count; i++)
         {
+            //根据选项的数量，进行偏移处理
             float offset = 400 / (optionsList.Count + 1);
             float rectPositionY = 200 - (i * offset);
             GenerateButton(i, rectPositionY, optionsList, branchDialogue);
@@ -112,116 +70,60 @@ public class DialogueManager : MonoBehaviour
     /// </summary>
     public void GenerateButton(int index, float rectPositionY, List<string> optionsList, BranchDialogue branchDialogue)
     {
+        //显示鼠标
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
         
-        DefaultControls.Resources uiResources = new DefaultControls.Resources();
+        //TODO: 可以修改逻辑，将按键Button做成预制体并在此处实例化
+        
+        DefaultControls.Resources uiResources = new DefaultControls.Resources(); //使用DefaultControls生成UIButton
         GameObject optionGameObject = DefaultControls.CreateButton(uiResources);
+        optionGameObject.transform.SetParent(dialoguePanel.transform.Find("DialogueContent/OptionsList")); //设置父子关系
+        optionGameObject.name = "Option" + index; //重命名
         
-        // 设置父物体
-        if (optionsListParent != null)
-        {
-            optionGameObject.transform.SetParent(optionsListParent);
-        }
-        else
-        {
-            optionGameObject.transform.SetParent(dialoguePanel.transform.Find("DialogueContent/OptionsList"));
-        }
-        
-        optionGameObject.name = "Option" + index;
-        
+        //对Button进行位置偏移处理
         RectTransform rectTransform = optionGameObject.GetComponent<RectTransform>();
         rectTransform.localScale = Vector3.one;
         rectTransform.sizeDelta = new Vector2(300, 100);
         rectTransform.anchoredPosition = new Vector2(0, rectPositionY);
         
+        //在OptionButton上添加点击事件
         Button optionButton = optionGameObject.GetComponent<Button>();
         optionButton.onClick.AddListener(() =>
         {
             ReturnNextDialogue(index, branchDialogue);
         });
         
+        //设置选项文本格式
         Text optionContent = optionGameObject.transform.Find("Text (Legacy)").GetComponent<Text>();
         optionContent.text = optionsList[index - 1];
         optionContent.fontStyle = FontStyle.Bold;
         optionContent.fontSize = 30;
     }
 
+    /// <summary>
+    /// 多分支对话选项的按键响应事件
+    /// </summary>
     private void ReturnNextDialogue(int index, BranchDialogue branchDialogue)
     {
         branchDialogue.nextDialogueStarted = true;
         branchDialogue.nextDialogueIndex = index - 1;
+        //关闭鼠标
         Cursor.visible = false;
         Cursor.lockState = CursorLockMode.Locked;
     }
 
+    /// <summary>
+    /// 分支结点结束时调用的方法
+    /// </summary>
     public void SelectedStop(BranchDialogue branchDialogue)
     {
-        branchDialogue.nextDialogueStarted = false;
-        ClearOptions();
-    }
-
-    // ============================================
-    // 【新增】辅助方法
-    // ============================================
-    
-    /// <summary>
-    /// 清除所有选项按钮
-    /// </summary>
-    private void ClearOptions()
-    {
-        if (optionsListParent == null)
+        branchDialogue.nextDialogueStarted = false; //重置标记位
+        //获取所有创建出来的Button并进行销毁
+        Button[] optionButtons = dialoguePanel.transform.Find("DialogueContent/OptionsList").GetComponentsInChildren<Button>();
+        foreach (Button optionButton in optionButtons)
         {
-            optionsListParent = dialoguePanel.transform.Find("DialogueContent/OptionsList");
+            Destroy(optionButton.gameObject);
         }
-        
-        if (optionsListParent != null)
-        {
-            Button[] optionButtons = optionsListParent.GetComponentsInChildren<Button>();
-            foreach (Button optionButton in optionButtons)
-            {
-                Destroy(optionButton.gameObject);
-            }
-        }
-    }
-
-    /// <summary>
-    /// 创建一个选项按钮
-    /// </summary>
-    private void CreateOptionButton(string text, System.Action onClick)
-    {
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
-        
-        DefaultControls.Resources uiResources = new DefaultControls.Resources();
-        GameObject buttonObj = DefaultControls.CreateButton(uiResources);
-        
-        if (optionsListParent != null)
-        {
-            buttonObj.transform.SetParent(optionsListParent);
-        }
-        else
-        {
-            buttonObj.transform.SetParent(dialoguePanel.transform.Find("DialogueContent/OptionsList"));
-        }
-        
-        buttonObj.name = "OptionButton_" + text;
-        
-        RectTransform rectTransform = buttonObj.GetComponent<RectTransform>();
-        rectTransform.localScale = Vector3.one;
-        rectTransform.sizeDelta = new Vector2(300, 80);
-        
-        Button button = buttonObj.GetComponent<Button>();
-        button.onClick.AddListener(() => 
-        {
-            onClick?.Invoke();
-            Cursor.visible = false;
-            Cursor.lockState = CursorLockMode.Locked;
-        });
-        
-        Text buttonText = buttonObj.transform.Find("Text (Legacy)").GetComponent<Text>();
-        buttonText.text = text;
-        buttonText.fontStyle = FontStyle.Bold;
-        buttonText.fontSize = 28;
     }
 }

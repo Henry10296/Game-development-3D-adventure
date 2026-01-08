@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Test_script;
 using UnityEngine;
 using UnityEngine.AI; // 引用 AI
 

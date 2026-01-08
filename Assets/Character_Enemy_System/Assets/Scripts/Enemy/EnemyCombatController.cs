@@ -47,10 +47,6 @@ public class EnemyCombatController : CombatControllerBase
     {
         base.Start();
         enemyView = GetComponent<EnemyView>();
-        if (enemyView == null)
-        {
-            enemyView = GetComponentInChildren<EnemyView>();
-        }
         enemyParameter = GetComponent<EnemyBase>();
         enemyMovementController = GetComponent<EnemyMovementController>();
         cinemachineImpulseSource = GetComponent<CinemachineImpulseSource>();
@@ -222,10 +218,6 @@ public class EnemyCombatController : CombatControllerBase
 
     private void UpdateCurrentTarget()
     {
-        if (enemyView == null || animator == null)
-        {
-            return;
-        }
         currentTarget = enemyView.CurrentTarget;
         if (currentTarget)
         {

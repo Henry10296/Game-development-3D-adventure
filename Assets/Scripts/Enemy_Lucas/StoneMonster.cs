@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Test_script;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -24,10 +23,6 @@ public class StoneMonster : MonoBehaviour
     private bool isDead = false;
     private bool isFrozen = false; // ★ 新增：定身开关
     private Coroutine freezeCoroutine; // 记录当前的定身协程
-
-    [Header("攻击窗口")]
-    public float attackInterval = 1.2f;
-    public float attackDamageWindow = 0.2f;
 
     private void Start()
     {
@@ -242,8 +237,6 @@ public class StoneFightState : IState
     private StoneMonster monster;
     private UnityEngine.AI.NavMeshAgent agent;
     private HandColliderScript handColliderScript;
-    private float nextAttackTime;
-    private float damageDisableTime;
 
     public StoneFightState(StoneMonster monster)
     {
@@ -253,7 +246,6 @@ public class StoneFightState : IState
 
     public void Enter()
     {
-       
         monster.animator.SetBool("isFight", true);
         agent.SetDestination(monster.transform.position);
 
@@ -266,15 +258,9 @@ public class StoneFightState : IState
             {
                 // 获取 HandColliderScript 组件
                 handColliderScript = collider.GetComponent<HandColliderScript>();
-                if (handColliderScript == null)
-                {
-                    Debug.LogError("HandCollider 上未找到 HandColliderScript 脚本！");
-                    collider.gameObject.AddComponent<HandColliderScript>();
-                }
                 if (handColliderScript != null)
                 {
-         
-                    handColliderScript.EnableDamageDetection(true); // 先关闭，等攻击窗口再开启
+                    handColliderScript.EnableDamageDetection(true); // 开启伤害检测
                 }
                 else
                 {
@@ -288,9 +274,6 @@ public class StoneFightState : IState
         {
             Debug.LogError("未找到 HandCollider 或 HandColliderScript 脚本！");
         }
-
-        nextAttackTime = Time.time;
-        damageDisableTime = 0f;
     }
 
     public void Execute()
@@ -301,21 +284,6 @@ public class StoneFightState : IState
         lookDir.y = 0; // 避免垂直旋转
         if (lookDir.sqrMagnitude > 0.1f)
             monster.transform.rotation = Quaternion.Slerp(monster.transform.rotation, Quaternion.LookRotation(lookDir), 5f * Time.deltaTime);
-
-        if (handColliderScript != null)
-        {
-            if (Time.time >= nextAttackTime)
-            {
-                handColliderScript.EnableDamageDetection(true);
-                damageDisableTime = Time.time + monster.attackDamageWindow;
-                nextAttackTime = Time.time + monster.attackInterval;
-            }
-            if (damageDisableTime > 0f && Time.time >= damageDisableTime)
-            {
-                handColliderScript.EnableDamageDetection(false);
-                damageDisableTime = 0f;
-            }
-        }
     }
 
     public void Exit()

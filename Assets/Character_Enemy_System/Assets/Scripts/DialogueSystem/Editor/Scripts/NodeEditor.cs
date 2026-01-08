@@ -35,11 +35,11 @@ public class NodeEditor : EditorWindow
         
         //导入UXML
         var visualTree =
-            AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/Character_Enemy_System/Assets/Scripts/DialogueSystem/Editor/UI/NodeEditor.uxml");
+            AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/Scripts/DialogueSystem/Editor/UI/NodeEditor.uxml");
         visualTree.CloneTree(root);
         
         //导入USS
-        var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/Character_Enemy_System/Assets/Scripts/DialogueSystem/Editor/UI/NodeEditor.uss");
+        var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/Scripts/DialogueSystem/Editor/UI/NodeEditor.uss");
         root.styleSheets.Add(styleSheet);
         //nodeTreeViewer添加到NodeEditor视图中
         nodeTreeViewer = root.Q<NodeTreeViewer>();

@@ -478,8 +478,6 @@ MonoBehaviour:
   fightDistance: 2
   player: {fileID: 0}
   animator: {fileID: 7448035288401907188}
-  attackInterval: 1.2
-  attackDamageWindow: 0.2
   pneumaReward: 10
 --- !u!136 &3721317034939564383
 CapsuleCollider:
@@ -580,11 +578,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f97faf323be27f42b11f64b0add999a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  maxHealth: 100
   disintegrationFX: {fileID: 517341271221361582}
-  hitFXPrefab: {fileID: 0}
-  hitFXOffset: {x: 0, y: 1, z: 0}
-  hitSound: {fileID: 0}
-  hitSoundVolume: 1
 --- !u!114 &517341271221361582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3270,7 +3265,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   damageAmount: 10
-  hitCooldown: 0.2
 --- !u!135 &8836145215242897965
 SphereCollider:
   m_ObjectHideFlags: 0

@@ -1,4 +1,3 @@
-/*
 using Unity.Cinemachine;
 using UnityEditor;
 using UnityEngine;
@@ -40,4 +39,3 @@ public class WaypointEditor : MonoBehaviour
         }
     }
 }
-*/

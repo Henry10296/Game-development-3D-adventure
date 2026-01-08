@@ -123,21 +123,6 @@ public class AttackCheckGizmos : MonoBehaviour
                                         SetAnimatorSpeed(attackFeedbackConfig.animatorSpeed); //对玩家进行顿帧
                                         Invoke(nameof(ResetAnimatorSpeed), attackFeedbackConfig.stopFrameTime); //结束顿帧
                                     }
-                                    else
-                                    {
-                                        SimpleEnemyDamageReceiver simpleHit = enemy.transform.gameObject.GetComponentInParent<SimpleEnemyDamageReceiver>();
-                                        if (simpleHit)
-                                        {
-                                            Debug.Log($"[AttackCheckGizmos] Hit simple enemy: {simpleHit.name}");
-                                            simpleHit.ApplyDamage(comboInteractionConfig, this.transform);
-                                            SetAnimatorSpeed(attackFeedbackConfig.animatorSpeed); //对玩家进行顿帧
-                                            Invoke(nameof(ResetAnimatorSpeed), attackFeedbackConfig.stopFrameTime); //结束顿帧
-                                        }
-                                        else
-                                        {
-                                            Debug.Log($"[AttackCheckGizmos] Hit object without EnemyCombatController/SimpleEnemyDamageReceiver: {enemy.transform.name}");
-                                        }
-                                    }
                                 }
                             }
                         }

@@ -32,7 +32,6 @@ public class PlayerManager : MonoBehaviour
     void Init()
     {
         _runtimeStat.pneuma = statConfig.PlayerStatData.pneuma;
-        _runtimeStat.maxPneuma = statConfig.PlayerStatData.maxPneuma;
         _runtimeStat.maxHealth= statConfig.PlayerStatData.maxHealth;
         _runtimeStat.currentHealth = statConfig.PlayerStatData.maxHealth;
         _runtimeStat.level= statConfig.PlayerStatData.level;

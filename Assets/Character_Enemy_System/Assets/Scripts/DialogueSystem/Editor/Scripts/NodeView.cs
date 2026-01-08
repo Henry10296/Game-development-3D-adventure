@@ -14,7 +14,7 @@ public class NodeView : UnityEditor.Experimental.GraphView.Node
     public Port input;
     public Port output;
     public Action<NodeView> OnNodeSelected; //该结点被选中时的事件函数
-    public NodeView(Node node) : base("Assets/Character_Enemy_System/Assets/Scripts/DialogueSystem/Editor/UI/NodeView.uxml")
+    public NodeView(Node node) : base("Assets/Scripts/DialogueSystem/Editor/UI/NodeView.uxml")
     {
         this.node = node;
         this.title = node.name; //GraphView的Title属性

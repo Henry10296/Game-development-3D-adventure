@@ -51,7 +51,6 @@ public class BossHealthAndEndurance : MonoBehaviour
             bossHealthScript = FindObjectOfType<EnemyHealth>();
         }
 
-        Debug.Log($"[BossHealthAndEndurance] Start name={name} enemyParameter={(enemyParameter != null ? enemyParameter.name : "null")} bossHealthScript={(bossHealthScript != null ? bossHealthScript.name : "null")}");
         DisappearBar();
         text.enabled = false;
         textBackGround.enabled = false;
@@ -92,7 +91,6 @@ public class BossHealthAndEndurance : MonoBehaviour
 
     public void AppearText()
     {
-        Debug.Log($"[BossHealthAndEndurance] AppearText text={(text != null ? text.name : "null")} bg={(textBackGround != null ? textBackGround.name : "null")} textActive={(text != null && text.gameObject.activeInHierarchy)} bgActive={(textBackGround != null && textBackGround.gameObject.activeInHierarchy)}");
         if (isDisappearing)
         {
             StopCoroutine(DisappearTextCoroutine());
@@ -177,21 +175,19 @@ public class BossHealthAndEndurance : MonoBehaviour
 
     public void AppearBar()
     {
-        Debug.Log($"[BossHealthAndEndurance] AppearBar name={name} bossNameText={(bossNameText != null ? bossNameText.name : "null")}");
+        //更新血条和耐力条
+        UpdateHealthBar();
+        UpdateEnduranceBar();
+
         bossNameText.enabled = true;
         bossHealthFill.enabled = true;
         bossHealthBackGround.enabled = true;
         bossEnduranceFill.enabled = true;
         bossEnduranceBackGround.enabled = true;
-        //更新血条和耐力条
-        UpdateHealthBar();
-        UpdateEnduranceBar();
-        
     }
     
     public void DisappearBar()
     {
-        Debug.Log($"[BossHealthAndEndurance] DisappearBar name={name}");
         bossNameText.enabled = false;
         bossHealthFill.enabled = false;
         bossHealthBackGround.enabled = false;
