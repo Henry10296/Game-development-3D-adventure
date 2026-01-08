@@ -19,36 +19,29 @@ namespace Scripts_lfn.UI.Player
         public Image pneumaFillImage;
         public UnityEngine.Gradient pneumaGradient;
         public bool pneumaSmooth = true;
-        public float pneumaSmoothSpeed = 10f;
+        public float pneumaSmoothSpeed = 1f;
 
         [Header("Display")]
         public bool smooth = true;
-        public float smoothSpeed = 10f;
+        public float smoothSpeed = 1f;
 
         private float _targetRatio = 1f;
         private float _targetPneumaRatio = 1f;
+        private bool _bound;
 
         private void OnEnable()
         {
-            // 1. 先检查单例是否存在
-            if (PlayerManager.Instance != null)
-            {
-                PlayerManager.Instance.OnHealthChanged += HandleHealthChanged;
-        
-                // 只有单例存在时，才能去读它的数据
-                ImmediateRefresh(); 
-            }
-    
-            // 2. Coroutine 可以保留，作为“下一帧”的补救措施（那时候单例肯定好了）
+            TryBindPlayer();
             StartCoroutine(RefreshAtEndOfFrame());
         }
 
         private void OnDisable()
         {
             // 同样要检查，防止游戏退出时单例已经被销毁了导致报错
-            if (PlayerManager.Instance != null)
+            if (_bound && PlayerManager.Instance != null)
             {
                 PlayerManager.Instance.OnHealthChanged -= HandleHealthChanged;
+                _bound = false;
             }
         }
         private IEnumerator RefreshAtEndOfFrame()
@@ -92,23 +85,29 @@ namespace Scripts_lfn.UI.Player
 
         private void Update()
         {
+            TryBindPlayer();
+            UpdateTargetsFromPlayer();
+
+            // 只处理平滑逻辑
             if (smooth && slider != null)
             {
-                slider.value = Mathf.Lerp(slider.value, _targetRatio, Time.deltaTime * smoothSpeed);
-                UpdateColor(slider.value);
+                // 如果当前显示的值 和 目标值 差距很小，就不算了，节省性能
+                if (Mathf.Abs(slider.value - _targetRatio) > 0.001f)
+                {
+                    slider.value = Mathf.Lerp(slider.value, _targetRatio, Time.deltaTime * smoothSpeed);
+                    UpdateColor(slider.value);
+                }
             }
 
+            // Pneuma 的平滑逻辑同理
             if (pneumaSmooth && pneumaSlider != null)
             {
-                pneumaSlider.value = Mathf.Lerp(pneumaSlider.value, _targetPneumaRatio, Time.deltaTime * pneumaSmoothSpeed);
-                UpdatePneumaColor(pneumaSlider.value);
+                if (Mathf.Abs(pneumaSlider.value - _targetPneumaRatio) > 0.001f)
+                {
+                    pneumaSlider.value = Mathf.Lerp(pneumaSlider.value, _targetPneumaRatio, Time.deltaTime * pneumaSmoothSpeed);
+                    UpdatePneumaColor(pneumaSlider.value);
+                }
             }
-            ImmediateRefresh();
-
-            // —— 抗时序兜底：等到一帧结束，再强制刷新一次
-            StartCoroutine(RefreshAtEndOfFrame());
-            
-            
         }
 
         private void HandleHealthChanged(float current, float max, float delta)
@@ -133,6 +132,41 @@ namespace Scripts_lfn.UI.Player
         {
             if (pneumaFillImage != null && pneumaGradient != null)
                 pneumaFillImage.color = pneumaGradient.Evaluate(ratio);
+        }
+
+        private void TryBindPlayer()
+        {
+            if (_bound) return;
+            if (PlayerManager.Instance == null) return;
+
+            PlayerManager.Instance.OnHealthChanged += HandleHealthChanged;
+            _bound = true;
+            ImmediateRefresh();
+        }
+
+        private void UpdateTargetsFromPlayer()
+        {
+            if (PlayerManager.Instance == null) return;
+
+            float cur = PlayerManager.Instance._runtimeStat.currentHealth;
+            float max = PlayerManager.Instance._runtimeStat.maxHealth;
+            _targetRatio = max <= 0 ? 0f : Mathf.Clamp01(cur / max);
+
+            float curPneuma = PlayerManager.Instance._runtimeStat.pneuma;
+            float maxPneuma = PlayerManager.Instance._runtimeStat.maxPneuma;
+            _targetPneumaRatio = maxPneuma <= 0 ? 0f : Mathf.Clamp01(curPneuma / maxPneuma);
+
+            if (!smooth && slider != null)
+            {
+                slider.value = _targetRatio;
+                UpdateColor(_targetRatio);
+            }
+
+            if (!pneumaSmooth && pneumaSlider != null)
+            {
+                pneumaSlider.value = _targetPneumaRatio;
+                UpdatePneumaColor(_targetPneumaRatio);
+            }
         }
     }
 }
