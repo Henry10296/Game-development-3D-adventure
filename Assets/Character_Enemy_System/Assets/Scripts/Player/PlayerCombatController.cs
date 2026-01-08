@@ -100,7 +100,7 @@ public class PlayerCombatController : CombatControllerBase
         Debug.Log($"[PlayerCombatController] PlayerOnHit entry canBeHit={canBeHit} attacker={attackerTransform.name}");
         if (!canBeHit)
             return;
-        //canBeHit = false;
+        canBeHit = false;
 
         //停止攻击检测（防止攻击被打断时攻击检测一直开启）
         attackCheckSystem.EndAttacking();
@@ -192,10 +192,14 @@ public class PlayerCombatController : CombatControllerBase
     /// </summary>
     public void PerfectDodge()
     {
-        if (isPerfectDodging || canBeHit || !startToCountInvincibleFrame)
+        if (isPerfectDodging || !startToCountInvincibleFrame)
+        {
+            Debug.Log($"[PerfectDodge] Blocked isPerfectDodging={isPerfectDodging} canBeHit={canBeHit} startToCountInvincibleFrame={startToCountInvincibleFrame}");
             return;
+        }
 
         isPerfectDodging = true;
+        Debug.Log("[PerfectDodge] Success.");
 
         Time.timeScale = perfectDodgeTimeScale;
 
