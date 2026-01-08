@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using System.Collections.Generic;
 using MagicFX5; 
@@ -25,6 +26,9 @@ public class PlayerAttackSystem : MonoBehaviour
         
         [Tooltip("对应 Animator 里的 Trigger 名字")]
         public string AnimationTrigger = "Attack1"; 
+
+        [Tooltip("攻击后把 WeaponType 重置为 0 的延迟时间")]
+        public float ResetWeaponTypeDelay = 0.1f;
         
         [Tooltip("最大攻击目标数 (闪电链必须填 >= 1)")]
         public int MaxTargets = 1; 
@@ -46,17 +50,31 @@ public class PlayerAttackSystem : MonoBehaviour
     [Header("技能列表")]
     public List<SkillData> Skills = new List<SkillData>(); 
 
+    [Header("印气消耗")]
+    [SerializeField] private float pneumaCost = 3000f;
+
     [Header("引用")]
     public Animator PlayerAnimator;
     public MagicFX5_AnimationEvents AnimEvents;
+    public PlayerCombatController playerCombatController;
+    public SwapWeapon swapWeapon;
 
     // --- 3. 内部状态 ---
     private int _currentIndex = 0;      
     private Transform[] _lockedTargets; 
     private GameObject _currentHandEffectInstance; 
+    private Coroutine _resetWeaponTypeCoroutine;
 
     void OnEnable()
     {
+        if (!playerCombatController)
+        {
+            playerCombatController = GetComponent<PlayerCombatController>();
+        }
+        if (!swapWeapon)
+        {
+            swapWeapon = GetComponent<SwapWeapon>();
+        }
         if (AnimEvents != null)
         {
             AnimEvents.OnTriggerMainEffect += ExecuteMainEffectLogic; 
@@ -122,6 +140,16 @@ public class PlayerAttackSystem : MonoBehaviour
             return;
         }
 
+        if (PlayerManager.Instance != null)
+        {
+            if (PlayerManager.Instance._runtimeStat.pneuma < pneumaCost)
+            {
+                Debug.LogWarning("印气不足，无法释放技能");
+                return;
+            }
+            PlayerManager.Instance.AddPneuma(-pneumaCost);
+        }
+
         // 3. 定身逻辑
         if (hasTargets)
         {
@@ -142,7 +170,16 @@ public class PlayerAttackSystem : MonoBehaviour
         // 5. 播放动画
         if (PlayerAnimator != null && !string.IsNullOrEmpty(currentSkill.AnimationTrigger))
         {
+            if (playerCombatController != null)
+            {
+                PlayerAnimator.SetInteger("WeaponType", (int)playerCombatController.weaponType);
+            }
             PlayerAnimator.SetTrigger(currentSkill.AnimationTrigger);
+            if (_resetWeaponTypeCoroutine != null)
+            {
+                StopCoroutine(_resetWeaponTypeCoroutine);
+            }
+            _resetWeaponTypeCoroutine = StartCoroutine(ResetWeaponTypeAfterDelay(currentSkill.ResetWeaponTypeDelay));
         }
         else
         {
@@ -256,5 +293,21 @@ public class PlayerAttackSystem : MonoBehaviour
         
         // 调试信息
         // if(_lockedTargets.Length == 0) Debug.Log("未锁定任何目标");
+    }
+
+    private IEnumerator ResetWeaponTypeAfterDelay(float delay)
+    {
+        if (delay > 0f)
+        {
+            yield return new WaitForSeconds(delay);
+        }
+        if (PlayerAnimator != null)
+        {
+            PlayerAnimator.SetInteger("WeaponType", 0);
+        }
+        if (swapWeapon != null)
+        {
+            swapWeapon.ForceWeaponType(E_WeaponType.Empty);
+        }
     }
 }

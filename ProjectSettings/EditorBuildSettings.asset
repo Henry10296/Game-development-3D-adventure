@@ -6,12 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 0
-    path: Assets/Scenes/SampleScene.unity
+    path: Assets/Art/Class Art/Lucas_class.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
-    path: Assets/Scenes/SampleScene_lfn_IngameUI.unity
-    guid: c2ce5c7a09460c94cbfd25473c5e1d41
+    path: Assets/Scenes/MainMenu.unity
+    guid: b7bcdcfa6d1301f46a284e3872608b27
+  - enabled: 1
+    path: Assets/Scenes/Level2.unity
+    guid: 1c222f4e19901504091d97082ee67714
   m_configObjects:
-    com.unity.addressableassets: {fileID: 11400000, guid: f6637f40a9b3d40b685194888507a542, type: 2}
+    com.unity.addressableassets: {fileID: 11400000, guid: 973e80886c56eee46a86c73b0644af24, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
