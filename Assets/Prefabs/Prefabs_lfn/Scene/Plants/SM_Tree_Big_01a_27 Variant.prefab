@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
+    - target: {fileID: 1030980410, guid: abc00000000013601255041731840033, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1030980411, guid: abc00000000013601255041731840033, type: 3}
       propertyPath: m_LODs.Array.data[5].renderers.Array.size
       value: 1
