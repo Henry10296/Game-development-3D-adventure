@@ -1,6 +1,82 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-6690744490155572566
+--- !u!114 &-6731870761147424157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d912f789063e4273b8bc77af5edd5487, type: 3}
+  m_Name: BranchDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children: []
+  description: 
+  guid: 876f1a5dca4711a49bce550243841b96
+  position: {x: 38.977753, y: 543.4286}
+  dialogueContent: 
+  speakerAvatar: {fileID: 0}
+  speakerName: 
+  optionsList: []
+  nextDialogueIndex: 0
+  nextDialogueStarted: 0
+  nextDialogueTree: {fileID: 0}
+--- !u!114 &-4505134949235645145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children:
+  - {fileID: -3879722621736257155}
+  description: 
+  guid: 38de9907c7216434abe565522247b278
+  position: {x: 141.36058, y: 42.171432}
+  childNode: {fileID: 0}
+  dialogueContent: 
+  speakerAvatar: {fileID: 0}
+  speakerName: 
+  nextDialogueTree: {fileID: 0}
+--- !u!114 &-3879722621736257155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children:
+  - {fileID: -3837738088822234621}
+  description: 
+  guid: 7b278a1aa73479a4398e5e210eb61aa2
+  position: {x: 155.42859, y: 257.3429}
+  childNode: {fileID: 0}
+  dialogueContent: 
+  speakerAvatar: {fileID: 0}
+  speakerName: 
+  nextDialogueTree: {fileID: 11400000, guid: 9350505cef85c4542b9fb96117d9e447, type: 2}
+--- !u!114 &-3837738088822234621
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -16,92 +92,20 @@ MonoBehaviour:
   state: 1
   started: 0
   children:
-  - {fileID: -5690137995235167562}
-  - {fileID: -1875473583357368664}
+  - {fileID: -6731870761147424157}
+  - {fileID: 6864851362393656129}
   description: 
-  guid: 6c51a11ecbccbde44bc8bfb9fc5b3dab
-  position: {x: 10, y: 292}
-  dialogueContent: "\u60A8\u60F3\u73B0\u5728\u5F00\u59CB\u8BAD\u7EC3\u5417\uFF1F"
+  guid: 5b947a35ba7aab440972579ccf806b65
+  position: {x: 163.42853, y: 410.28568}
+  dialogueContent: 
   speakerAvatar: {fileID: 0}
   speakerName: 
   optionsList:
-  - "\u662F\u7684\uFF0C\u73B0\u5728\u5F00\u59CB\u5427"
-  - "\u6211\u60F3\u518D\u7B49\u4E00\u7B49"
-  nextDialogueIndex: 1
+  - 
+  - 
+  - 
+  nextDialogueIndex: 0
   nextDialogueStarted: 0
-  nextDialogueTree: {fileID: 0}
---- !u!114 &-5690137995235167562
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
-  m_Name: NormalDialogue
-  m_EditorClassIdentifier: 
-  nodeTree: {fileID: 11400000}
-  state: 1
-  started: 0
-  children: []
-  description: 
-  guid: 17beebfc492a9d041a410cf0be24027a
-  position: {x: -101, y: 496}
-  childNode: {fileID: 0}
-  dialogueContent: "\u597D\u7684\uFF0C\u8BF7\u60A8\u524D\u5F80\u8BAD\u7EC3\u573A"
-  speakerAvatar: {fileID: 0}
-  speakerName: 
-  nextDialogueTree: {fileID: 11400000, guid: 88400e168a0895c4c948e7a6b5470779, type: 2}
---- !u!114 &-1875473583357368664
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
-  m_Name: NormalDialogue
-  m_EditorClassIdentifier: 
-  nodeTree: {fileID: 11400000}
-  state: 1
-  started: 0
-  children: []
-  description: 
-  guid: b11a308b38ebeda409dcaa48d9a3d365
-  position: {x: 173, y: 504}
-  childNode: {fileID: 0}
-  dialogueContent: "\u597D\u7684\uFF0C\u60A8\u51C6\u5907\u597D\u4E86\u8BF7\u968F\u65F6\u544A\u8BC9\u6211"
-  speakerAvatar: {fileID: 0}
-  speakerName: 
-  nextDialogueTree: {fileID: 11400000, guid: 9350505cef85c4542b9fb96117d9e447, type: 2}
---- !u!114 &-159978827248028785
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
-  m_Name: NormalDialogue
-  m_EditorClassIdentifier: 
-  nodeTree: {fileID: 11400000}
-  state: 1
-  started: 0
-  children:
-  - {fileID: -6690744490155572566}
-  description: 
-  guid: 1d4577ca4535ee74fb5968237a93825c
-  position: {x: 14, y: 166}
-  childNode: {fileID: -6690744490155572566}
-  dialogueContent: "\u6211\u5DF2\u606D\u5019\u60A8\u591A\u65F6"
-  speakerAvatar: {fileID: 0}
-  speakerName: 
   nextDialogueTree: {fileID: 0}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -112,19 +116,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25b4982909281474292f6b641959c4ab, type: 3}
-  m_Name: DialogueTree
+  m_Script: {fileID: 11500000, guid: 53fcb684fd40c444584688880d55d2d3, type: 3}
+  m_Name: NodeTree
   m_EditorClassIdentifier: 
-  rootNode: {fileID: 4958758651449765054}
+  rootNode: {fileID: 0}
   treeState: 1
   nodes:
-  - {fileID: 4958758651449765054}
-  - {fileID: -159978827248028785}
-  - {fileID: -6690744490155572566}
-  - {fileID: -5690137995235167562}
-  - {fileID: -1875473583357368664}
-  isEnd: 1
---- !u!114 &4958758651449765054
+  - {fileID: -4505134949235645145}
+  - {fileID: -3879722621736257155}
+  - {fileID: -3837738088822234621}
+  - {fileID: 6864851362393656129}
+  - {fileID: -6731870761147424157}
+--- !u!114 &6864851362393656129
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -139,13 +142,12 @@ MonoBehaviour:
   nodeTree: {fileID: 11400000}
   state: 1
   started: 0
-  children:
-  - {fileID: -159978827248028785}
-  description: "\u6839\u7ED3\u70B9"
-  guid: 64e36454c94a4964a8a5938ee5ced71a
-  position: {x: 16, y: 31}
-  childNode: {fileID: -159978827248028785}
-  dialogueContent: "\u60A8\u597D\uFF0C\u6B22\u8FCE\u9192\u6765"
+  children: []
+  description: 
+  guid: e8a0b1143bdd16f44827d3ee2b308c96
+  position: {x: 378.08978, y: 509.40005}
+  childNode: {fileID: 0}
+  dialogueContent: 
   speakerAvatar: {fileID: 0}
-  speakerName: "\u4FEE\u5973"
+  speakerName: 
   nextDialogueTree: {fileID: 0}

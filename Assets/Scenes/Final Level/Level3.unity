@@ -361053,7 +361053,12 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: 
+  m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
+    are already bound by a Humanoid avatar. These transforms can only be changed
+    by Humanoid clips.\n\tTransform 'lowerarm_l'\n\tTransform 'hand_l'\n\tTransform
+    'upperarm_r'\n\tTransform 'upperarm_l'\n\tTransform 'lowerarm_r'\n\tTransform
+    'hand_r'\n\tTransform 'lowerarm_l'\n\tTransform 'hand_l'\n\tTransform 'upperarm_r'\n\tTransform
+    'upperarm_l'\n\tand more ..."
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -361146,7 +361151,7 @@ MonoBehaviour:
   colorRampEnd: {fileID: 0}
   fadeOut: 1
   colorSequence: 0
-  color: {r: 0.6226415, g: 0.6226415, b: 0.6226415, a: 0.80784315}
+  color: {r: 0.6226415, g: 0.6226415, b: 0.6226415, a: 1}
   colorCycleDuration: 3
   colorCycleLoop: 1
   pingPongSpeed: 1
@@ -361181,7 +361186,7 @@ MonoBehaviour:
     m_NumColorKeys: 3
     m_NumAlphaKeys: 2
   cam: {fileID: 0}
-  effect: 2
+  effect: 3
   customMaterial: {fileID: 0}
   texture: {fileID: 0}
   scale: {x: 1, y: 1, z: 1}
@@ -361940,7 +361945,7 @@ MonoBehaviour:
   maxLockOnDistance: 30
   offset: {x: 15, y: 15, z: 10}
   size: {x: 25, y: 20, z: 25}
-  cubeCenter: {x: 284.34854, y: 155.99774, z: 21.125637}
+  cubeCenter: {x: 240.34854, y: 155.99774, z: 71.93564}
   rotateEuler: {x: 0, y: 0, z: 0}
   enemyLayer:
     serializedVersion: 2
@@ -412308,7 +412313,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7736506085246813568
 Transform:
   m_ObjectHideFlags: 0
@@ -414421,7 +414426,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8523453559579377743
 Transform:
   m_ObjectHideFlags: 0

@@ -523,11 +523,14 @@ public class ThirdPersonController : MonoBehaviour
                 Vector3.down, out RaycastHit hit,
                 groundCheckOffset - characterController.radius + 1.5f * characterController.skinWidth))
         {
-            if (hit.collider.gameObject.CompareTag("Ground"))
-            {
-                isGrounded = true;
-                couldFall = false;
-            }
+            isGrounded = true;
+            couldFall = false;
+            // if (hit.collider.gameObject.CompareTag("Ground"))
+            // {
+            //     
+            //     isGrounded = true;
+            //     couldFall = false;
+            // }
         }
         else
         {
