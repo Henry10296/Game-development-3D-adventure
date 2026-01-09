@@ -117,7 +117,7 @@ MonoBehaviour:
   active: 1
   amount:
     m_OverrideState: 1
-    m_Value: 0.45
+    m_Value: 0.4
   center:
     m_OverrideState: 1
     m_Value: {x: 0.5, y: 0.5}
@@ -233,30 +233,6 @@ MonoBehaviour:
   - {fileID: 3581891975692024863}
   - {fileID: -6532771334392303423}
   - {fileID: -5665599214210218586}
-  - {fileID: 3369721596313096417}
---- !u!114 &3369721596313096417
-MonoBehaviour:
-  m_ObjectHideFlags: 3
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9088dd6886f40464899c14cceff9fb5d, type: 3}
-  m_Name: BlackBars
-  m_EditorClassIdentifier: 
-  active: 1
-  mode:
-    m_OverrideState: 0
-    m_Value: 0
-  size:
-    m_OverrideState: 1
-    m_Value: 0
-  maxSize:
-    m_OverrideState: 0
-    m_Value: 0.33
-  shader: {fileID: 4800000, guid: cbc7ec1937f2e014c900a7f31facfed9, type: 3}
 --- !u!114 &3581891975692024863
 MonoBehaviour:
   m_ObjectHideFlags: 3
