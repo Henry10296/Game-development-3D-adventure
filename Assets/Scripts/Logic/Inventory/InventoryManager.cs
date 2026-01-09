@@ -94,8 +94,16 @@ public class InventorySlot
         /// </summary>
         public bool AddItem(Item item, int quantity = 1)
         {
-            if (item == null) return false;
-
+            if (item == null)
+            {
+                Debug.LogError("Nothing to insert.");
+                return false;
+            }
+            if (QuestManager.Instance != null)
+            {
+                // 这一步至关重要，没有它，任务永远不知道你捡了东西
+                QuestManager.Instance.OnItemCollected(item, quantity); 
+            }
             // 1. 先找已存在的同类物品进行堆叠
             for (int i = 0; i < inventory.Count; i++)
             {
@@ -140,7 +148,7 @@ public class InventorySlot
                 Debug.LogWarning("背包已满！");
                 return false;
             }
-
+        
             return true;
         }
 

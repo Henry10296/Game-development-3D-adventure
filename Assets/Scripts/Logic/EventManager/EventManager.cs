@@ -27,21 +27,49 @@ namespace UnityTemplateProjects.Logic.EventManager
         public void TriggerItemUsed(Item item)
         {
             OnItemUsed?.Invoke(item);
+            
+            // 更新任务进度（如果有使用道具类型的任务）
+            if (QuestManager.Instance != null)
+            {
+                foreach (var questInstance in QuestManager.Instance.activeQuests)
+                {
+                    foreach (var objective in questInstance.questTemplate.objectives)
+                    {
+                        if (objective.type == ObjectiveType.UseItem && 
+                            objective.targetItem == item)
+                        {
+                            QuestManager.Instance.UpdateObjective(
+                                questInstance.questTemplate.questID, 
+                                objective.objectiveID
+                            );
+                        }
+                    }
+                }
+            }
         }
 
         public void TriggerNPCTalked(string npcID)
         {
             OnNPCTalked?.Invoke(npcID);
             
-            // 更新任务进度
-            foreach (var quest in QuestManager.Instance.activeQuests)
+            Debug.Log($"GameEventManager: NPC对话触发 - {npcID}");
+            
+            // 【关键修改】使用 QuestInstance 而不是 Quest
+            if (QuestManager.Instance != null)
             {
-                foreach (var objective in quest.objectives)
+                foreach (var questInstance in QuestManager.Instance.activeQuests)
                 {
-                    if (objective.type == ObjectiveType.TalkToNPC && 
-                        objective.targetNPCID == npcID)
+                    foreach (var objective in questInstance.questTemplate.objectives)
                     {
-                        QuestManager.Instance.UpdateObjective(quest.questID, objective.objectiveID);
+                        if (objective.type == ObjectiveType.TalkToNPC && 
+                            objective.targetNPCID == npcID)
+                        {
+                            Debug.Log($"  → 匹配到任务: {questInstance.questTemplate.questName}");
+                            QuestManager.Instance.UpdateObjective(
+                                questInstance.questTemplate.questID, 
+                                objective.objectiveID
+                            );
+                        }
                     }
                 }
             }
@@ -51,15 +79,24 @@ namespace UnityTemplateProjects.Logic.EventManager
         {
             OnEnemyKilled?.Invoke(enemyID);
             
-            // 更新任务进度
-            foreach (var quest in QuestManager.Instance.activeQuests)
+            Debug.Log($"GameEventManager: 敌人击杀触发 - {enemyID}");
+            
+            // 【关键修改】使用 QuestInstance 而不是 Quest
+            if (QuestManager.Instance != null)
             {
-                foreach (var objective in quest.objectives)
+                foreach (var questInstance in QuestManager.Instance.activeQuests)
                 {
-                    if (objective.type == ObjectiveType.KillEnemy && 
-                        objective.targetEnemyID == enemyID)
+                    foreach (var objective in questInstance.questTemplate.objectives)
                     {
-                        QuestManager.Instance.UpdateObjective(quest.questID, objective.objectiveID);
+                        if (objective.type == ObjectiveType.KillEnemy && 
+                            objective.targetEnemyID == enemyID)
+                        {
+                            Debug.Log($"  → 匹配到任务: {questInstance.questTemplate.questName}");
+                            QuestManager.Instance.UpdateObjective(
+                                questInstance.questTemplate.questID, 
+                                objective.objectiveID
+                            );
+                        }
                     }
                 }
             }

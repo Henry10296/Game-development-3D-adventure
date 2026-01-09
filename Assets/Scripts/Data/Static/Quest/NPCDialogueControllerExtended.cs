@@ -8,8 +8,7 @@ public class NPCDialogueControllerExtended : NPCDialogueController
     public string npcID;
 
     [Header("任务相关")]
-    public List<Quest> availableQuests = new List<Quest>();
-    public List<Quest> questsInProgress = new List<Quest>();
+    public List<Quest> relatedQuests = new();
 
     private void Start()
     {
@@ -18,50 +17,81 @@ public class NPCDialogueControllerExtended : NPCDialogueController
 
     public bool HasAvailableQuests()
     {
-        foreach (var quest in availableQuests)
+        foreach (var quest in relatedQuests)
         {
-            if (quest.CanAccept())
-                return true;
+            var state = QuestManager.Instance.GetQuestState(quest);
+            if (state == QuestState.NotStarted)
+            {
+                var instance = new QuestInstance(quest);
+                if (instance.CanAccept())
+                    return true;
+            }
         }
         return false;
     }
 
     public bool HasCompletableQuests()
     {
-        foreach (var quest in questsInProgress)
+        foreach (var quest in relatedQuests)
         {
-            if (quest.state == QuestState.Completed)
+            var state = QuestManager.Instance.GetQuestState(quest);
+            if (state == QuestState.Completed)
                 return true;
         }
         return false;
     }
 
     /// <summary>
-    /// 【修复】返回类型改为 DialogueTree
+    /// 获取合适的对话树
     /// </summary>
     public DialogueTree GetAppropriateDialogue()
     {
-        // 优先显示可完成的任务对话
-        if (HasCompletableQuests())
+        Debug.Log($"=== {npcID} 开始选择对话树 ===");
+
+        // 1. 优先：有没有【已完成】但还没交付的任务？
+        foreach (var quest in relatedQuests)
         {
-            Quest completableQuest = questsInProgress.Find(q => q.state == QuestState.Completed);
-            if (completableQuest != null && completableQuest.completeDialogue != null)
+            var state = QuestManager.Instance.GetQuestState(quest);
+            Debug.Log($"  检查任务: {quest.questName}, 状态: {state}");
+
+            if (state == QuestState.Completed && quest.completeDialogue != null)
             {
-                return completableQuest.completeDialogue;
+                Debug.Log($"  → 选择【完成对话】: {quest.questName}");
+                return quest.completeDialogue;
             }
         }
 
-        // 其次显示可接受的任务对话
-        if (HasAvailableQuests())
+        // 2. 其次：有没有【可接取】的任务？
+        foreach (var quest in relatedQuests)
         {
-            Quest availableQuest = availableQuests.Find(q => q.CanAccept());
-            if (availableQuest != null && availableQuest.acceptDialogue != null)
+            var state = QuestManager.Instance.GetQuestState(quest);
+            
+            if (state == QuestState.NotStarted && quest.acceptDialogue != null)
             {
-                return availableQuest.acceptDialogue;
+                var tempInstance = new QuestInstance(quest);
+                if (tempInstance.CanAccept())
+                {
+                    Debug.Log($"  → 选择【接取对话】: {quest.questName}");
+                    return quest.acceptDialogue;
+                }
             }
         }
 
-        // 默认对话
+        // 3. 再次：有没有【进行中】的任务？
+        foreach (var quest in relatedQuests)
+        {
+            var state = QuestManager.Instance.GetQuestState(quest);
+            
+            if (state == QuestState.InProgress)
+            {
+                Debug.Log($"  → 任务进行中: {quest.questName}，使用默认对话");
+                // 这里返回默认对话，让 QuestCheckNode 来处理
+                break;
+            }
+        }
+
+        // 4. 都没有，播放默认闲聊
+        Debug.Log($"  → 选择【默认对话】");
         return dialogueTree;
     }
 
@@ -69,16 +99,17 @@ public class NPCDialogueControllerExtended : NPCDialogueController
     {
         if (other.CompareTag("Player"))
         {
-            // 触发NPC对话事件
             if (GameEventManager.Instance != null)
             {
                 GameEventManager.Instance.TriggerNPCTalked(npcID);
             }
 
-            // 设置合适的对话树
-            var appropriateDialogue = GetAppropriateDialogue();
-            SetDialogueTree(appropriateDialogue);
-
+            // 【关键】动态获取正确的对话树
+            var appropriateTree = GetAppropriateDialogue();
+            
+            // 手动赋值给父类的变量
+            this.dialogueTree = appropriateTree;
+            
             SetDialogue();
         }
     }
