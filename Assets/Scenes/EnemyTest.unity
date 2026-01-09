@@ -50399,19 +50399,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1309042686041285344, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.94773066
+      value: 0.9477297
       objectReference: {fileID: 0}
     - target: {fileID: 1309042686041285344, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.17630012
+      value: -0.17630087
       objectReference: {fileID: 0}
     - target: {fileID: 1309042686041285344, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.26401094
+      value: -0.26401392
       objectReference: {fileID: 0}
     - target: {fileID: 1309042686041285344, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.031985432
+      value: -0.03198605
       objectReference: {fileID: 0}
     - target: {fileID: 1926595668280021553, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalPosition.x

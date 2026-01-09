@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Xml;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -16,12 +17,24 @@ public class PerfectDodge : MonoBehaviour
 
     public void PerfectDodgeInterface()
     {
+        if (playerCombatController == null)
+        {
+            Debug.LogWarning("[PerfectDodge] playerCombatController is null.");
+            return;
+        }
+
         if (canTriggerPerfectDodge)
         {
             //执行完美闪避的逻辑
+            Debug.Log("[PerfectDodge] Triggered.");
             canTriggerPerfectDodge = false;
+            
             playerCombatController.PerfectDodge();
             StartCoroutine(IE_CanPerfectDodgeTimeCount(playerCombatController.GetCanPerfectDodgeTime()));
+        }
+        else
+        {
+            Debug.Log("[PerfectDodge] Blocked by cooldown window.");
         }
     }
 

@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6221281489229036327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children: []
+  description: 
+  guid: b0c6cd2e21c224a67bfba8e23f7edee5
+  position: {x: 515.95, y: 251.30005}
+  childNode: {fileID: 0}
+  dialogueContent: 
+  speakerAvatar: {fileID: 0}
+  speakerName: 
+  nextDialogueTree: {fileID: 0}
+--- !u!114 &-5444078769603293514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7287adc80f217040bb9a39587e6e8d6, type: 3}
+  m_Name: QuestAcceptNode
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 2
+  started: 0
+  children:
+  - {fileID: -2584305356133024881}
+  description: 
+  guid: 012669c018ca77b48aaf8e4da749cd25
+  position: {x: -295.05304, y: -209.7581}
+  childNode: {fileID: -2584305356133024881}
+  quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
+  dialogueContent: I have a delegate
+  speakerAvatar: {fileID: 0}
+  speakerName: cube
+  acceptText: "\u63A5\u53D7\u4EFB\u52A1"
+  declineText: "\u62D2\u7EDD"
+--- !u!114 &-4242920101597403360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c029e7af6c2bf7f40ac5e68e38bb76db, type: 3}
+  m_Name: QuestCompleteNode
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 2
+  started: 0
+  children: []
+  description: 
+  guid: 1d0640f7a5cd31845952f30e52909be6
+  position: {x: 434.5, y: 57.499985}
+  childNode: {fileID: 0}
+  quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
+  completedDialogue: "\u592A\u68D2\u4E86\uFF01\u4F60\u5B8C\u6210\u4E86\u4EFB\u52A1\uFF01"
+  notCompletedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u5B8C\u6210\u4EFB\u52A1\u76EE\u6807"
+  speakerAvatar: {fileID: 0}
+  speakerName: cube
+--- !u!114 &-2584305356133024881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8412a29da2ee7e34980c4c402c80e189, type: 3}
+  m_Name: QuestCheckNode
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 2
+  started: 0
+  children:
+  - {fileID: -4242920101597403360}
+  description: 
+  guid: 3c83fe6fd7ee84d46b45b39951b5922f
+  position: {x: 153.78247, y: 221.66562}
+  quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
+  inProgressDialogue: "\u7EE7\u7EED\u52AA\u529B\u5B8C\u6210\u4EFB\u52A1\u5427\uFF01"
+  completedDialogue: "\u4F60\u5B8C\u6210\u4E86\uFF01"
+  notStartedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u63A5\u53D7\u8FD9\u4E2A\u4EFB\u52A1"
+  speakerAvatar: {fileID: 0}
+  speakerName: cube
+--- !u!114 &-840267386586293830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 2
+  started: 0
+  children:
+  - {fileID: -5444078769603293514}
+  description: 
+  guid: 05e19aba2a91ac94bb082cc66ac8a705
+  position: {x: -618.5806, y: -457.14282}
+  childNode: {fileID: -5444078769603293514}
+  dialogueContent: hello
+  speakerAvatar: {fileID: 0}
+  speakerName: cube
+  nextDialogueTree: {fileID: 11400000}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4982909281474292f6b641959c4ab, type: 3}
+  m_Name: LQTest
+  m_EditorClassIdentifier: 
+  rootNode: {fileID: -840267386586293830}
+  treeState: 1
+  nodes:
+  - {fileID: -840267386586293830}
+  - {fileID: -5444078769603293514}
+  - {fileID: -2584305356133024881}
+  - {fileID: -4242920101597403360}
+  - {fileID: -6221281489229036327}
+  isEnd: 0

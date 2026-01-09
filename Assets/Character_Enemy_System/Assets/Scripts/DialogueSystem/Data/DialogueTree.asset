@@ -20,14 +20,14 @@ MonoBehaviour:
   - {fileID: -1875473583357368664}
   description: 
   guid: 6c51a11ecbccbde44bc8bfb9fc5b3dab
-  position: {x: 10, y: 292}
+  position: {x: 132.57141, y: 344.5714}
   dialogueContent: "\u60A8\u60F3\u73B0\u5728\u5F00\u59CB\u8BAD\u7EC3\u5417\uFF1F"
   speakerAvatar: {fileID: 0}
   speakerName: 
   optionsList:
   - "\u662F\u7684\uFF0C\u73B0\u5728\u5F00\u59CB\u5427"
   - "\u6211\u60F3\u518D\u7B49\u4E00\u7B49"
-  nextDialogueIndex: 1
+  nextDialogueIndex: 0
   nextDialogueStarted: 0
   nextDialogueTree: {fileID: 0}
 --- !u!114 &-5690137995235167562
@@ -48,7 +48,7 @@ MonoBehaviour:
   children: []
   description: 
   guid: 17beebfc492a9d041a410cf0be24027a
-  position: {x: -101, y: 496}
+  position: {x: 33.154297, y: 483.99997}
   childNode: {fileID: 0}
   dialogueContent: "\u597D\u7684\uFF0C\u8BF7\u60A8\u524D\u5F80\u8BAD\u7EC3\u573A"
   speakerAvatar: {fileID: 0}
@@ -72,7 +72,7 @@ MonoBehaviour:
   children: []
   description: 
   guid: b11a308b38ebeda409dcaa48d9a3d365
-  position: {x: 173, y: 504}
+  position: {x: 369.14288, y: 503.99997}
   childNode: {fileID: 0}
   dialogueContent: "\u597D\u7684\uFF0C\u60A8\u51C6\u5907\u597D\u4E86\u8BF7\u968F\u65F6\u544A\u8BC9\u6211"
   speakerAvatar: {fileID: 0}
@@ -97,7 +97,7 @@ MonoBehaviour:
   - {fileID: -6690744490155572566}
   description: 
   guid: 1d4577ca4535ee74fb5968237a93825c
-  position: {x: 14, y: 166}
+  position: {x: 140, y: 177.14285}
   childNode: {fileID: -6690744490155572566}
   dialogueContent: "\u6211\u5DF2\u606D\u5019\u60A8\u591A\u65F6"
   speakerAvatar: {fileID: 0}
@@ -143,7 +143,7 @@ MonoBehaviour:
   - {fileID: -159978827248028785}
   description: "\u6839\u7ED3\u70B9"
   guid: 64e36454c94a4964a8a5938ee5ced71a
-  position: {x: 16, y: 31}
+  position: {x: 110, y: -28.319996}
   childNode: {fileID: -159978827248028785}
   dialogueContent: "\u60A8\u597D\uFF0C\u6B22\u8FCE\u9192\u6765"
   speakerAvatar: {fileID: 0}

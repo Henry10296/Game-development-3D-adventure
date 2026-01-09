@@ -525,11 +525,12 @@ public class ThirdPersonController : MonoBehaviour
         {
             isGrounded = true;
             couldFall = false;
-           /* if (hit.collider.gameObject.CompareTag("Ground"))
-            {
-                isGrounded = true;
-                couldFall = false;
-            }*/
+            // if (hit.collider.gameObject.CompareTag("Ground"))
+            // {
+            //     
+            //     isGrounded = true;
+            //     couldFall = false;
+            // }
         }
         else
         {
