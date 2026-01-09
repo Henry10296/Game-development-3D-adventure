@@ -104943,7 +104943,7 @@ Transform:
   m_GameObject: {fileID: 328126799}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.3, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -323047,11 +323047,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4521619269818457113, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.000000012466207
+      value: 0.000000016112965
       objectReference: {fileID: 0}
     - target: {fileID: 4521619269818457113, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.0000000010319591
+      value: -0.0000000013338395
       objectReference: {fileID: 0}
     - target: {fileID: 4894932524461889856, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_CollideAgainst.m_Bits
@@ -335074,7 +335074,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4596563823075368, guid: ff60da8c83e5e2046a062398f66c5a48, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -13.2
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 4596563823075368, guid: ff60da8c83e5e2046a062398f66c5a48, type: 3}
       propertyPath: m_LocalPosition.z
@@ -576675,6 +576675,7 @@ MonoBehaviour:
   isVaulting: 0
   dummy: 0
   mainCamera: {fileID: 162179040}
+  freeCamera: {fileID: 0}
   stepHeight: 0.6
   stepVelocity: 0.08
   normalCapsuleCollider: {fileID: 1835895259}
