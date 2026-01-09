@@ -39,11 +39,12 @@ MonoBehaviour:
   nodeTree: {fileID: 11400000}
   state: 1
   started: 0
-  children: []
+  children:
+  - {fileID: -4004622708988196018}
   description: 
   guid: 5b8c5ad1047394d90ad7952ae47e7ae7
-  position: {x: 28.499983, y: 414.79126}
-  quest: {fileID: 0}
+  position: {x: 36.500008, y: 423}
+  quest: {fileID: 11400000, guid: 1c1a5deb3ee69469593504f1ab28283f, type: 2}
   inProgressDialogue: "\u5728\u94DC\u7F38\u7684\u58F0\u6CE2\u653B\u51FB\u4E0B\u63A5\u8FD1\u94DC\u7F38\u3002\no
     \u51FB\u788E\u94DC\u7F38\u5916\u58F3\uFF0C\u51FB\u8D25\u201C\u91D1\u77F3\u957F\u8001\u201D\u3002"
   completedDialogue: "\u606D\u559C\u4F60\u51FB\u8D25\u4E86\u91D1\u77F3\u957F\u8001"
@@ -94,13 +95,13 @@ MonoBehaviour:
   children: []
   description: 
   guid: 2c037a59e379143e280a8729fb4afad4
-  position: {x: 0, y: 0}
+  position: {x: 25.99997, y: 578.0209}
   childNode: {fileID: 0}
-  quest: {fileID: 0}
-  completedDialogue: "\u592A\u68D2\u4E86\uFF01\u4F60\u5B8C\u6210\u4E86\u4EFB\u52A1\uFF01"
+  quest: {fileID: 11400000, guid: 1c1a5deb3ee69469593504f1ab28283f, type: 2}
+  completedDialogue: "\u4EFB\u52A1\u5DF2\u7ECF\u5B8C\u6210\uFF0C\u7EE7\u7EED\u63A2\u7D22\u5427\u3002"
   notCompletedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u5B8C\u6210\u4EFB\u52A1\u76EE\u6807"
-  speakerAvatar: {fileID: 0}
-  speakerName: 
+  speakerAvatar: {fileID: 21300000, guid: ffdb09d50d28a074591aaa6216ddd1de, type: 3}
+  speakerName: "\u5C0F\u6C99\u5F25"
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197,9 +198,9 @@ MonoBehaviour:
   - {fileID: -8917107358493418809}
   description: 
   guid: dfae6ac6b350d46faa2752898fb13181
-  position: {x: 23, y: 257}
+  position: {x: 36.500008, y: 268}
   childNode: {fileID: 0}
-  quest: {fileID: 0}
+  quest: {fileID: 11400000, guid: 1c1a5deb3ee69469593504f1ab28283f, type: 2}
   dialogueContent: "\u4F60\u662F\u5426\u613F\u610F\u63A5\u53D7\u91D1\u77F3\u957F\u8001\u7684\u6311\u6218"
   speakerAvatar: {fileID: 21300000, guid: ffdb09d50d28a074591aaa6216ddd1de, type: 3}
   speakerName: "\u5C0F\u6C99\u5F25"
@@ -224,7 +225,7 @@ MonoBehaviour:
   - {fileID: 3190583616747970513}
   description: 
   guid: 8135fff6f3cbc404c8a301a34da10a75
-  position: {x: 33.5, y: 97.5}
+  position: {x: 49.500034, y: 111.24999}
   childNode: {fileID: 0}
   dialogueContent: "\u539F\u6765\u8001\u548C\u5C1A\u65E9\u5DF2\u8D70\u706B\u5165\u9B54\uFF0C\u53D8\u6210\u4E86\u4E0E\u94DC\u7F38\u878D\u4E3A\u4E00\u4F53\u7684\u77F3\u7CBE\uFF0C\u4ED6\u8BA4\u4E3A\u53EA\u6709\u8EAB\u4F53\u50CF\u77F3\u5934\u4E00\u6837\u575A\u786C\u624D\u662F\u6C38\u6052\u3002"
   speakerAvatar: {fileID: 21300000, guid: ffdb09d50d28a074591aaa6216ddd1de, type: 3}

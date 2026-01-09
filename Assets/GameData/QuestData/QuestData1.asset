@@ -12,14 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82cfba40f4504bb0a4bd845311db818d, type: 3}
   m_Name: QuestData1
   m_EditorClassIdentifier: 
-  questID: 
+  questID: 0
   questName: 
   questDescription: 
   questIcon: {fileID: 0}
-  objectives: []
+  objectives:
+  - objectiveID: 0
+    type: 0
+    description: 
+    targetItem: {fileID: 11400000, guid: 3a8dafb18cda848eeb431f8ac58fb8a0, type: 2}
+    targetNPCID: 
+    targetEnemyID: 
+    requiredAmount: 1
   prerequisiteQuests: []
   experienceReward: 0
   goldReward: 0
   itemRewards: []
-  acceptDialogue: {fileID: 0}
-  completeDialogue: {fileID: 0}
+  acceptDialogue: {fileID: 11400000, guid: c92739432f32641f9bfee3c7615e08c6, type: 2}
+  completeDialogue: {fileID: 11400000, guid: c92739432f32641f9bfee3c7615e08c6, type: 2}
