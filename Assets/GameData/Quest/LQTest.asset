@@ -1,5 +1,29 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6221281489229036327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children: []
+  description: 
+  guid: b0c6cd2e21c224a67bfba8e23f7edee5
+  position: {x: 515.95, y: 251.30005}
+  childNode: {fileID: 0}
+  dialogueContent: 
+  speakerAvatar: {fileID: 0}
+  speakerName: 
+  nextDialogueTree: {fileID: 0}
 --- !u!114 &-5444078769603293514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -45,7 +69,7 @@ MonoBehaviour:
   children: []
   description: 
   guid: 1d0640f7a5cd31845952f30e52909be6
-  position: {x: 436.332, y: 49.714325}
+  position: {x: 434.5, y: 57.499985}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
   completedDialogue: "\u592A\u68D2\u4E86\uFF01\u4F60\u5B8C\u6210\u4E86\u4EFB\u52A1\uFF01"
@@ -122,4 +146,5 @@ MonoBehaviour:
   - {fileID: -5444078769603293514}
   - {fileID: -2584305356133024881}
   - {fileID: -4242920101597403360}
+  - {fileID: -6221281489229036327}
   isEnd: 0

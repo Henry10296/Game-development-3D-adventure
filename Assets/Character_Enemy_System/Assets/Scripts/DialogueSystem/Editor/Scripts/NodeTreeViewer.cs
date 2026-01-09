@@ -22,7 +22,7 @@ public class NodeTreeViewer : GraphView
         this.AddManipulator(new ContentDragger()); //拖拽功能
         this.AddManipulator(new SelectionDragger()); //选中物体拖拽功能
         this.AddManipulator(new RectangleSelector()); //框选功能
-        var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/Art/Assets/Scripts/DialogueSystem/Editor/UI/NodeTreeViewer.uss");
+        var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/Character_Enemy_System/Assets/Scripts/DialogueSystem/Editor/UI/NodeTreeViewer.uss");
         styleSheets.Add(styleSheet);
         Undo.undoRedoPerformed += OnUndoRedo;
     }
