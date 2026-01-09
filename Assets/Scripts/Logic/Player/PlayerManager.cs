@@ -7,15 +7,22 @@ public class PlayerManager : MonoBehaviour
     [SerializeField]public PlayerRuntimeStat _runtimeStat;           // 运行时实例
     public static PlayerManager Instance { get; private set; }
     public event Action<float, float, float> OnHealthChanged;
+    private static PlayerRuntimeStat _cachedRuntimeStat;
     
     private void Awake()
     {
-        // 初始化运行时数据
-        if(Instance==null)
-            Instance=this;
-        Init();
-       
-        
+        if (Instance != null && Instance != this)
+        {
+            CacheRuntimeStat(Instance);
+        }
+
+        Instance = this;
+        EnsureRuntimeStat();
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.RegisterPlayerManager(this);
+        }
     }
 
     private void Start()
@@ -69,4 +76,49 @@ public class PlayerManager : MonoBehaviour
         OnHealthChanged?.Invoke(_runtimeStat.currentHealth, _runtimeStat.maxHealth, _runtimeStat.currentHealth - before);
     }
     public PlayerRuntimeStat RuntimeStat => _runtimeStat;
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            CacheRuntimeStat(this);
+            Instance = null;
+        }
+    }
+
+    private void EnsureRuntimeStat()
+    {
+        if (_cachedRuntimeStat != null)
+        {
+            _runtimeStat = _cachedRuntimeStat;
+            return;
+        }
+
+        if (statConfig == null)
+        {
+            Debug.LogError("PlayerManager missing PlayerStat config.", this);
+            if (_runtimeStat == null)
+            {
+                _runtimeStat = new PlayerRuntimeStat(new PlayerStatData());
+            }
+            _cachedRuntimeStat = _runtimeStat;
+            return;
+        }
+
+        if (_runtimeStat == null)
+        {
+            _runtimeStat = new PlayerRuntimeStat(statConfig.PlayerStatData);
+        }
+
+        Init();
+        _cachedRuntimeStat = _runtimeStat;
+    }
+
+    private static void CacheRuntimeStat(PlayerManager source)
+    {
+        if (source != null && source._runtimeStat != null)
+        {
+            _cachedRuntimeStat = source._runtimeStat;
+        }
+    }
 }
