@@ -7436,7 +7436,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 5d3370fb116914e41a55fe0052558eba, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1185786696415137593, guid: 5d3370fb116914e41a55fe0052558eba, type: 3}
       propertyPath: m_IsActive
@@ -30597,13 +30597,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -1667218182480051032, guid: 3044a58ed73a84982b107850097b1007, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3044a58ed73a84982b107850097b1007, type: 3}
       propertyPath: m_Name
       value: warig
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3044a58ed73a84982b107850097b1007, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 3044a58ed73a84982b107850097b1007, type: 3}
       propertyPath: m_Controller
@@ -44180,7 +44184,7 @@ MonoBehaviour:
   maxLockOnDistance: 30
   offset: {x: 15, y: 15, z: 10}
   size: {x: 25, y: 20, z: 25}
-  cubeCenter: {x: -12.949999, y: -0.6697402, z: -13.190064}
+  cubeCenter: {x: -12.950001, y: -0.6697166, z: -13.190063}
   rotateEuler: {x: 0, y: 0, z: 0}
   enemyLayer:
     serializedVersion: 2
@@ -47049,7 +47053,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8881772103568066226, guid: 2f5f5acaa9be7044b8d6d71f93a4d524, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -64446,7 +64450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0a6c4e714eae8481dadd8f37fa10a911, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 0a6c4e714eae8481dadd8f37fa10a911, type: 3}
       propertyPath: m_Controller
@@ -67845,7 +67849,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0830224376b0143ae8e55eae28f9a6d5, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 0830224376b0143ae8e55eae28f9a6d5, type: 3}
       propertyPath: m_Controller
@@ -80878,7 +80882,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: b182c21dcdb8245599dfec7cda1c97e7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: b182c21dcdb8245599dfec7cda1c97e7, type: 3}
       propertyPath: m_Controller
@@ -83731,7 +83735,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 8061efeb6a2134fe893bb4ad2317d867, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5866666021909216657, guid: 8061efeb6a2134fe893bb4ad2317d867, type: 3}
       propertyPath: m_Controller
