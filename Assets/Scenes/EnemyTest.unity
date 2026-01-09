@@ -44180,7 +44180,7 @@ MonoBehaviour:
   maxLockOnDistance: 30
   offset: {x: 15, y: 15, z: 10}
   size: {x: 25, y: 20, z: 25}
-  cubeCenter: {x: -12.949999, y: -0.6697402, z: -13.190064}
+  cubeCenter: {x: -12.950001, y: -0.6697166, z: -13.190063}
   rotateEuler: {x: 0, y: 0, z: 0}
   enemyLayer:
     serializedVersion: 2
