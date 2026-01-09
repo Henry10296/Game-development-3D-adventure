@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: ef738f70bef081a459755b20c813a525
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - videoClip: {instanceID: 0}
+  - parchmentSprite: {instanceID: 0}
+  - leftRollerSprite: {instanceID: 0}
+  - rightRollerSprite: {instanceID: 0}
+  - frameSprite: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
