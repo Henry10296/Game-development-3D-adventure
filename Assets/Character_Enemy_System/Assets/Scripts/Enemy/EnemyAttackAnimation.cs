@@ -12,6 +12,7 @@ public class EnemyAttackAnimation : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private EnemyCombatController enemyCombatController;
     [SerializeField] private EnemyAttackDetection enemyAttackDetection;
+    [SerializeField] private EnemyAttackDetectionArea enemyAttackDetectionArea;
     [SerializeField] private Transform enemyTransform;
     [SerializeField] private AudioSource audioSource;
 
@@ -25,6 +26,10 @@ public class EnemyAttackAnimation : MonoBehaviour
         animator = GetComponent<Animator>();
         enemyCombatController = GetComponent<EnemyCombatController>();
         enemyAttackDetection = GetComponent<EnemyAttackDetection>();
+        if (enemyAttackDetection == null)
+        {
+            enemyAttackDetectionArea = GetComponent<EnemyAttackDetectionArea>();
+        }
         enemyTransform = GetComponent<Transform>();
         audioSource = GetComponent<AudioSource>();
     }
@@ -47,6 +52,11 @@ public class EnemyAttackAnimation : MonoBehaviour
         int configIndex = count % 10;
         
         currentAbilityConfig = GetAbilityConfigByID(currentAbilityID);
+        if (currentAbilityConfig == null)
+        {
+            Debug.LogWarning($"[EnemyAttackAnimation] Missing AbilityConfig id={currentAbilityID} on {name}");
+            return;
+        }
         enemyCombatController.SetCurrentAbilityConfig(currentAbilityConfig); //同步当前攻击配置信息
         enemyCombatController.SetAttackConfigCount(configIndex); //同步当前攻击配置信息索引
         
@@ -60,7 +70,19 @@ public class EnemyAttackAnimation : MonoBehaviour
         if(count >= currentAbilityConfig.detectionConfigs.Length)
             return;
         Debug.Log($"[EnemyAttackAnimation] StartAttacking configIndex={count} detectionTime={currentAbilityConfig.detectionConfigs[count].detectionTime}");
-        enemyAttackDetection.StartAttacking(); //攻击检测开启
+        if (enemyAttackDetection != null)
+        {
+            enemyAttackDetection.StartAttacking(); //攻击检测开启
+        }
+        else if (enemyAttackDetectionArea != null)
+        {
+            enemyAttackDetectionArea.StartAttacking();
+        }
+        else
+        {
+            Debug.LogWarning("[EnemyAttackAnimation] No attack detection component found.");
+            return;
+        }
         //开始进行攻击检测关闭倒数,倒数结束后关闭攻击检测
         StartCoroutine(IE_AttackDetectionCount(currentAbilityConfig.detectionConfigs[count].detectionTime));
     }
@@ -77,7 +99,14 @@ public class EnemyAttackAnimation : MonoBehaviour
             yield return null;
             timer -= Time.deltaTime;
         }
-        enemyAttackDetection.EndAttacking(); //结束攻击判定
+        if (enemyAttackDetection != null)
+        {
+            enemyAttackDetection.EndAttacking(); //结束攻击判定
+        }
+        else if (enemyAttackDetectionArea != null)
+        {
+            enemyAttackDetectionArea.EndAttacking();
+        }
     }
 
     private void PlayFXEvent(int count)
