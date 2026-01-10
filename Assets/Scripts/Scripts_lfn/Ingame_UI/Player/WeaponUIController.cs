@@ -38,8 +38,12 @@ public class WeaponUIController : MonoBehaviour
     [Tooltip("按住此键 + 数字键 1-4，切换对应技能解锁状态")]
     public KeyCode unlockToggleDebugKey = KeyCode.O;
 
+    [Header("Skill Manager")]
+    [SerializeField] private SkillManager skillManager;
+
     private bool _isPanelVisible = true;
     private SkillSlotButton _currentSkill;
+    private bool _skillManagerBound;
 
     private void Awake()
     {
@@ -51,11 +55,14 @@ public class WeaponUIController : MonoBehaviour
                     btn.owner = this;
             }
         }
+        BindSkillManager();
     }
 
     private void Start()
     {
         SetSkillButtonsVisible(true);
+
+        RefreshUnlocksFromSkillManager();
 
         // 可选：默认选中第一个（但会受未解锁/CD影响）
         if (skillButtons != null && skillButtons.Length > 0 && skillButtons[0] != null)
@@ -64,6 +71,19 @@ public class WeaponUIController : MonoBehaviour
         }
 
         RefreshMainSlotCooldownUI(); // 初始化主槽位遮罩
+    }
+
+    private void OnEnable()
+    {
+        BindSkillManager();
+        RefreshUnlocksFromSkillManager();
+    }
+
+    private void OnDisable()
+    {
+        if (skillManager != null)
+            skillManager.SkillListChanged -= RefreshUnlocksFromSkillManager;
+        _skillManagerBound = false;
     }
 
     private void Update()
@@ -77,28 +97,28 @@ public class WeaponUIController : MonoBehaviour
         // 面板打开时：数字键选择技能
         if (_isPanelVisible && enableNumberHotkeys)
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1)) TrySelectSkillByIndex(0);
-            else if (Input.GetKeyDown(KeyCode.Alpha2)) TrySelectSkillByIndex(1);
-            else if (Input.GetKeyDown(KeyCode.Alpha3)) TrySelectSkillByIndex(2);
-            else if (Input.GetKeyDown(KeyCode.Alpha4)) TrySelectSkillByIndex(3);
+            if (Input.GetKeyDown(KeyCode.Alpha4)) TrySelectSkillByIndex(0);
+            else if (Input.GetKeyDown(KeyCode.Alpha5)) TrySelectSkillByIndex(1);
+            else if (Input.GetKeyDown(KeyCode.Alpha6)) TrySelectSkillByIndex(2);
+            else if (Input.GetKeyDown(KeyCode.Alpha7)) TrySelectSkillByIndex(3);
         }
 
         // Debug：I + 数字键 -> 让对应技能进入自己的 CD
         if (enableCooldown && Input.GetKey(cooldownDebugKey))
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1)) ForceCooldownByIndex(0);
-            else if (Input.GetKeyDown(KeyCode.Alpha2)) ForceCooldownByIndex(1);
-            else if (Input.GetKeyDown(KeyCode.Alpha3)) ForceCooldownByIndex(2);
-            else if (Input.GetKeyDown(KeyCode.Alpha4)) ForceCooldownByIndex(3);
+            if (Input.GetKeyDown(KeyCode.Alpha4)) ForceCooldownByIndex(0);
+            else if (Input.GetKeyDown(KeyCode.Alpha5)) ForceCooldownByIndex(1);
+            else if (Input.GetKeyDown(KeyCode.Alpha6)) ForceCooldownByIndex(2);
+            else if (Input.GetKeyDown(KeyCode.Alpha7)) ForceCooldownByIndex(3);
         }
 
         // Debug：O + 数字键 -> 切换解锁
         if (enableUnlock && Input.GetKey(unlockToggleDebugKey))
         {
-            if (Input.GetKeyDown(KeyCode.Alpha1)) ToggleUnlockByIndex(0);
-            else if (Input.GetKeyDown(KeyCode.Alpha2)) ToggleUnlockByIndex(1);
-            else if (Input.GetKeyDown(KeyCode.Alpha3)) ToggleUnlockByIndex(2);
-            else if (Input.GetKeyDown(KeyCode.Alpha4)) ToggleUnlockByIndex(3);
+            if (Input.GetKeyDown(KeyCode.Alpha4)) ToggleUnlockByIndex(0);
+            else if (Input.GetKeyDown(KeyCode.Alpha5)) ToggleUnlockByIndex(1);
+            else if (Input.GetKeyDown(KeyCode.Alpha6)) ToggleUnlockByIndex(2);
+            else if (Input.GetKeyDown(KeyCode.Alpha7)) ToggleUnlockByIndex(3);
         }
 
         // 主槽位 CD 遮罩需要实时刷新（跟随当前选中技能的 remaining/duration）
@@ -172,7 +192,8 @@ public class WeaponUIController : MonoBehaviour
         // 切换技能不会影响CD：因为CD状态在 slot 自己身上，不做任何重置
         RefreshMainSlotCooldownUI();
 
-        // TODO：对接你的玩家技能系统：player.SetCurrentSkill(slot.skillId);
+        if (skillManager != null)
+            skillManager.SetCurrentSkillById(slot.skillId);
     }
 
     private void ForceCooldownByIndex(int index)
@@ -239,5 +260,43 @@ public class WeaponUIController : MonoBehaviour
             mainSlotCooldownFill.fillAmount = Mathf.Clamp01(ratio);
         else
             mainSlotCooldownFill.fillAmount = 0f;
+    }
+
+    public void StartCooldownForCurrentSkill()
+    {
+        if (!enableCooldown || _currentSkill == null)
+            return;
+        _currentSkill.StartCooldown();
+        RefreshMainSlotCooldownUI();
+    }
+
+    private void BindSkillManager()
+    {
+        if (skillManager == null)
+        {
+            if (PlayerManager.Instance != null)
+                skillManager = PlayerManager.Instance.GetComponent<SkillManager>();
+            if (skillManager == null)
+                skillManager = FindObjectOfType<SkillManager>();
+        }
+        if (skillManager != null && !_skillManagerBound)
+        {
+            skillManager.SkillListChanged += RefreshUnlocksFromSkillManager;
+            _skillManagerBound = true;
+        }
+    }
+
+    private void RefreshUnlocksFromSkillManager()
+    {
+        if (!enableUnlock || skillManager == null || skillButtons == null)
+            return;
+        for (int i = 0; i < skillButtons.Length; i++)
+        {
+            SkillSlotButton slot = skillButtons[i];
+            if (slot == null)
+                continue;
+            bool unlocked = skillManager.HasSkill(slot.skillId);
+            slot.SetUnlocked(unlocked);
+        }
     }
 }
