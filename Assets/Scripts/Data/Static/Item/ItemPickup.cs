@@ -12,19 +12,17 @@
         
         [Header("视觉效果")]
         [SerializeField] private GameObject pickupEffectPrefab;
-        [SerializeField] private float rotateSpeed = 50f;
-        [SerializeField] private float bobSpeed = 2f;
-        [SerializeField] private float bobHeight = 0.3f;
         
         private Transform player;
         private bool canPickup = false;
-        private Vector3 startPosition;
-        private float bobTimer;
+        private static int selectionFrame = -1;
+        private static int pickupFrame = -1;
+        private static ItemPickup closestCandidate;
+        private static float closestCandidateDistance;
 
         private void Start()
         {
             player = GameObject.FindGameObjectWithTag("Player")?.transform;
-            startPosition = transform.position;
             
             // 如果没有设置物品，尝试从子物体的SpriteRenderer获取
             if (item != null && item.icon != null)
@@ -35,19 +33,25 @@
 
         private void Update()
         {
-            // 旋转和浮动效果
-            transform.Rotate(Vector3.up * rotateSpeed * Time.deltaTime);
-            
-            bobTimer += Time.deltaTime * bobSpeed;
-            Vector3 newPos = startPosition;
-            newPos.y += Mathf.Sin(bobTimer) * bobHeight;
-            transform.position = newPos;
-
             // 检测玩家距离
             if (player == null) return;
 
             float distance = Vector3.Distance(transform.position, player.position);
             canPickup = distance <= pickupRange;
+
+            int frame = Time.frameCount;
+            if (selectionFrame != frame)
+            {
+                selectionFrame = frame;
+                closestCandidate = null;
+                closestCandidateDistance = float.MaxValue;
+            }
+
+            if (canPickup && distance < closestCandidateDistance)
+            {
+                closestCandidateDistance = distance;
+                closestCandidate = this;
+            }
 
             // 显示拾取提示
             if (canPickup && item != null)
@@ -56,10 +60,14 @@
                 // InteractionPromptUI.Show($"按 {pickupKey} 拾取 {item.itemName}");
             }
 
-            // 拾取
+            // 拾取：同一帧只允许最近的可拾取物响应
             if (canPickup && Input.GetKeyDown(pickupKey))
             {
-                Pickup();
+                if (closestCandidate == this && pickupFrame != frame)
+                {
+                    pickupFrame = frame;
+                    Pickup();
+                }
             }
         }
 
@@ -119,6 +127,7 @@
                 Debug.Log("背包已满！");
             }
         }
+
 
         /// <summary>
         /// 运行时设置物品（用于丢弃物品）
