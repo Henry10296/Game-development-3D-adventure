@@ -91,11 +91,11 @@ public class SkillBase : ISkill
 {
     public SkillData Data { get; private set; }
     protected float currentCooldown;
-    protected Play player;
+    protected MonoBehaviour player;
     
     protected PlayerRuntimeStat PlayerStat;
 
-    public SkillBase(SkillData data, Play player,PlayerRuntimeStat playerStat)
+    public SkillBase(SkillData data, MonoBehaviour player, PlayerRuntimeStat playerStat)
     {
         Data = data;
         this.player = player;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SkillManager : MonoBehaviour
 {
-    public Play player;
+    [SerializeField] private MonoBehaviour skillOwner;
 
     public PlayerManager PlayerManager;
     // 角色
@@ -15,6 +15,8 @@ public class SkillManager : MonoBehaviour
     void Start()
     {
         PlayerManager = GetComponent<PlayerManager>();
+        if (skillOwner == null)
+            skillOwner = this;
         for (int i = 0; i < skillDataList.Count && i < skillKeys.Length; i++)
         {
             SkillData data = skillDataList[i];
@@ -54,7 +56,7 @@ public class SkillManager : MonoBehaviour
         switch (data.skillName)
         {
             case SkillName.Try:
-                return new Try(data, player, PlayerManager.RuntimeStat);
+                return new Try(data, skillOwner, PlayerManager.RuntimeStat);
                 break;
            
             default:

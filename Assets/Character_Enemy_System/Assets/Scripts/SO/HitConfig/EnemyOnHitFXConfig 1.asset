@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: EnemyOnHitFXConfig 1
   m_EditorClassIdentifier: 
   hitFXInfoList:
-  - hitFX: {fileID: 872462168564033203, guid: acf04d7f21caf984996dd7a49973c39d, type: 3}
-    hitFXName: FX/FX_hit01
+  - hitFX: {fileID: 2834077435049808890, guid: 0d76d9c4278554c69b7a20813c8e8ddb, type: 3}
+    hitFXName: Blood_Splash_01_WithGut_URP
   - hitFX: {fileID: 2357823160648593704, guid: 3fe6288be8d224ac9b75d83b71abc380, type: 3}
     hitFXName: FX/Cross_Projectile_Hit_Crimson
