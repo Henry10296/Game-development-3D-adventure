@@ -292,7 +292,8 @@ MonoBehaviour:
   - {fileID: 3288609671447381581}
   - {fileID: -3093537417210993371}
   - {fileID: -427317881958951361}
-  m_RendererFeatureMap: ad6b866f10d7b46c2326acdceeec3414a5125f355e4c32603cafc4978a44bcd71ff324a868848f136adcf9333fcc0c848b3a36dc60cfb919f069e716988b5dd5a6aabf4ce8d1bdfdbd8dd6dd56c39a737936ed8835dac75d83d12384906bb3a0
+  - {fileID: 3904961252932301525}
+  m_RendererFeatureMap: ad6b866f10d7b46c2326acdceeec3414a5125f355e4c32603cafc4978a44bcd71ff324a868848f136adcf9333fcc0c848b3a36dc60cfb919f069e716988b5dd5a6aabf4ce8d1bdfdbd8dd6dd56c39a737936ed8835dac75d83d12384906bb3a08ef7fee39c692d524ea9446b68fb98fc2e451cdc446765008facfa3e415be9b3518b341468001c6bec6323f19b95b83626f776f22eec20dd16f3a603f06c983d10872146a6e569c59f03fe99a62cbedd90b516c488c5f1d88605e1ca8a385ee44d068987127da32d2565c2fb1b8c11d53f16aa7fa6dc11fad5b2b1f691353136
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -403,6 +404,19 @@ MonoBehaviour:
     executionOrder: 0
     alwaysEnable: 0
     cameraTypes: 3
+--- !u!114 &3904961252932301525
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b69ab0e062774a40afda93d1a7d0f15, type: 3}
+  m_Name: SkyboxCloudsFeature
+  m_EditorClassIdentifier: 
+  m_Active: 1
 --- !u!114 &3943065970760967148
 MonoBehaviour:
   m_ObjectHideFlags: 0
