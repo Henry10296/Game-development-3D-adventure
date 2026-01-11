@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questID: 1
   questName: test
-  questDescription: 
+  questDescription: nihaowa
   questIcon: {fileID: 0}
   objectives:
   - objectiveID: 1

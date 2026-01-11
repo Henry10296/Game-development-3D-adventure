@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3105a0b6bf3cb634b95f9af1eba75649, type: 3}
-  m_Name: New Consumable
+  m_Name: New Consumable 8
   m_EditorClassIdentifier: 
-  itemID: 1
-  itemName: xdcwefvc
-  description: vwervwerv
-  icon: {fileID: 21300000, guid: 803b414623d122e4ca92c5d9afea5168, type: 3}
+  itemID: 
+  itemName: 
+  description: 
+  icon: {fileID: 0}
   itemType: 0
-  rarity: 4
+  rarity: 0
   maxStackSize: 99
   isUsable: 1
   isDroppable: 1

@@ -11,6 +11,7 @@
         [SerializeField] private TextMeshProUGUI quantityText;
         [SerializeField] private Image backgroundImage;
         [SerializeField] private GameObject selectedBorder; // 选中时的边框
+        [SerializeField] private TextMeshProUGUI nameText;
         
         [Header("颜色设置")]
         [SerializeField] private Color normalColor = new Color(0.2f, 0.2f, 0.2f, 0.8f);
@@ -37,7 +38,11 @@
             {
                 canvasGroup = gameObject.AddComponent<CanvasGroup>();
             }
-            
+
+            // Let parent receive clicks when clicking child graphics.
+            if (iconImage != null) iconImage.raycastTarget = false;
+            if (quantityText != null) quantityText.raycastTarget = false;
+
             if (selectedBorder != null)
             {
                 selectedBorder.SetActive(false);
@@ -72,12 +77,13 @@
             iconImage.sprite = item.icon;
             iconImage.enabled = true;
             iconImage.color = Color.white;
-
+            nameText.text = item.itemName;
             // 显示数量
-            if (quantity > 1)
+            if (quantity >= 1)
             {
                 quantityText.text = quantity.ToString();
                 quantityText.enabled = true;
+                
             }
             else
             {

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -22,6 +22,7 @@ public class InventoryUI : MonoBehaviour
         [SerializeField] private TextMeshProUGUI itemDetailDescription;
         [SerializeField] private Button useButton;
         [SerializeField] private Button dropButton;
+        [SerializeField] private ItemInfoBar infoBar;
         
         [Header("设置")]
         [SerializeField] private int maxSlots = 20;
@@ -53,6 +54,7 @@ public class InventoryUI : MonoBehaviour
             
             // 默认隐藏
             inventoryPanel.SetActive(false);
+            SetItemDetailVisible(false);
             
             // 按钮事件
             useButton.onClick.AddListener(OnUseButtonClicked);
@@ -125,11 +127,16 @@ public class InventoryUI : MonoBehaviour
             if (isActive)
             {
                 Time.timeScale = 0f;
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = true;
                 RefreshInventory();
+                SetItemDetailVisible(false);
             }
             else
             {
                 Time.timeScale = 1f;
+                Cursor.lockState = CursorLockMode.Locked;
+                Cursor.visible = false;
             }
         }
 
@@ -139,6 +146,8 @@ public class InventoryUI : MonoBehaviour
         public void CloseInventory()
         {
             inventoryPanel.SetActive(false);
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
 
         /// <summary>
@@ -149,11 +158,14 @@ public class InventoryUI : MonoBehaviour
             if (slot.IsEmpty())
             {
                 selectedSlot = null;
+                UpdateInfoBar(null);
+                SetItemDetailVisible(false);
                 return;
             }
 
             selectedSlot = slot;
             ShowItemDetails(slot.GetItem(), slot.GetQuantity());
+            UpdateInfoBar(slot.GetItem());
         }
 
         /// <summary>
@@ -163,18 +175,42 @@ public class InventoryUI : MonoBehaviour
         {
             if (item == null)
             {
-
+                UpdateInfoBar(null);
+                SetItemDetailVisible(false);
                 return;
             }
             
-            
-            itemDetailIcon.sprite = item.icon;
-            itemDetailName.text = item.itemName;
-            itemDetailDescription.text = item.description;
+            if (itemDetailIcon != null)
+                itemDetailIcon.sprite = item.icon;
+            if (itemDetailName != null)
+                itemDetailName.text = item.itemName;
+            if (itemDetailDescription != null)
+                itemDetailDescription.text = item.description;
             
             // 设置按钮状态
             useButton.gameObject.SetActive(item.isUsable);
             dropButton.gameObject.SetActive(item.isDroppable);
+            SetItemDetailVisible(true);
+        }
+
+        private void UpdateInfoBar(Item item)
+        {
+            if (infoBar == null) return;
+            infoBar.SetItem(item);
+        }
+
+        private void SetItemDetailVisible(bool visible)
+        {
+            if (itemDetailIcon != null)
+                itemDetailIcon.gameObject.SetActive(visible);
+            if (itemDetailName != null)
+                itemDetailName.gameObject.SetActive(visible);
+            if (itemDetailDescription != null)
+                itemDetailDescription.gameObject.SetActive(visible);
+            if (useButton != null)
+                useButton.gameObject.SetActive(visible && useButton.gameObject.activeSelf);
+            if (dropButton != null)
+                dropButton.gameObject.SetActive(visible && dropButton.gameObject.activeSelf);
         }
 
         /// <summary>
