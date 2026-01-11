@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: task1
   m_EditorClassIdentifier: 
   questID: 1
-  questName: test
-  questDescription: nihaowa
+  questName: "\u90ED\u5B50\u4EEA\u7684\u795E\u79D8\u4EFB\u52A1"
+  questDescription: "\u90ED\u5B50\u4EEA\u548C\u5218\u949F\u6CFD\u9700\u8981\u4F60\u4E0Ecodex\u5B8C\u6210\u4EFB\u52A1UI\u548C\u80CC\u5305UI\u7684\u6536\u5C3E\uFF0C\u5FEB\u53BBsusu\u5B8C\u6210\u5427\uFF0C\u54ED\u4E5F\u7B97\u65F6\u95F4\u54E6"
   questIcon: {fileID: 0}
   objectives:
   - objectiveID: 1
