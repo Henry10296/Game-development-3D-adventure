@@ -1,68 +1,110 @@
-using UnityEngine;
-using UnityEngine.Rendering; // ÓÃÓÚ¿ØÖÆ Volume
+ï»¿using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class TimeShiftController : MonoBehaviour
 {
-    [Header("²ã¼¶ÉèÖÃ")]
-    [Tooltip("ÌîÈëÎÒÃÇÔÚ Layer Ãæ°åÀïÉèÖÃµÄÃû×Ö£¬±ÈÈç HiddenWorld")]
+    [Header("æ ¸å¿ƒè®¾ç½®")]
+    [Tooltip("ã€å…³é”®ã€‘è¯·æ‰‹åŠ¨æŠŠè´Ÿè´£æ¸²æŸ“ç”»é¢çš„ä¸»æ‘„åƒæœºæ‹–åˆ°è¿™é‡Œï¼")]
+    public Camera targetCamera; // ğŸ‘ˆ è¿™é‡Œå°±æ˜¯ä½ è¦çš„æ¥å£
+    public bool applyToAllMainCameras = true;
+
+    [Tooltip("åœ¨ä¸‹æ–¹ç»‘å®šæŒ‰é”®ï¼Œé»˜è®¤å·²è®¾ä¸ºé”®ç›˜ V é”®")]
+    public InputAction timeShiftAction = new InputAction("TimeShift", binding: "<Keyboard>/v");
+
+    [Header("å±‚çº§è®¾ç½®")]
+    [Tooltip("å¡«å…¥æˆ‘ä»¬åœ¨ Layer é¢æ¿é‡Œè®¾ç½®çš„åå­—ï¼Œæ¯”å¦‚ HiddenWorld")]
     public string hiddenLayerName = "HiddenWorld";
 
-    [Header("ÌØĞ§ÉèÖÃ")]
-    [Tooltip("ÍÏÈë³¡¾°ÀïµÄ Global Volume (×¨ÃÅ¹ÜÊ±¿Õ´©Ô½ÌØĞ§µÄ)")]
+    [Header("ç‰¹æ•ˆè®¾ç½®")]
+    [Tooltip("æ‹–å…¥åœºæ™¯é‡Œçš„ Global Volume (ä¸“é—¨ç®¡æ—¶ç©ºç©¿è¶Šç‰¹æ•ˆçš„)")]
     public Volume timeShiftVolume;
-    public float transitionSpeed = 10f; // ÇĞ»»ËÙ¶È£¬Ì©Ì¹ÔÉÂä·ç¸ñĞèÒªºÜ¿ì
+    public float transitionSpeed = 10f;
 
-    [Header("ÒôĞ§ (¿ÉÑ¡)")]
+    [Header("éŸ³æ•ˆ (å¯é€‰)")]
     public AudioSource audioSource;
     public AudioClip shiftSound;
 
-    // ÄÚ²¿±äÁ¿
-    private Camera mainCam;
+    // å†…éƒ¨å˜é‡
     private int hiddenLayerIndex;
-    private int defaultMask; // Ô­Ê¼µÄÏà»úÕÚÕÖ
-    private bool isHiddenWorldActive = false; // µ±Ç°ÊÇ·ñ´¦ÓÚ¡°Òş²ØÊÀ½ç¡±
+    private bool isHiddenWorldActive = false;
+    private CharacterController characterController;
+    private readonly List<Camera> controlledCameras = new();
+
+    private void OnEnable() { timeShiftAction.Enable(); }
+    private void OnDisable() { timeShiftAction.Disable(); }
 
     void Start()
     {
-        mainCam = Camera.main;
-        if (mainCam == null) mainCam = GetComponentInChildren<Camera>();
+        // 1. æ‘„åƒæœºè·å–é€»è¾‘ (ä¼˜å…ˆä½¿ç”¨ä½ æ‹–è¿›å»çš„ï¼Œæ²¡æœ‰æ‹–å†è‡ªåŠ¨æ‰¾)
+        if (targetCamera == null)
+        {
+            if (applyToAllMainCameras)
+            {
+                var mainCameraObjects = GameObject.FindGameObjectsWithTag("MainCamera");
+                foreach (var obj in mainCameraObjects)
+                {
+                    var cam = obj.GetComponent<Camera>();
+                    if (cam != null && cam.enabled)
+                    {
+                        controlledCameras.Add(cam);
+                    }
+                }
+            }
+            if (controlledCameras.Count == 0)
+            {
+                targetCamera = Camera.main;
+                if (targetCamera == null) targetCamera = GetComponentInChildren<Camera>();
+                if (targetCamera != null)
+                {
+                    controlledCameras.Add(targetCamera);
+                    Debug.LogWarning($"ä½ æ²¡æœ‰æ‰‹åŠ¨èµ‹å€¼æ‘„åƒæœºï¼Œè„šæœ¬è‡ªåŠ¨æ‰¾åˆ°äº†ï¼š{targetCamera.name}ã€‚å¦‚æœæ•ˆæœä¸å¯¹ï¼Œè¯·æ‰‹åŠ¨æ‹–æ‹½èµ‹å€¼ï¼");
+                }
+                else
+                {
+                    Debug.LogError("ä¸¥é‡é”™è¯¯ï¼šè„šæœ¬æ‰¾ä¸åˆ°ä»»ä½•æ‘„åƒæœºï¼è¯·åœ¨ Inspector ä¸­æ‰‹åŠ¨èµ‹å€¼ Target Cameraï¼");
+                    return;
+                }
+            }
+        }
+        else
+        {
+            controlledCameras.Add(targetCamera);
+        }
 
-        // 1. »ñÈ¡ Layer µÄÊı×Ö ID
+        characterController = GetComponent<CharacterController>();
+
+        // 2. è·å– Layer ID
         hiddenLayerIndex = LayerMask.NameToLayer(hiddenLayerName);
         if (hiddenLayerIndex == -1)
         {
-            Debug.LogError($"ÕÒ²»µ½ÃûÎª {hiddenLayerName} µÄ Layer£¡ÇëÈ¥ Project Settings -> Tags and Layers Ìí¼Ó£¡");
+            Debug.LogError($"æ‰¾ä¸åˆ°åä¸º {hiddenLayerName} çš„ Layerï¼è¯·å» Project Settings -> Tags and Layers æ·»åŠ ï¼");
             return;
         }
 
-        // 2. ¼ÇÂ¼Ïà»úÔ­±¾ÄÜ¿´µ½Ê²Ã´
-        defaultMask = mainCam.cullingMask;
+        // 3. åˆå§‹åŒ–ï¼šé»˜è®¤çœ‹ä¸è§éšè—å±‚
+        // ä½¿ç”¨ targetCamera è€Œä¸æ˜¯ mainCam
+        ApplyCullingMask(false);
 
-        // 3. ³õÊ¼»¯×´Ì¬£ºÄ¬ÈÏÊÇ¡°¿´²»¼ûÒş²ØÂ·¡±µÄ
-        // ÏÈ°Ñ HiddenWorld ´ÓÏà»úÕÚÕÖÀïÌŞ³ı
-        mainCam.cullingMask &= ~(1 << hiddenLayerIndex);
-
-        // ÎïÀíÉÏ£ººöÂÔÍæ¼Ò²ãºÍ HiddenWorld ²ãµÄÅö×² (¼ÙÉèÍæ¼ÒÔÚ Default ²ã£¬»òÕßÄã¿ÉÒÔÖ¸¶¨ Player ²ã)
-        // ÕâÀïµÄ gameObject.layer »ñÈ¡µÄÊÇÍæ¼Òµ±Ç°µÄ²ã
+        // 4. ç‰©ç†ï¼šå¿½ç•¥ç¢°æ’
         Physics.IgnoreLayerCollision(this.gameObject.layer, hiddenLayerIndex, true);
 
-        // ÌØĞ§¹éÁã
+        // 5. ç‰¹æ•ˆå½’é›¶
         if (timeShiftVolume != null) timeShiftVolume.weight = 0;
     }
 
     void Update()
     {
-        // °´ÏÂ Tab ¼üÇĞ»»
-        if (Input.GetKeyDown(KeyCode.Tab))
+        if (timeShiftAction.WasPressedThisFrame())
         {
             ToggleDimension();
         }
 
-        // ´¦ÀíÌØĞ§µÄÆ½»¬¹ı¶É
         if (timeShiftVolume != null)
         {
             float targetWeight = isHiddenWorldActive ? 1f : 0f;
-            timeShiftVolume.weight = Mathf.Lerp(timeShiftVolume.weight, targetWeight, Time.deltaTime * transitionSpeed);
+            timeShiftVolume.weight = Mathf.MoveTowards(timeShiftVolume.weight, targetWeight, Time.deltaTime * transitionSpeed);
         }
     }
 
@@ -72,33 +114,47 @@ public class TimeShiftController : MonoBehaviour
 
         if (isHiddenWorldActive)
         {
-            // === ½øÈëÒş²ØÊÀ½ç (¿´¼ûÂ·£¬ÄÜ²ÈÉÏÈ¥) ===
-
-            // 1. ÊÓ¾õ£º°Ñ HiddenWorld ¼Ó»ØÏà»úµÄäÖÈ¾ÁĞ±í
-            // Ê¹ÓÃ°´Î»»òÔËËã (|=) ¿ªÆô¸Ã²ã
-            mainCam.cullingMask |= (1 << hiddenLayerIndex);
-
-            // 2. ÎïÀí£º»Ö¸´Åö×²
-            // false ±íÊ¾¡°²»ºöÂÔ¡±£¬Ò²¾ÍÊÇ¡°¿ªÆôÅö×²¡±
+            // === è¿›å…¥éšè—ä¸–ç•Œ ===
+            ApplyCullingMask(true);
             Physics.IgnoreLayerCollision(this.gameObject.layer, hiddenLayerIndex, false);
         }
         else
         {
-            // === »Øµ½ÏÖÊµÊÀ½ç (Â·ÏûÊ§£¬»áµôÏÂÈ¥) ===
-
-            // 1. ÊÓ¾õ£º´ÓÏà»úäÖÈ¾ÁĞ±íÒÆ³ı
-            // Ê¹ÓÃ°´Î»Óë·ÇÔËËã (&= ~) ¹Ø±Õ¸Ã²ã
-            mainCam.cullingMask &= ~(1 << hiddenLayerIndex);
-
-            // 2. ÎïÀí£ººöÂÔÅö×²
-            // true ±íÊ¾¡°ºöÂÔÅö×²¡±
+            // === å›åˆ°ç°å®ä¸–ç•Œ ===
+            ApplyCullingMask(false);
             Physics.IgnoreLayerCollision(this.gameObject.layer, hiddenLayerIndex, true);
+
+            ForceFall();
         }
 
-        // ²¥·ÅÒôĞ§
         if (audioSource != null && shiftSound != null)
         {
             audioSource.PlayOneShot(shiftSound);
+        }
+    }
+
+    void ForceFall()
+    {
+        if (characterController != null)
+        {
+            characterController.Move(Vector3.down * 0.05f);
+        }
+    }
+
+    private void ApplyCullingMask(bool showHiddenLayer)
+    {
+        int mask = 1 << hiddenLayerIndex;
+        foreach (var cam in controlledCameras)
+        {
+            if (cam == null) continue;
+            if (showHiddenLayer)
+            {
+                cam.cullingMask |= mask;
+            }
+            else
+            {
+                cam.cullingMask &= ~mask;
+            }
         }
     }
 }

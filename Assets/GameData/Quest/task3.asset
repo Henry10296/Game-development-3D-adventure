@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82cfba40f4504bb0a4bd845311db818d, type: 3}
+  m_Name: task3
+  m_EditorClassIdentifier: 
+  questID: 1
+  questName: test
+  questDescription: 
+  questIcon: {fileID: 0}
+  objectives:
+  - objectiveID: 1
+    type: 0
+    description: 1
+    targetItem: {fileID: 11400000, guid: 770abdf8cef3b6f4a82a6680eb65a991, type: 2}
+    targetNPCID: 
+    targetEnemyID: 
+    requiredAmount: 1
+  - objectiveID: 
+    type: 0
+    description: 
+    targetItem: {fileID: 11400000, guid: 8b7c9fb440386e948b52c72999340c46, type: 2}
+    targetNPCID: 
+    targetEnemyID: 
+    requiredAmount: 0
+  - objectiveID: 
+    type: 0
+    description: 
+    targetItem: {fileID: 11400000, guid: 94e526db5d3a9a940b532f95efd08855, type: 2}
+    targetNPCID: 
+    targetEnemyID: 
+    requiredAmount: 0
+  prerequisiteQuests: []
+  experienceReward: 0
+  goldReward: 0
+  itemRewards: []
+  acceptDialogue: {fileID: 11400000, guid: 399568d62b128934e894fdd169633722, type: 2}
+  completeDialogue: {fileID: 11400000, guid: 399568d62b128934e894fdd169633722, type: 2}
