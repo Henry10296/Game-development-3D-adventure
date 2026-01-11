@@ -5065,6 +5065,22 @@ RectTransform:
   m_AnchoredPosition: {x: -483.83875, y: 145.715}
   m_SizeDelta: {x: 967.6673, y: 291.43}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1521581501115573760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5074049144911984679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a190921d2a4102bdc14c960ee93047, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  questUI: {fileID: 3298467139169996612}
+  questToTrack: {fileID: 0}
+  autoTrackActiveQuest: 1
+  clearOnTurnIn: 0
 --- !u!1 &1593361926868403915
 GameObject:
   m_ObjectHideFlags: 0
@@ -6063,7 +6079,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   titleText: {fileID: 2578741592573013947}
   descriptionText: {fileID: 2592822144986349760}
-  progressText: {fileID: 0}
+  progressText: {fileID: 2908714275871897073}
 --- !u!1 &3336807462065558510
 GameObject:
   m_ObjectHideFlags: 0
@@ -6755,6 +6771,7 @@ GameObject:
   - component: {fileID: 3358900829590242335}
   - component: {fileID: 3298467139169996612}
   - component: {fileID: 6554929768194474176}
+  - component: {fileID: 1521581501115573760}
   m_Layer: 5
   m_Name: "Panel \u73A9\u5BB6\u5C40\u5185\u9762\u677F-\u5DE6\u4E0A\u89D2\u4EFB\u52A1\u680F\u533A\u57DF"
   m_TagString: Untagged
