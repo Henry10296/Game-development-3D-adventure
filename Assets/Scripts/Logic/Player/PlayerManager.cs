@@ -62,7 +62,7 @@ public class PlayerManager : MonoBehaviour
     }*/
     public  void AddPneuma(float pneuma)
     {
-        _runtimeStat.pneuma += pneuma;
+        _runtimeStat.pneuma = Mathf.Min(_runtimeStat.pneuma + pneuma, _runtimeStat.maxPneuma);
     }
 
     public void Damage(float damage)

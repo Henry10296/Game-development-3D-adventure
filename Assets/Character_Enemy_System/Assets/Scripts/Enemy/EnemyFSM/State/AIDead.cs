@@ -60,6 +60,7 @@ public class AIDead : StateActionSO
             "EnemyMovementController",
             "EnemyCombatController",
             "EnemyAttackDetection",
+            "EnemyAttackDetectionArea",
             "EnemyAttackAnimation",
             "EnemyView",
             "EnemySwapWeapon",

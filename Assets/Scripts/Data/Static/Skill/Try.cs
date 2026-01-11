@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Try : SkillBase
 {
-    public Try(SkillData data, Play player,PlayerRuntimeStat playerStat) : base(data, player,playerStat) { }
+    public Try(SkillData data, MonoBehaviour player, PlayerRuntimeStat playerStat) : base(data, player, playerStat) { }
     public override void Execute()
     {
       // 延迟
