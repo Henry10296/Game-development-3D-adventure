@@ -14,6 +14,13 @@ public enum SkillName
 Try=1<<0,
 
 }
+
+public enum SkillSpawnPointType
+{
+    Hand,
+    EnemyPosition,
+    PlayerPosition
+}
 [CreateAssetMenu(fileName = "SkillData", menuName = "Game/SkillData")]
 public class SkillData :ScriptableObject
 {
@@ -51,6 +58,16 @@ public class SkillData :ScriptableObject
     /// </summary>
     public GameObject effectPrefab;
     public GameObject hiteffectPrefab;
+
+    [Header("Attack VFX")]
+    public GameObject mainEffectPrefab;
+    public GameObject handEffectPrefab;
+
+    [Header("Attack Logic")]
+    public SkillSpawnPointType spawnType = SkillSpawnPointType.Hand;
+    public string animationTrigger = "Attack1";
+    public float resetWeaponTypeDelay = 0.1f;
+    public int maxTargets = 1;
 
 }
 [CreateAssetMenu(menuName = "Skills/ActiveSkill")]
@@ -91,11 +108,11 @@ public class SkillBase : ISkill
 {
     public SkillData Data { get; private set; }
     protected float currentCooldown;
-    protected Play player;
+    protected MonoBehaviour player;
     
     protected PlayerRuntimeStat PlayerStat;
 
-    public SkillBase(SkillData data, Play player,PlayerRuntimeStat playerStat)
+    public SkillBase(SkillData data, MonoBehaviour player, PlayerRuntimeStat playerStat)
     {
         Data = data;
         this.player = player;

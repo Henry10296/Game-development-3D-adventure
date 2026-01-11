@@ -96,6 +96,11 @@ public class EnemyHealth : MonoBehaviour
 
         float before = CurrentHealth;
         CurrentHealth = Mathf.Clamp(CurrentHealth - amount, 0f, MaxHealth);
+        float dealt = before - CurrentHealth;
+        if (dealt > 0f && PlayerManager.Instance != null)
+        {
+            PlayerManager.Instance.AddPneuma(dealt);
+        }
         
         // 通知 UI 更新
         OnHealthChanged?.Invoke(CurrentHealth, MaxHealth, CurrentHealth - before);
@@ -116,6 +121,7 @@ public class EnemyHealth : MonoBehaviour
         // 1. 播放特效
         if (hitFXPrefab != null)
         {
+            Debug.Log("播放特效");
             // 计算生成位置：脚底位置 + 偏移量
             Vector3 spawnPos = transform.position + hitFXOffset;
             

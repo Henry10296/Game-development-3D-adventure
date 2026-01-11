@@ -17,11 +17,12 @@ public class NodeTreeViewer : GraphView
     public NodeTreeViewer()
     {
         Insert(0, new GridBackground()); //插入背景
-        this.AddManipulator(new ContentDragger()); //缩放功能
+        this.AddManipulator(new ContentZoomer()); // 添加缩放功能
+
         this.AddManipulator(new ContentDragger()); //拖拽功能
         this.AddManipulator(new SelectionDragger()); //选中物体拖拽功能
         this.AddManipulator(new RectangleSelector()); //框选功能
-        var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/Scripts/DialogueSystem/Editor/UI/NodeTreeViewer.uss");
+        var styleSheet = AssetDatabase.LoadAssetAtPath<StyleSheet>("Assets/Character_Enemy_System/Assets/Scripts/DialogueSystem/Editor/UI/NodeTreeViewer.uss");
         styleSheets.Add(styleSheet);
         Undo.undoRedoPerformed += OnUndoRedo;
     }

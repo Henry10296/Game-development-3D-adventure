@@ -8,10 +8,10 @@ public class NPCDialogueController : MonoBehaviour
 {
     private NodeTreeRunner nodeTreeRunner;
     //[SerializeField] private List<DialogueTree> dialogueTrees = new List<DialogueTree>();
-    [SerializeField] private DialogueTree dialogueTree;
+    [SerializeField] public DialogueTree dialogueTree;
     private int currentDialogueIndex = 0;
-    
-    void Start()
+
+    public void Start()
     {
         nodeTreeRunner = GameObject.Find("NodeTreeRunner").GetComponent<NodeTreeRunner>();
     }
@@ -37,7 +37,7 @@ public class NPCDialogueController : MonoBehaviour
         }
     }
 
-    private void SetDialogue()
+    public void SetDialogue()
     {
         //若当前对话树已经结束，则递增currentDialogueIndex索引
         // while (currentDialogueIndex < dialogueTrees.Count && dialogueTrees[currentDialogueIndex].isEnd == true)

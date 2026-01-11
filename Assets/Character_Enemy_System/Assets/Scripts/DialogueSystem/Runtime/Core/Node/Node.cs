@@ -7,7 +7,8 @@ namespace DialogueSystem
     public enum E_NodeState
     {
         Running,
-        Waiting
+        Waiting,
+        Success,
     };
 
     [CreateAssetMenu(fileName = "Node", menuName = "DialogueSystem/Node")]

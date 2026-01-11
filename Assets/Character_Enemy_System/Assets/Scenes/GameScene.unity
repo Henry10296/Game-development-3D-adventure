@@ -139539,6 +139539,40 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
+  pneumaSlider: {fileID: 0}
+  pneumaFillImage: {fileID: 0}
+  pneumaGradient:
+    serializedVersion: 2
+    key0: {r: 1, g: 1, b: 1, a: 1}
+    key1: {r: 1, g: 1, b: 1, a: 1}
+    key2: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0, g: 0, b: 0, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  pneumaSmooth: 1
+  pneumaSmoothSpeed: 10
   smooth: 1
   smoothSpeed: 10
 --- !u!114 &1082372538
@@ -139565,6 +139599,7 @@ MonoBehaviour:
     Damage: 50
     SpawnType: 1
     AnimationTrigger: Attack1
+    ResetWeaponTypeDelay: 0.1
     MaxTargets: 5
   - SkillName: Skill2
     MainEffectPrefab: {fileID: 7874116379278853802, guid: ecc2e8cc4a10a3b4cb34d810e17464b1, type: 3}
@@ -139572,6 +139607,7 @@ MonoBehaviour:
     Damage: 20
     SpawnType: 0
     AnimationTrigger: Attack1
+    ResetWeaponTypeDelay: 0.1
     MaxTargets: 5
   - SkillName: Skill3
     MainEffectPrefab: {fileID: 2706316186762128524, guid: 0f03ae0641da45a4cb8ebaf5721df43f, type: 3}
@@ -139579,6 +139615,7 @@ MonoBehaviour:
     Damage: 100
     SpawnType: 1
     AnimationTrigger: Attack1
+    ResetWeaponTypeDelay: 0.1
     MaxTargets: 5
   - SkillName: Skill4
     MainEffectPrefab: {fileID: 2822181308121892111, guid: b4c214f00282f57488588e9ed301788a, type: 3}
@@ -139586,9 +139623,13 @@ MonoBehaviour:
     Damage: 30
     SpawnType: 1
     AnimationTrigger: Attack1
+    ResetWeaponTypeDelay: 0.1
     MaxTargets: 5
+  pneumaCost: 3000
   PlayerAnimator: {fileID: 1082372553}
   AnimEvents: {fileID: 1082372539}
+  playerCombatController: {fileID: 0}
+  swapWeapon: {fileID: 0}
 --- !u!114 &1082372539
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225672,6 +225713,7 @@ MonoBehaviour:
   dialogueContent: {fileID: 237024593}
   speakerName: {fileID: 606524366}
   speakerAvatar: {fileID: 499298817}
+  optionsListParent: {fileID: 0}
 --- !u!1001 &1698725695
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -269828,7 +269870,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1968493051}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
@@ -269857,7 +269899,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 8183
+    m_Bits: 4087
 --- !u!114 &1968493054
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -289803,19 +289845,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 762930941520477956, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.8166802
+      value: 0.8166799
       objectReference: {fileID: 0}
     - target: {fileID: 762930941520477956, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.026577676
+      value: -0.026577666
       objectReference: {fileID: 0}
     - target: {fileID: 762930941520477956, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.5762044
+      value: -0.5762049
       objectReference: {fileID: 0}
     - target: {fileID: 762930941520477956, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.017766975
+      value: 0.01776699
       objectReference: {fileID: 0}
     - target: {fileID: 1309042686041285344, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalPosition.x

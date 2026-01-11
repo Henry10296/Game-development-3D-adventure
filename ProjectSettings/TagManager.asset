@@ -13,8 +13,9 @@ TagManager:
   - Slide
   - Deep Jump
   - Animal
-  - EnemyWeapon
   - PerfectDodgeCollider
+  - EnemyWeapon
+  - Crop
   layers:
   - Default
   - TransparentFX
@@ -22,7 +23,7 @@ TagManager:
   - Barrier
   - Water
   - UI
-  - 
+  - EnemyAttack
   - Enemy
   - Ledge
   - Wall

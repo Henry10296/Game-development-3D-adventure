@@ -485,6 +485,32 @@ AnimatorState:
   m_MirrorParameter: 
   m_CycleOffsetParameter: 
   m_TimeParameter: 
+--- !u!1102 &-8071026935534000678
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Equip
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: 7400002, guid: c750ac697fee1f042badefc00ba53839, type: 3}
+  m_Tag: Equip
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
 --- !u!1102 &-7996634194721112715
 AnimatorState:
   serializedVersion: 6
@@ -4605,6 +4631,9 @@ AnimatorStateMachine:
   - serializedVersion: 1
     m_State: {fileID: -9169069990406708254}
     m_Position: {x: -1470, y: -340, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: -8071026935534000678}
+    m_Position: {x: -1430, y: -520, z: 0}
   m_ChildStateMachines:
   - serializedVersion: 1
     m_StateMachine: {fileID: -411940490831706668}
@@ -4629,11 +4658,11 @@ AnimatorStateMachine:
   - {fileID: -935295702256099283}
   m_EntryTransitions: []
   m_StateMachineTransitions:
+  - first: {fileID: -411940490831706668}
+    second: []
   - first: {fileID: -4714624635505032056}
     second:
     - {fileID: -1665831756267631516}
-  - first: {fileID: -411940490831706668}
-    second: []
   m_StateMachineBehaviours: []
   m_AnyStatePosition: {x: -1050, y: -620, z: 0}
   m_EntryPosition: {x: 80, y: 90, z: 0}

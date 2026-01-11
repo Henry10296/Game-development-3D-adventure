@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
@@ -15,10 +16,23 @@ namespace DialogueSystem
         
         public virtual void Update()
         {
-            if (treeState == E_NodeState.Running && runningNode.state == E_NodeState.Running)
+            if (treeState != E_NodeState.Running) return;
+
+            if (runningNode == null)
             {
-                //执行运行节点的运行逻辑
+                OnTreeEnd();
+                return;
+            }
+
+            if (runningNode.state == E_NodeState.Running)
+            {
                 runningNode = runningNode.OnUpdate();
+
+                // 🔥 如果节点返回 null，说明树跑完了
+                if (runningNode == null)
+                {
+                    OnTreeEnd();
+                }
             }
         }
         //对话树开始的触发方法
@@ -32,8 +46,14 @@ namespace DialogueSystem
         public virtual void OnTreeEnd()
         {
             treeState = E_NodeState.Waiting;
-            runningNode.state = E_NodeState.Waiting;
-            runningNode.started = false;
+
+            if (runningNode != null)
+            {
+                runningNode.state = E_NodeState.Waiting;
+                runningNode.started = false;
+            }
+
+            runningNode = null;
         }
         
     #if UNITY_EDITOR
@@ -42,20 +62,30 @@ namespace DialogueSystem
         /// </summary>
         public Node CreateNode(System.Type type)
         {
-            Undo.RecordObject(this, "NodeTree(CreateNode)"); //记录新增结点前的结点树状态
-            Node node = ScriptableObject.CreateInstance(type) as Node;
-            node.name = type.Name; //为结点命名
-            node.guid = GUID.Generate().ToString(); //生成该结点的guid
-            node.SetNodeTree(this); //设置该结点所属的结点树
-            nodes.Add(node); //将该结点添加到这棵树的结点列表
-            //若不处于游戏运行模式，才保存结点的创建，否则不保存
-            if (!Application.isPlaying)
+            try
             {
-                AssetDatabase.AddObjectToAsset(node, this);
+                Undo.RecordObject(this, "NodeTree(CreateNode)"); //记录新增结点前的结点树状态
+                Node node = ScriptableObject.CreateInstance(type) as Node;
+                node.name = type.Name; //为结点命名
+                node.guid = GUID.Generate().ToString(); //生成该结点的guid
+                node.SetNodeTree(this); //设置该结点所属的结点树
+                nodes.Add(node); //将该结点添加到这棵树的结点列表
+                //若不处于游戏运行模式，才保存结点的创建，否则不保存
+                if (!Application.isPlaying)
+                {
+                    AssetDatabase.AddObjectToAsset(node, this);
+                }
+
+                Undo.RegisterCreatedObjectUndo(node, "NodeTree(CreateNode)");
+                AssetDatabase.SaveAssets();
+                return node;
             }
-            Undo.RegisterCreatedObjectUndo(node, "NodeTree(CreateNode)");
-            AssetDatabase.SaveAssets();
-            return node;
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+
+            return null;
         }
 
         /// <summary>

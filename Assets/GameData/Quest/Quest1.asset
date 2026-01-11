@@ -1,0 +1,233 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9052901172085453199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children: []
+  description: 
+  guid: ddc0f41b41bd44a1a84355f4b650f126
+  position: {x: -978.6589, y: 519.6232}
+  childNode: {fileID: 0}
+  dialogueContent: 
+  speakerAvatar: {fileID: 0}
+  speakerName: 
+  nextDialogueTree: {fileID: 0}
+--- !u!114 &-8917107358493418809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8412a29da2ee7e34980c4c402c80e189, type: 3}
+  m_Name: QuestCheckNode
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children:
+  - {fileID: -4004622708988196018}
+  description: 
+  guid: 5b8c5ad1047394d90ad7952ae47e7ae7
+  position: {x: 36.500008, y: 423}
+  quest: {fileID: 11400000, guid: 1c1a5deb3ee69469593504f1ab28283f, type: 2}
+  inProgressDialogue: "\u5728\u94DC\u7F38\u7684\u58F0\u6CE2\u653B\u51FB\u4E0B\u63A5\u8FD1\u94DC\u7F38\u3002\no
+    \u51FB\u788E\u94DC\u7F38\u5916\u58F3\uFF0C\u51FB\u8D25\u201C\u91D1\u77F3\u957F\u8001\u201D\u3002"
+  completedDialogue: "\u606D\u559C\u4F60\u51FB\u8D25\u4E86\u91D1\u77F3\u957F\u8001"
+  notStartedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u63A5\u53D7\u8FD9\u4E2A\u4EFB\u52A1"
+  speakerAvatar: {fileID: 21300000, guid: ffdb09d50d28a074591aaa6216ddd1de, type: 3}
+  speakerName: "\u5C0F\u6C99\u5F25"
+--- !u!114 &-4412853857948800059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7287adc80f217040bb9a39587e6e8d6, type: 3}
+  m_Name: QuestAcceptNode
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children: []
+  description: 
+  guid: 5d525c0bc82d346368160d5209b52daa
+  position: {x: -1006.5209, y: 294.75006}
+  childNode: {fileID: 0}
+  quest: {fileID: 0}
+  dialogueContent: 
+  speakerAvatar: {fileID: 0}
+  speakerName: 
+  acceptText: "\u63A5\u53D7\u4EFB\u52A1"
+  declineText: "\u62D2\u7EDD"
+--- !u!114 &-4004622708988196018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c029e7af6c2bf7f40ac5e68e38bb76db, type: 3}
+  m_Name: QuestCompleteNode
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children: []
+  description: 
+  guid: 2c037a59e379143e280a8729fb4afad4
+  position: {x: 25.99997, y: 578.0209}
+  childNode: {fileID: 0}
+  quest: {fileID: 11400000, guid: 1c1a5deb3ee69469593504f1ab28283f, type: 2}
+  completedDialogue: "\u4EFB\u52A1\u5DF2\u7ECF\u5B8C\u6210\uFF0C\u7EE7\u7EED\u63A2\u7D22\u5427\u3002"
+  notCompletedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u5B8C\u6210\u4EFB\u52A1\u76EE\u6807"
+  speakerAvatar: {fileID: 21300000, guid: ffdb09d50d28a074591aaa6216ddd1de, type: 3}
+  speakerName: "\u5C0F\u6C99\u5F25"
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25b4982909281474292f6b641959c4ab, type: 3}
+  m_Name: Quest1
+  m_EditorClassIdentifier: 
+  rootNode: {fileID: 0}
+  treeState: 1
+  nodes:
+  - {fileID: 2305032752824449863}
+  - {fileID: 2132834421514448768}
+  - {fileID: 7974412029425865360}
+  - {fileID: -9052901172085453199}
+  - {fileID: -4412853857948800059}
+  - {fileID: 3190583616747970513}
+  - {fileID: -8917107358493418809}
+  - {fileID: -4004622708988196018}
+  isEnd: 0
+--- !u!114 &2132834421514448768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d912f789063e4273b8bc77af5edd5487, type: 3}
+  m_Name: BranchDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children: []
+  description: 
+  guid: 494a4af86d4f644448958a01609b994b
+  position: {x: -424.92978, y: 155.501}
+  dialogueContent: 
+  speakerAvatar: {fileID: 0}
+  speakerName: 
+  optionsList:
+  - 1
+  - 2
+  nextDialogueIndex: 0
+  nextDialogueStarted: 0
+  nextDialogueTree: {fileID: 0}
+--- !u!114 &2305032752824449863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children:
+  - {fileID: 7974412029425865360}
+  description: 
+  guid: e30efd4adeb0f456183469480114b707
+  position: {x: 41.5, y: -53.5}
+  childNode: {fileID: 0}
+  dialogueContent: "\u5E08\u7236\u4E3A\u4E86\u4FEE\u6210\u91D1\u8EAB\uFF0C\u628A\u81EA\u5DF1\u5173\u5728\u94DC\u7F38\u91CC\u8F9F\u8C37\uFF0C\u4F46\u5DF2\u7ECF\u4E03\u4E03\u56DB\u5341\u4E5D\u5929\u6CA1\u6709\u52A8\u9759\u4E86\uFF0C\u53EA\u5269\u4E0B\u7F38\u58F0\u8D8A\u6765\u8D8A\u66B4\u8E81\u3002"
+  speakerAvatar: {fileID: 21300000, guid: ffdb09d50d28a074591aaa6216ddd1de, type: 3}
+  speakerName: "\u5C0F\u6C99\u5F25"
+  nextDialogueTree: {fileID: 0}
+--- !u!114 &3190583616747970513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7287adc80f217040bb9a39587e6e8d6, type: 3}
+  m_Name: QuestAcceptNode
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children:
+  - {fileID: -8917107358493418809}
+  description: 
+  guid: dfae6ac6b350d46faa2752898fb13181
+  position: {x: 36.500008, y: 268}
+  childNode: {fileID: 0}
+  quest: {fileID: 11400000, guid: 1c1a5deb3ee69469593504f1ab28283f, type: 2}
+  dialogueContent: "\u4F60\u662F\u5426\u613F\u610F\u63A5\u53D7\u91D1\u77F3\u957F\u8001\u7684\u6311\u6218"
+  speakerAvatar: {fileID: 21300000, guid: ffdb09d50d28a074591aaa6216ddd1de, type: 3}
+  speakerName: "\u5C0F\u6C99\u5F25"
+  acceptText: Accept
+  declineText: Reject
+--- !u!114 &7974412029425865360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children:
+  - {fileID: 3190583616747970513}
+  description: 
+  guid: 8135fff6f3cbc404c8a301a34da10a75
+  position: {x: 49.500034, y: 111.24999}
+  childNode: {fileID: 0}
+  dialogueContent: "\u539F\u6765\u8001\u548C\u5C1A\u65E9\u5DF2\u8D70\u706B\u5165\u9B54\uFF0C\u53D8\u6210\u4E86\u4E0E\u94DC\u7F38\u878D\u4E3A\u4E00\u4F53\u7684\u77F3\u7CBE\uFF0C\u4ED6\u8BA4\u4E3A\u53EA\u6709\u8EAB\u4F53\u50CF\u77F3\u5934\u4E00\u6837\u575A\u786C\u624D\u662F\u6C38\u6052\u3002"
+  speakerAvatar: {fileID: 21300000, guid: ffdb09d50d28a074591aaa6216ddd1de, type: 3}
+  speakerName: "\u5C0F\u6C99\u5F25"
+  nextDialogueTree: {fileID: 0}

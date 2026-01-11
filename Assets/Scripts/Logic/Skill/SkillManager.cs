@@ -3,58 +3,53 @@ using UnityEngine;
 
 public class SkillManager : MonoBehaviour
 {
-    public Play player;
+    [SerializeField] private MonoBehaviour skillOwner;
 
     public PlayerManager PlayerManager;
     // 角色
     public List<SkillData> skillDataList;        // Inspector 拖入的技能数据列表
+    public event System.Action SkillListChanged;
+    public event System.Action<SkillData> CurrentSkillChanged;
 
-    private Dictionary<KeyCode, ISkill> skillSlots = new Dictionary<KeyCode, ISkill>();
-    private KeyCode[] skillKeys = { KeyCode.Q, KeyCode.E, KeyCode.R, KeyCode.F };
+    private List<ISkill> skillInstances = new List<ISkill>();
     private Animator _animator;
+    private int _currentSkillIndex;
     void Start()
     {
         PlayerManager = GetComponent<PlayerManager>();
-        for (int i = 0; i < skillDataList.Count && i < skillKeys.Length; i++)
+        if (skillOwner == null)
+            skillOwner = this;
+        if (skillDataList == null)
+            skillDataList = new List<SkillData>();
+        skillInstances.Clear();
+        for (int i = 0; i < skillDataList.Count; i++)
         {
             SkillData data = skillDataList[i];
 
-            // 使用绑定的 SkillData 创建具体技能
+            // 仍然创建技能实例，供其他系统使用
             ISkill skill = CreateSkillFromData(data);
-          
-            skillSlots[skillKeys[i]] = skill;
+            if (skill != null)
+                skillInstances.Add(skill);
         }
     
         _animator = GetComponent<Animator>();
+        if (skillDataList != null && skillDataList.Count > 0)
+            SetCurrentSkillIndex(0);
+        SkillListChanged?.Invoke();
     } 
 
     void Update()
     {
        
-        foreach (var kv in skillSlots)
-        {
-            KeyCode key = kv.Key;
-            ISkill skill = kv.Value;
-
-            if (Input.GetKeyDown(key))
-            {
-                if (skill != null && skill.CanCast())
-                {
-                    _animator.SetTrigger("Attack");
-                    skill.Cast();
-                    Debug.Log($"Cast {skill.Data.skillName}");
-                }
-            }
-
-            skill?.UpdateCooldown(Time.deltaTime);
-        }
+        for (int i = 0; i < skillInstances.Count; i++)
+            skillInstances[i]?.UpdateCooldown(Time.deltaTime);
     }
     private ISkill CreateSkillFromData(SkillData data)
     {
         switch (data.skillName)
         {
             case SkillName.Try:
-                return new Try(data, player, PlayerManager.RuntimeStat);
+                return new Try(data, skillOwner, PlayerManager.RuntimeStat);
                 break;
            
             default:
@@ -63,15 +58,106 @@ public class SkillManager : MonoBehaviour
         }
     }
 
+    public int SkillCount => skillDataList != null ? skillDataList.Count : 0;
+
+    public SkillData CurrentSkill => GetSkillByIndex(_currentSkillIndex);
+
+    public IReadOnlyList<SkillData> SkillDataList => skillDataList;
+
     // 获取当前技能槽所有 SkillData
     public List<SkillData> GetSkillDataList()
     {
-        List<SkillData> list = new List<SkillData>();
-        foreach (var kv in skillSlots)
+        return skillDataList != null ? new List<SkillData>(skillDataList) : new List<SkillData>();
+    }
+
+    public void SetCurrentSkillIndex(int index)
+    {
+        if (skillDataList == null || skillDataList.Count == 0)
         {
-            if (kv.Value != null)
-                list.Add(kv.Value.Data);
+            _currentSkillIndex = 0;
+            CurrentSkillChanged?.Invoke(null);
+            return;
         }
-        return list;
+        if (index < 0 || index >= skillDataList.Count)
+            return;
+
+        if (_currentSkillIndex == index)
+            return;
+
+        _currentSkillIndex = index;
+        CurrentSkillChanged?.Invoke(CurrentSkill);
+    }
+
+    public void SetCurrentSkillById(string skillId)
+    {
+        if (string.IsNullOrWhiteSpace(skillId) || skillDataList == null)
+            return;
+        for (int i = 0; i < skillDataList.Count; i++)
+        {
+            SkillData data = skillDataList[i];
+            if (IsSkillIdMatch(data, skillId))
+            {
+                SetCurrentSkillIndex(i);
+                return;
+            }
+        }
+    }
+
+    public bool HasSkill(string skillId)
+    {
+        if (string.IsNullOrWhiteSpace(skillId) || skillDataList == null)
+            return false;
+        for (int i = 0; i < skillDataList.Count; i++)
+        {
+            if (IsSkillIdMatch(skillDataList[i], skillId))
+                return true;
+        }
+        return false;
+    }
+
+    public bool RegisterSkill(SkillData data)
+    {
+        if (data == null)
+            return false;
+        if (skillDataList == null)
+            skillDataList = new List<SkillData>();
+        if (skillDataList.Contains(data))
+            return false;
+        skillDataList.Add(data);
+        SkillListChanged?.Invoke();
+        return true;
+    }
+
+    public bool UnregisterSkill(SkillData data)
+    {
+        if (data == null || skillDataList == null)
+            return false;
+        bool removed = skillDataList.Remove(data);
+        if (removed)
+        {
+            if (_currentSkillIndex >= skillDataList.Count)
+                _currentSkillIndex = Mathf.Max(0, skillDataList.Count - 1);
+            SkillListChanged?.Invoke();
+            CurrentSkillChanged?.Invoke(CurrentSkill);
+        }
+        return removed;
+    }
+
+    private SkillData GetSkillByIndex(int index)
+    {
+        if (skillDataList == null || index < 0 || index >= skillDataList.Count)
+            return null;
+        return skillDataList[index];
+    }
+
+    private static bool IsSkillIdMatch(SkillData data, string skillId)
+    {
+        if (data == null)
+            return false;
+        if (data.skillName.ToString() == skillId)
+            return true;
+        if (!string.IsNullOrWhiteSpace(data.name) && data.name == skillId)
+            return true;
+        return false;
     }
 }

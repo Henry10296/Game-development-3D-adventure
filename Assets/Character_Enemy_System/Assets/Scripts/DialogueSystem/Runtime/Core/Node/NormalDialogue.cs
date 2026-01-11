@@ -13,20 +13,21 @@ namespace DialogueSystem
         
         public override Node LogicUpdate()
         {
-            //按下对应按键时，结束当前对话结点运行状态，若有子结点则返回子结点
-            if (Keyboard.current.eKey.wasPressedThisFrame)
+            if (!Keyboard.current.eKey.wasPressedThisFrame)
+                return this;
+
+            // 玩家推进对话
+            state = E_NodeState.Success;
+
+            if (children.Count > 0)
             {
-                state = E_NodeState.Waiting;
-                //更新childNode结点
-                childNode = children.Count > 0 ? children[0] : null;
-                //TODO: 此处要更新逻辑
-                if (childNode)
-                {
-                    childNode.state = E_NodeState.Running;
-                    return childNode;
-                }
+                childNode = children[0];
+                childNode.state = E_NodeState.Running;
+                return childNode;
             }
-            return this;
+
+            // 🔥 没有子节点 → 结束整棵树
+            return null;
         }
 
         //首次进入该结点时，打印对话内容
