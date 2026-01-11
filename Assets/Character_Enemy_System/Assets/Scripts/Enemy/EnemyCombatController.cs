@@ -19,6 +19,7 @@ public class EnemyCombatController : CombatControllerBase
     private EnemyMovementController enemyMovementController;
     private CinemachineImpulseSource cinemachineImpulseSource;
     private EnemyAttackDetection enemyAttackDetection;
+    private EnemyAttackDetectionArea enemyAttackDetectionArea;
     
     // ★★★ [新增] 引用 EnemyHealth 脚本
     private EnemyHealth enemyHealth;
@@ -55,6 +56,10 @@ public class EnemyCombatController : CombatControllerBase
         enemyMovementController = GetComponent<EnemyMovementController>();
         cinemachineImpulseSource = GetComponent<CinemachineImpulseSource>();
         enemyAttackDetection = GetComponent<EnemyAttackDetection>();
+        if (enemyAttackDetection == null)
+        {
+            enemyAttackDetectionArea = GetComponent<EnemyAttackDetectionArea>();
+        }
         
         // ★★★ [新增] 获取 EnemyHealth 组件
         enemyHealth = GetComponent<EnemyHealth>();
@@ -82,7 +87,14 @@ public class EnemyCombatController : CombatControllerBase
         base.OnHit(interactionConfig, attackFeedbackConfig, attacker);
 
         //受击时停止攻击检测，防止因为受击而导致攻击检测不会停止
-        enemyAttackDetection.EndAttacking();
+        if (enemyAttackDetection != null)
+        {
+            enemyAttackDetection.EndAttacking();
+        }
+        else if (enemyAttackDetectionArea != null)
+        {
+            enemyAttackDetectionArea.EndAttacking();
+        }
         
         //计算敌人攻击方向
         Vector3 dir = (attacker.position - this.transform.position).normalized;
@@ -177,7 +189,8 @@ public class EnemyCombatController : CombatControllerBase
         //处理攻击反馈
         if (attackFeedbackConfig != null)
         {
-            cinemachineImpulseSource.GenerateImpulseWithVelocity(attackFeedbackConfig.velocity); //屏幕震动
+            if (cinemachineImpulseSource != null)
+                cinemachineImpulseSource.GenerateImpulseWithVelocity(attackFeedbackConfig.velocity); //屏幕震动
             StartCoroutine(IE_HitAudioSound(attackFeedbackConfig.audioStartTime, attackFeedbackConfig.audioClip)); //播放受击音效
             SetAnimatorSpeed(attackFeedbackConfig.animatorSpeed); //顿帧效果
             Invoke(nameof(ResetAnimatorSpeed), attackFeedbackConfig.stopFrameTime);
@@ -242,8 +255,20 @@ public class EnemyCombatController : CombatControllerBase
     /// </summary>
     public void HitPlayer(Collider playerCollider)
     {
-        Debug.Log($"[EnemyCombatController] HitPlayer collider={playerCollider.name} abilityConfigNull={(currentAbilityConfig == null)} attackConfigCount={attackConfigCount}");
-        playerCollider.GetComponent<PlayerCombatController>().PlayerOnHit(currentAbilityConfig.detectionConfigs[attackConfigCount], this.transform);
+        if (playerCollider == null || currentAbilityConfig == null ||
+            currentAbilityConfig.detectionConfigs == null || currentAbilityConfig.detectionConfigs.Length == 0 ||
+            attackConfigCount < 0 || attackConfigCount >= currentAbilityConfig.detectionConfigs.Length)
+            return;
+
+        var playerCombat = playerCollider.GetComponent<PlayerCombatController>();
+        if (playerCombat == null)
+        {
+            playerCombat = playerCollider.GetComponentInParent<PlayerCombatController>();
+        }
+        if (playerCombat == null)
+            return;
+
+        playerCombat.PlayerOnHit(currentAbilityConfig.detectionConfigs[attackConfigCount], this.transform);
     }
     
     #region 公共接口

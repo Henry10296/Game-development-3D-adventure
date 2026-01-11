@@ -79,6 +79,16 @@ public class GameManager : MonoBehaviour
     {
         _playerManager = FindObjectOfType<PlayerManager>();
     }
+
+    public void RegisterPlayerManager(PlayerManager playerManager)
+    {
+        if (playerManager == null)
+        {
+            return;
+        }
+
+        _playerManager = playerManager;
+    }
     public void ChangeState(GameState newState)
     {
         CurrentState = newState;

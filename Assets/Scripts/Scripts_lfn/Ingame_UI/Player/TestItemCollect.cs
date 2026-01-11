@@ -15,31 +15,31 @@ public class TestItemCollect : MonoBehaviour
         if (itemUI == null) return;
 
         // 1: Sword
-        if (Input.GetKeyDown(KeyCode.Alpha1))
+        if (Input.GetKeyDown(KeyCode.Alpha6))
         {
             itemUI.OnItemCollected("sword", iconSword, "Rusty Sword", 1);
         }
 
         // 2: Potion
-        if (Input.GetKeyDown(KeyCode.Alpha2))
+        if (Input.GetKeyDown(KeyCode.Alpha7))
         {
             itemUI.OnItemCollected("potion", iconPotion, "Healing Potion", 1);
         }
 
         // 3: Coin
-        if (Input.GetKeyDown(KeyCode.Alpha3))
+        if (Input.GetKeyDown(KeyCode.Alpha8))
         {
             itemUI.OnItemCollected("coin", iconCoin, "Ancient Coin", 3);
         }
 
         // 4: Scroll
-        if (Input.GetKeyDown(KeyCode.Alpha4))
+        if (Input.GetKeyDown(KeyCode.Alpha9))
         {
             itemUI.OnItemCollected("scroll", iconScroll, "Old Scroll", 1);
         }
 
         // 5: Gem
-        if (Input.GetKeyDown(KeyCode.Alpha5))
+        if (Input.GetKeyDown(KeyCode.Alpha0))
         {
             itemUI.OnItemCollected("gem", iconGem, "Spirit Gem", 1);
         }
