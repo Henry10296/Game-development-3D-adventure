@@ -139,10 +139,10 @@ MonoBehaviour:
     m_Value: 1000
   intensity:
     m_OverrideState: 1
-    m_Value: 0.97
+    m_Value: 0.74
   lutNear:
     m_OverrideState: 1
-    m_Value: {fileID: 2800000, guid: 7057466c3ca4b724896d1c5723cf8c14, type: 3}
+    m_Value: {fileID: 2800000, guid: 6750b6aa47b1ce845b89b094d42677cb, type: 3}
     dimension: 1
   lutFar:
     m_OverrideState: 0

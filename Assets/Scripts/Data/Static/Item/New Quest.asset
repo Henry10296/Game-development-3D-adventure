@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 82cfba40f4504bb0a4bd845311db818d, type: 3}
   m_Name: New Quest
   m_EditorClassIdentifier: 
-  questID: 
+  questID: 1
   questName: 
   questDescription: 
   questIcon: {fileID: 0}
@@ -24,4 +24,5 @@ MonoBehaviour:
   itemRewards:
   - item: {fileID: 0}
     quantity: 0
-  state: 0
+  acceptDialogue: {fileID: 11400000, guid: 79f9533cdc2a5cd4a8c0bddf9e99cf3f, type: 2}
+  completeDialogue: {fileID: 11400000, guid: 79f9533cdc2a5cd4a8c0bddf9e99cf3f, type: 2}

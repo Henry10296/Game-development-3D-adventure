@@ -346,7 +346,6 @@ Shader "SimpleURPToonLitExample(With Outline)"
             //--------------------------------------
             // GPU Instancing
             #pragma multi_compile_instancing
-            #pragma instancing_options renderinglayer
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
 
             //--------------------------------------
@@ -440,7 +439,6 @@ Shader "SimpleURPToonLitExample(With Outline)"
             //--------------------------------------
             // GPU Instancing
             #pragma multi_compile_instancing
-            #pragma instancing_options renderinglayer
             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
 
             //--------------------------------------
