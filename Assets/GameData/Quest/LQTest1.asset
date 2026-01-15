@@ -70,7 +70,7 @@ MonoBehaviour:
   position: {x: -289.2501, y: -107.5}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
-  dialogueContent: I have a delegate
+  dialogueContent: "\u5E2E\u6211\u627E\u5230\u4F1A\u7ED9\u4F60\u4E00\u4E9B\u5C0F\u5956\u52B1\u54E6"
   speakerAvatar: {fileID: 0}
   speakerName: cube
   acceptText: "\u63A5\u53D7\u4EFB\u52A1"
@@ -96,7 +96,7 @@ MonoBehaviour:
   position: {x: 205.748, y: -115.428604}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
-  completedDialogue: "\u592A\u68D2\u4E86\uFF01\u4F60\u5B8C\u6210\u4E86\u4EFB\u52A1\uFF01"
+  completedDialogue: "\u592A\u68D2\u4E86\uFF01\u4F60\u627E\u5230\u4ED6\u4EEC\u4E86\u3002\u770B\u5230\u90A3\u4E2A\u796D\u575B\u4E86\u5417\uFF0C\u4F60\u53EF\u4EE5\u7528\u5B83\u5598\u53E3\u6C14"
   notCompletedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u5B8C\u6210\u4EFB\u52A1\u76EE\u6807"
   speakerAvatar: {fileID: 0}
   speakerName: cube
@@ -147,7 +147,7 @@ MonoBehaviour:
   guid: 05e19aba2a91ac94bb082cc66ac8a705
   position: {x: -358.00006, y: -410.97757}
   childNode: {fileID: -5444078769603293514}
-  dialogueContent: hello
+  dialogueContent: "\u4F60\u597D\u5C11\u4FA0\uFF0C\u6211\u4E22\u5931\u4E86\u4E09\u6735\u82B1\uFF0C\u53EF\u4EE5\u5E2E\u6211\u627E\u4E0B\u5417"
   speakerAvatar: {fileID: 0}
   speakerName: cube
   nextDialogueTree: {fileID: 11400000}

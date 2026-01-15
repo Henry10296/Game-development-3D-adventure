@@ -9,10 +9,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4d9bcbbeca7a504c877e543ec85949f, type: 3}
-  m_Name: Stone_ToDeadCondition 1
+  m_Script: {fileID: 11500000, guid: edbbf3058ddd77d4fab5b293be2734d4, type: 3}
+  m_Name: R_StoneBossSleep
   m_EditorClassIdentifier: 
-  priority: 10
+  animator: {fileID: 0}
   enemyCombatController: {fileID: 0}
+  enemyMovementController: {fileID: 0}
   enemyParameter: {fileID: 0}
   transform: {fileID: 0}
+  statePriority: 0
