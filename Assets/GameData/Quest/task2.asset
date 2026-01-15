@@ -20,21 +20,21 @@ MonoBehaviour:
   - objectiveID: 1
     type: 0
     description: 1
-    targetItem: {fileID: 11400000, guid: f62a7cb6c389bf8479db79cab43f50fa, type: 2}
+    targetItem: {fileID: 11400000, guid: ca17ad76ac9239e478c3435fe57f576a, type: 2}
     targetNPCID: "\u91C7\u82B1\u59D1\u5A18"
     targetEnemyID: 
     requiredAmount: 1
   - objectiveID: 2
     type: 0
     description: 
-    targetItem: {fileID: 11400000, guid: 6dcd64ca7c53d5b458080b07e5957658, type: 2}
+    targetItem: {fileID: 11400000, guid: aadc53f5616aac348a4173b9d5f758ed, type: 2}
     targetNPCID: 
     targetEnemyID: 
     requiredAmount: 1
   - objectiveID: 3
     type: 0
     description: 
-    targetItem: {fileID: 11400000, guid: 6c1c3f755d0d8254cac8858455325845, type: 2}
+    targetItem: {fileID: 11400000, guid: d74e263a83063c444b125564b6c4d856, type: 2}
     targetNPCID: 
     targetEnemyID: 
     requiredAmount: 1
