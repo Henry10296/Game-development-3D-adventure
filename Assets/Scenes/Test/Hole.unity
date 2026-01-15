@@ -498470,7 +498470,7 @@ PrefabInstance:
       addedObject: {fileID: 1976336319}
     - targetCorrespondingSourceObject: {fileID: 1031220468, guid: abc00000000003598539309462340072, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1976336321}
+      addedObject: {fileID: 1976336320}
   m_SourcePrefab: {fileID: 100100000, guid: abc00000000003598539309462340072, type: 3}
 --- !u!4 &1204377780 stripped
 Transform:
@@ -804125,7 +804125,7 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
---- !u!114 &1976336321
+--- !u!114 &1976336320
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -804134,7 +804134,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1976336315}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a30811ec24f38f9488b2405c0677e526, type: 3}
+  m_Script: {fileID: 11500000, guid: 309ba56380a55e34c975725c894cfc06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   plateTransform: {fileID: 1204377780}
@@ -804145,10 +804145,7 @@ MonoBehaviour:
   liftTarget: {fileID: 1688521885}
   liftedLocalOffset: {x: 0, y: 10, z: 0}
   liftDuration: 5
-  lowerDuration: 0.2
-  _initialLocalPos: {x: 0, y: 0, z: 0}
-  _liftInitialLocalPos: {x: 0, y: 0, z: 0}
-  _pressCount: 0
+  lowerDuration: 5
 --- !u!1001 &1976451984
 PrefabInstance:
   m_ObjectHideFlags: 0
