@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/VolumetricFogBundle/URP.meta
+guid: d66799fcc2e3b6240abea6726c0d9ddd
+folderAsset: yes
+DefaultImporter:
+  externalObjects: {}
+========
+guid: 109b431221f0f41418e374a756ddd806
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+>>>>>>>> lucas:Assets/Combat animations - Kung fu V1/Animator Controller/CG_Beginning.controller.meta
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

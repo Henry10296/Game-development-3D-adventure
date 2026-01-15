@@ -1,8 +1,15 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/VolumetricFogBundle/Builtin.meta
 guid: 1777ba66a8ebf47f0b1fefaa69982213
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
+========
+guid: dbca70c481d0a984a8324b89e829f70c
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 9100000
+>>>>>>>> lucas:Assets/Combat animations - Kung fu V1/Animator Controller/Animator Controller.controller.meta
   userData: 
   assetBundleName: 
   assetBundleVariant: 

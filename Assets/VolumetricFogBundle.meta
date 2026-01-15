@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/VolumetricFogBundle.meta
 guid: b6634852f8f2c4986a6c563ae45c42d5
+========
+guid: e4efcc6e9ebf94c97b8d4e05bdff4d4f
+>>>>>>>> lucas:Assets/Combat animations - Kung fu V1.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
