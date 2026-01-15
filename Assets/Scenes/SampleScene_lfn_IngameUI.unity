@@ -229,7 +229,7 @@ MonoBehaviour:
   m_BlockingObjects: 0
   m_BlockingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 65535
 --- !u!114 &55440251
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1417,7 +1417,7 @@ RectTransform:
   m_Father: {fileID: 1084057330}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 102, y: 16}
   m_SizeDelta: {x: 99.7128, y: -984.4227}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1792,7 +1792,7 @@ RectTransform:
   m_Father: {fileID: 453579348}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 18.778694, y: -10}
   m_SizeDelta: {x: 297.5378, y: 213.7674}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1854,7 +1854,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!136 &877351851
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -3349,7 +3349,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1374747919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3507,7 +3507,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1460286990
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3795,6 +3795,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1598222597}
   m_CullTransparentMesh: 1
+--- !u!1 &1724465812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1724465814}
+  - component: {fileID: 1724465813}
+  m_Layer: 0
+  m_Name: QuestManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1724465813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724465812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 913da2a06f90474f90b8c534a8dd2a4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  activeQuests: []
+  completedQuests: []
+--- !u!4 &1724465814
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724465812}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.14963576, y: 7.235867, z: -9.853334}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1729177287
 GameObject:
   m_ObjectHideFlags: 0
@@ -3816,7 +3862,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!136 &1729177288
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -4027,6 +4073,51 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &1786706106
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1786706108}
+  - component: {fileID: 1786706107}
+  m_Layer: 0
+  m_Name: QuestAutoAcceptForTest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1786706107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1786706106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dc6bb952e4d8e64dbc4d539382dd3ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
+--- !u!4 &1786706108
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1786706106}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.14963576, y: 7.235867, z: -9.853334}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1790453603
 GameObject:
   m_ObjectHideFlags: 0
@@ -5065,6 +5156,22 @@ RectTransform:
   m_AnchoredPosition: {x: -483.83875, y: 145.715}
   m_SizeDelta: {x: 967.6673, y: 291.43}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1521581501115573760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5074049144911984679}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13a190921d2a4102bdc14c960ee93047, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  questUI: {fileID: 3298467139169996612}
+  questToTrack: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
+  autoTrackActiveQuest: 1
+  clearOnTurnIn: 0
 --- !u!1 &1593361926868403915
 GameObject:
   m_ObjectHideFlags: 0
@@ -5372,8 +5479,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
-  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -5398,10 +5505,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 54
+  m_fontSize: 55.5
   m_fontSizeBase: 54
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 1
@@ -5487,8 +5594,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Objective: Complete the Final Project of Embedded Game Design and Development'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
-  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -5714,8 +5821,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: (90/101)
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
-  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -6063,7 +6170,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   titleText: {fileID: 2578741592573013947}
   descriptionText: {fileID: 2592822144986349760}
-  progressText: {fileID: 0}
+  progressText: {fileID: 2908714275871897073}
 --- !u!1 &3336807462065558510
 GameObject:
   m_ObjectHideFlags: 0
@@ -6755,6 +6862,7 @@ GameObject:
   - component: {fileID: 3358900829590242335}
   - component: {fileID: 3298467139169996612}
   - component: {fileID: 6554929768194474176}
+  - component: {fileID: 1521581501115573760}
   m_Layer: 5
   m_Name: "Panel \u73A9\u5BB6\u5C40\u5185\u9762\u677F-\u5DE6\u4E0A\u89D2\u4EFB\u52A1\u680F\u533A\u57DF"
   m_TagString: Untagged
@@ -8807,3 +8915,5 @@ SceneRoots:
   - {fileID: 55440253}
   - {fileID: 1374747920}
   - {fileID: 1460286994}
+  - {fileID: 1724465814}
+  - {fileID: 1786706108}

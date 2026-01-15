@@ -75,8 +75,8 @@ public class InventorySlot
 
         private void Update()
         {
-            // Tab键或I键打开/关闭背包
-            if (Input.GetKeyDown(KeyCode.Tab))
+            // B键打开/关闭背包
+            if (Input.GetKeyDown(KeyCode.B))
             {
                inventoryUI.
                    ToggleInventory();

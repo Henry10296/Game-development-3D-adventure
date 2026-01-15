@@ -1,9 +1,9 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Character_Enemy_System/Assets/Scripts/DialogueSystem/DialogueSystem.meta
-guid: a76e8c61e33334e689aa5fe74f23714e
-========
+<<<<<<<< HEAD:Assets/A_USE_Animation.meta
 guid: f7b9b0c45f5c14d98880fd03f4f6b713
->>>>>>>> lucas:Assets/A_USE_Animation.meta
+========
+guid: cb3e9481205ec57479fc89878d62b295
+>>>>>>>> lfn:Assets/Data/Data_lfn/Prologue.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
