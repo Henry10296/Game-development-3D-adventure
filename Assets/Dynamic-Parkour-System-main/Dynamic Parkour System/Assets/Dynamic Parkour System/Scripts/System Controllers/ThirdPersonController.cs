@@ -40,9 +40,21 @@ namespace Climbing
         public CapsuleCollider normalCapsuleCollider;
         public CapsuleCollider slidingCapsuleCollider;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip jumpClip;
+        [SerializeField] private AudioClip[] footstepClips;
+        [SerializeField, Range(0f, 1f)] private float jumpVolume = 1f;
+        [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.8f;
+        [SerializeField] private float footstepIntervalWalk = 0.5f;
+        [SerializeField] private float footstepIntervalRun = 0.35f;
+        [SerializeField] private float footstepMoveThreshold = 0.1f;
+
         private float turnSmoothTime = 0.1f;
         private float turnSmoothVelocity;
         private float targetAngle = 0f;
+        private float footstepTimer = 0f;
+        private bool lastJumpPressed = false;
 
         private void Awake()
         {
@@ -54,6 +66,15 @@ namespace Climbing
 
             //if (cameraController == null)
                
+            if (audioSource == null)
+            {
+                audioSource = GetComponent<AudioSource>();
+                if (audioSource == null)
+                {
+                    audioSource = gameObject.AddComponent<AudioSource>();
+                    audioSource.playOnAwake = false;
+                }
+            }
         }
 
         private void Start()
@@ -86,6 +107,9 @@ namespace Climbing
                     ToggleWalk();
                 }
             }
+
+            UpdateJumpAudio();
+            UpdateFootstepAudio();
         }
 
         private void FixedUpdate()
@@ -238,6 +262,67 @@ namespace Climbing
             characterMovement.stopMotion = false;
             dummy = false; 
             allowMovement = true;
+        }
+
+        private void UpdateJumpAudio()
+        {
+            if (characterInput == null)
+                return;
+
+            bool jumpPressed = characterInput.jump;
+            if (jumpPressed && !lastJumpPressed)
+            {
+                PlayJumpSound();
+            }
+            lastJumpPressed = jumpPressed;
+        }
+
+        private void UpdateFootstepAudio()
+        {
+            if (footstepClips == null || footstepClips.Length == 0)
+                return;
+            if (characterMovement == null || characterInput == null)
+                return;
+
+            bool canPlay = allowMovement && !dummy && isGrounded && !isJumping && !onAir && !isVaulting;
+            bool hasMoveInput = characterInput.movement.sqrMagnitude > footstepMoveThreshold * footstepMoveThreshold;
+            if (!canPlay || !hasMoveInput)
+            {
+                footstepTimer = 0f;
+                return;
+            }
+
+            float interval = characterMovement.GetState() == MovementState.Running ? footstepIntervalRun : footstepIntervalWalk;
+            if (interval <= 0f)
+                return;
+
+            footstepTimer += Time.deltaTime;
+            if (footstepTimer >= interval)
+            {
+                PlayFootstepSound();
+                footstepTimer = 0f;
+            }
+        }
+
+        private void PlayJumpSound()
+        {
+            if (audioSource == null || jumpClip == null)
+                return;
+
+            audioSource.PlayOneShot(jumpClip, jumpVolume);
+        }
+
+        private void PlayFootstepSound()
+        {
+            if (audioSource == null || footstepClips == null || footstepClips.Length == 0)
+                return;
+
+            int index = UnityEngine.Random.Range(0, footstepClips.Length);
+            AudioClip clip = footstepClips[index];
+            if (clip == null)
+                return;
+
+            audioSource.PlayOneShot(clip, footstepVolume);
         }
 
         private void ResetAnimatorParameters(Animator target)
