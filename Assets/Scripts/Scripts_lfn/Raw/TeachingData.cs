@@ -1,3 +1,4 @@
+/*
 using UnityEngine;
 using UnityEngine.Video;
 
@@ -5,7 +6,10 @@ using UnityEngine.Video;
 public class TeachingData
 {
     public string title;
-    [TextArea(3, 10)]
+
+    [TextArea(4, 10)]
     public string content;
-    public VideoClip video;
+
+    public VideoClip videoClip;   // ❗只存 VideoClip
 }
+*/

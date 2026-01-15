@@ -18,7 +18,8 @@ public enum ItemRarity
     Uncommon,
     Rare,
     Epic,
-    Legendary
+    Legendary,
+    Default
 }
 
 /// <summary>

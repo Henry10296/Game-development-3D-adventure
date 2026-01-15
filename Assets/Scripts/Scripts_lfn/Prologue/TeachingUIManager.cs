@@ -1,17 +1,14 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.Video;
 
 public class TeachingUIManager : MonoBehaviour
 {
     public static TeachingUIManager Instance;
 
-    [Header("UI References")]
     public GameObject backgroundPanel;
     public TextMeshProUGUI titleText;
     public TextMeshProUGUI contentText;
-    public VideoPlayer videoPlayer;
 
     private void Awake()
     {
@@ -19,22 +16,22 @@ public class TeachingUIManager : MonoBehaviour
         backgroundPanel.SetActive(false);
     }
 
-    public void ShowTeaching(TeachingData data)
+    public void ShowTeaching(TutorialData data)
     {
         backgroundPanel.SetActive(true);
 
         titleText.text = data.title;
         contentText.text = data.content;
 
-        videoPlayer.clip = data.video;
-        videoPlayer.Play();
+        TeachingVideoController.Instance.Play(data.videoClip);
 
-        Time.timeScale = 0f; // 可选：暂停游戏
+        Time.timeScale = 0f;
     }
+
 
     public void CloseTeaching()
     {
-        videoPlayer.Stop();
+        TeachingVideoController.Instance.Stop();
         backgroundPanel.SetActive(false);
 
         Time.timeScale = 1f;
