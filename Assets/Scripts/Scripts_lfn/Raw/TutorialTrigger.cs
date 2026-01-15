@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 using UnityEngine.Video;
 
 public class TutorialTrigger : MonoBehaviour
@@ -15,4 +15,4 @@ public class TutorialTrigger : MonoBehaviour
             gameObject.SetActive(false); // 触发后禁用
         }
     }
-}
+}*/

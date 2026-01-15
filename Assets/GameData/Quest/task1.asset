@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: task1
   m_EditorClassIdentifier: 
   questID: 1
-  questName: test
-  questDescription: 
+  questName: "\u90ED\u5B50\u4EEA\u7684\u795E\u79D8\u4EFB\u52A1"
+  questDescription: "\u90ED\u5B50\u4EEA\u7684\u795E\u79D8\u4EFB\u52A1123"
   questIcon: {fileID: 0}
   objectives:
   - objectiveID: 1
     type: 0
-    description: 1
+    description: 'Collection 1- Quantity: 2'
     targetItem: {fileID: 11400000, guid: 6fccd8ee765d4a644a8f7afe809d67be, type: 2}
     targetNPCID: 
     targetEnemyID: 
