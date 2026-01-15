@@ -67,7 +67,7 @@ MonoBehaviour:
   - {fileID: -2584305356133024881}
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -295.05304, y: -209.7581}
+  position: {x: -289.2501, y: -107.5}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
   dialogueContent: I have a delegate
@@ -145,7 +145,7 @@ MonoBehaviour:
   - {fileID: -5444078769603293514}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -337.25494, y: -511.52414}
+  position: {x: -358.00006, y: -410.97757}
   childNode: {fileID: -5444078769603293514}
   dialogueContent: hello
   speakerAvatar: {fileID: 0}

@@ -66,12 +66,12 @@ MonoBehaviour:
   children: []
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -402.49994, y: -63.25889}
+  position: {x: -375.9999, y: -54.749973}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: f48db2d6c9598430d8836ae541152a3d, type: 2}
-  dialogueContent: I have a delegate
+  dialogueContent: "\u6709\u8FD9\u4E2A\u80C6\u91CF\u53BB\u6311\u6218\u5929\u547D\u4EBA\u5417"
   speakerAvatar: {fileID: 0}
-  speakerName: cube
+  speakerName: "\u65B9\u4E08"
   acceptText: "\u524D\u5F80\u5E99\u5B87"
   declineText: "\u79BB\u5F00"
 --- !u!114 &-4242920101597403360
@@ -143,11 +143,11 @@ MonoBehaviour:
   - {fileID: 2389863125835691643}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -393.50006, y: -414.5}
+  position: {x: -383.9999, y: -408.2489}
   childNode: {fileID: 2389863125835691643}
   dialogueContent: "\u4F60\u597D\u5929\u547D\u4EBA\uFF0C\u6211\u4EEC\u53C8\u89C1\u9762\u4E86\uFF0C\u60F3\u8981\u7EC3\u5C31\u5251\u672F\u5927\u6CD5\uFF0C\u5E99\u91CC\u7684\u5927\u5723\u4F1A\u4E3A\u4F60\u63D0\u4F9B\u6307\u5F15"
   speakerAvatar: {fileID: 0}
-  speakerName: cube
+  speakerName: "\u65B9\u4E08"
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -198,8 +198,8 @@ MonoBehaviour:
   childNode: {fileID: -5444078769603293514}
   dialogueContent: "\u5982\u679C\u4F60\u613F\u610F\u5B66\u4E60\u4E0B\u4E00\u4E2A\u6280\u80FD\uFF0C\u8BF7\u524D\u5F80\u5E99\u5B87\u4E0E\u4ED6\u5207\u78CB\u5207\u78CB\u5427\uFF01"
   speakerAvatar: {fileID: 0}
-  speakerName: 
-  nextDialogueTree: {fileID: 0}
+  speakerName: "\u65B9\u4E08"
+  nextDialogueTree: {fileID: 11400000}
 --- !u!114 &3130790448462678220
 MonoBehaviour:
   m_ObjectHideFlags: 0

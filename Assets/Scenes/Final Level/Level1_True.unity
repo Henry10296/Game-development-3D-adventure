@@ -91602,6 +91602,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc9c7cb134e50bc47b68bc73740a550a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  optionsMenu: {fileID: 0}
+  forest: {fileID: 0}
+  hills: {fileID: 0}
 --- !u!4 &280368816
 Transform:
   m_ObjectHideFlags: 0
@@ -107420,8 +107423,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 'Objective: Complete the Final Project of Embedded Game Design and Development'
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
-  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -122825,6 +122828,14 @@ MonoBehaviour:
   stepVelocity: 0.08
   normalCapsuleCollider: {fileID: 392724633}
   slidingCapsuleCollider: {fileID: 392724634}
+  audioSource: {fileID: 0}
+  jumpClip: {fileID: 0}
+  footstepClips: []
+  jumpVolume: 1
+  footstepVolume: 0.8
+  footstepIntervalWalk: 0.5
+  footstepIntervalRun: 0.35
+  footstepMoveThreshold: 0.1
 --- !u!114 &392724632
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -175696,8 +175707,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
-  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -220235,6 +220246,14 @@ MonoBehaviour:
   stepVelocity: 0.08
   normalCapsuleCollider: {fileID: 718992354}
   slidingCapsuleCollider: {fileID: 718992355}
+  audioSource: {fileID: 0}
+  jumpClip: {fileID: 0}
+  footstepClips: []
+  jumpVolume: 1
+  footstepVolume: 0.8
+  footstepIntervalWalk: 0.5
+  footstepIntervalRun: 0.35
+  footstepMoveThreshold: 0.1
 --- !u!114 &718992353
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -223599,8 +223618,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
-  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -364701,8 +364720,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: (90/101)
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
-  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -467826,6 +467845,14 @@ MonoBehaviour:
   stepVelocity: 0.08
   normalCapsuleCollider: {fileID: 1391869383}
   slidingCapsuleCollider: {fileID: 1391869384}
+  audioSource: {fileID: 0}
+  jumpClip: {fileID: 0}
+  footstepClips: []
+  jumpVolume: 1
+  footstepVolume: 0.8
+  footstepIntervalWalk: 0.5
+  footstepIntervalRun: 0.35
+  footstepMoveThreshold: 0.1
 --- !u!114 &1391869382
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -508592,8 +508619,8 @@ MonoBehaviour:
 
 '
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
-  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -508618,7 +508645,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55.5
+  m_fontSize: 66.3
   m_fontSizeBase: 54
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -651128,6 +651155,14 @@ MonoBehaviour:
   stepVelocity: 0.08
   normalCapsuleCollider: {fileID: 2013638836}
   slidingCapsuleCollider: {fileID: 2013638837}
+  audioSource: {fileID: 0}
+  jumpClip: {fileID: 0}
+  footstepClips: []
+  jumpVolume: 1
+  footstepVolume: 0.8
+  footstepIntervalWalk: 0.5
+  footstepIntervalRun: 0.35
+  footstepMoveThreshold: 0.1
 --- !u!114 &2013638835
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -690361,7 +690396,7 @@ Transform:
   m_GameObject: {fileID: 2139535126}
   serializedVersion: 2
   m_LocalRotation: {x: 0.031673897, y: 0.000000017727377, z: -5.617769e-10, w: 0.9994983}
-  m_LocalPosition: {x: -290.35144, y: 112.14747, z: 15.445702}
+  m_LocalPosition: {x: -196.65146, y: 68.34747, z: 135.2457}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
