@@ -312,6 +312,8 @@ public class EnemyCombatController : CombatControllerBase
         if (abilityList.Count == 0)
             return;
         availableAbilityList.Clear();
+        // Replace serialized assets with per-enemy instances to avoid shared runtime state.
+        List<CombatAbilityBase> runtimeAbilities = new List<CombatAbilityBase>(abilityList.Count);
         for (int i = 0; i < abilityList.Count; i++)
         {
             // Clone the SO per-enemy to avoid sharing runtime references (Animator, etc.)
@@ -322,7 +324,9 @@ public class EnemyCombatController : CombatControllerBase
             abilityInstance.SetAbilityAvailable(true);
             //将技能加入可用列表中，等待选择
             availableAbilityList.Add(abilityInstance);
+            runtimeAbilities.Add(abilityInstance);
         }
+        abilityList = runtimeAbilities;
     }
 
     /// <summary>

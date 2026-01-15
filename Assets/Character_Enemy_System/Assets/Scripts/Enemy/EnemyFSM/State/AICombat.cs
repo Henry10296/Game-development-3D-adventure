@@ -19,8 +19,8 @@ public class AICombat : StateActionSO
     
     //private bool canUseAbility = true;
     
-    //当前技能
-    [SerializeField] private CombatAbilityBase currentAbility;
+    //当前技能（运行时状态，不应序列化到SO资产）
+    [System.NonSerialized] private CombatAbilityBase currentAbility;
     
     private int verticalHash = Animator.StringToHash("Vertical");
     private int horizontalHash = Animator.StringToHash("Horizontal");
@@ -40,6 +40,7 @@ public class AICombat : StateActionSO
     public override void OnEnter(StateMachineSystem stateMachineSystem)
     {
         base.OnEnter(stateMachineSystem);
+        currentAbility = null;
         animator.Play("WakeUp"); //播放苏醒动画
         
         //TODO: UI逻辑需要重构
@@ -54,7 +55,7 @@ public class AICombat : StateActionSO
 
     public override void OnExit()
     {
-
+        currentAbility = null;
     }
     
     private void NoCombatMove()
