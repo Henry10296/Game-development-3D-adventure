@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questID: 1
   questName: "\u5E8F\u7AE0\u5236\u4F5C"
-  questDescription: "\u5E8F\u7AE0\u7684\u5236\u4F5C\u6CA1\u6709\u4EBA\u5E2E\u4F60\u6536\u5C3E\u54E6\uFF0Ccutscene\u8FD8\u6CA1\u505A\u54E6"
+  questDescription: "\u5E8F\u7AE0\u5236\u4F5C123"
   questIcon: {fileID: 0}
   objectives:
   - objectiveID: 1

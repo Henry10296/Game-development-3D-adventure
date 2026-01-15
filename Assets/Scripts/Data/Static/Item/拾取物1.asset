@@ -15,9 +15,9 @@ MonoBehaviour:
   itemID: 1
   itemName: "\u5E02\u96C6\u5DE5\u827A\u54C1"
   description: "\u5E02\u96C6\u4E2D\u51FA\u73B0\u7684\u795E\u79D8\u5DE5\u827A\u54C1"
-  icon: {fileID: 21300000, guid: 69607564c95cabc4e8bf59d66467d341, type: 3}
+  icon: {fileID: 21300000, guid: 46927ec46628c624d8db0f8a230cc435, type: 3}
   itemType: 0
-  rarity: 4
+  rarity: 5
   maxStackSize: 99
   isUsable: 1
   isDroppable: 1

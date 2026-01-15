@@ -10,14 +10,14 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3105a0b6bf3cb634b95f9af1eba75649, type: 3}
-  m_Name: New Consumable 7
+  m_Name: "\u62FE\u53D6\u72694"
   m_EditorClassIdentifier: 
-  itemID: 1
-  itemName: "\u5251"
-  description: vwervwerv
-  icon: {fileID: 21300000, guid: 803b414623d122e4ca92c5d9afea5168, type: 3}
-  itemType: 1
-  rarity: 4
+  itemID: 4
+  itemName: "\u7EA2\u8272\u82B1"
+  description: "\u91CE\u5916\u7684\u7EA2\u8272\u82B1"
+  icon: {fileID: 21300000, guid: 15614adec7267b0408623f5b551dac36, type: 3}
+  itemType: 0
+  rarity: 5
   maxStackSize: 99
   isUsable: 1
   isDroppable: 1

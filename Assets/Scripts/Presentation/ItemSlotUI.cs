@@ -139,6 +139,9 @@
                 case ItemRarity.Legendary:
                     rarityColor = new Color(1f, 0.6f, 0.2f, 0.8f);
                     break;
+                case ItemRarity.Default:
+                    rarityColor = new Color(1f, 1f, 1f, 1f);
+                    break;
             }
             
             backgroundImage.color = rarityColor;
