@@ -59,6 +59,16 @@ public class AICombat : StateActionSO
     
     private void NoCombatMove()
     {
+        if (Time.frameCount % 30 == 0)
+        {
+            bool isMotion = animator != null && animator.GetCurrentAnimatorStateInfo(0).IsTag("Motion");
+            Transform target = enemyCombatController != null ? enemyCombatController.GetCurrentTarget() : null;
+            float dist = enemyCombatController != null ? enemyCombatController.GetCurrentTargetDistance() : -999f;
+            float walk = enemyParameter != null ? enemyParameter.walkSpeed : 0f;
+            float run = enemyParameter != null ? enemyParameter.runSpeed : 0f;
+            Debug.Log($"[AICombat] MotionTag={isMotion} target={(target ? target.name : "null")} dist={dist:F2} walk={walk:F2} run={run:F2}");
+        }
+
         //若正在处于无法被打断的动画片段，或正处于动画过渡状态，则不执行
         if (animator.GetCurrentAnimatorStateInfo(0).IsTag("Roll") || animator.GetCurrentAnimatorStateInfo(0).IsTag("Ability") ||
             animator.IsInTransition(0) || animator.GetCurrentAnimatorStateInfo(0).IsTag("GSAbililty"))

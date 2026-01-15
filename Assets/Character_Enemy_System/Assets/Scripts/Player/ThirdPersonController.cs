@@ -654,5 +654,30 @@ public class ThirdPersonController : MonoBehaviour
         isJumpPressed = ctx.ReadValueAsButton();
     }
 
+    public void ForceResetToIdle()
+    {
+        moveInput = Vector2.zero;
+        playerMovement = Vector3.zero;
+        isRunPressed = false;
+        isCrouchPressed = false;
+        isJumpPressed = false;
+        isLanding = false;
+        couldFall = false;
+        playerPosture = PlayerPosture.Stand;
+        locomotionState = LocomotionState.Idle;
+        verticalVelocity = 0f;
+        footTween = 0f;
+        landingThreshold = standThreshold;
+
+        if (animator != null)
+        {
+            animator.SetFloat(postureHash, standThreshold);
+            animator.SetFloat(moveSpeedHash, 0f);
+            animator.SetFloat(turnSpeedHash, 0f);
+            animator.SetFloat(verticalSpeedHash, 0f);
+            animator.SetFloat(jumpTypeHash, 0f);
+        }
+    }
+
     #endregion
 }
