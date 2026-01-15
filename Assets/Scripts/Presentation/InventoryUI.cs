@@ -146,6 +146,7 @@ public class InventoryUI : MonoBehaviour
         public void CloseInventory()
         {
             inventoryPanel.SetActive(false);
+            Time.timeScale = 1f;
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
