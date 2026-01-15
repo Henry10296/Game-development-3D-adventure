@@ -161,14 +161,18 @@ public class EnemyHealth : MonoBehaviour
 
         disintegrationFX.Disintegrate(0f);
         Instantiate(_bonus, transform.position, Quaternion.identity);
+        GetSkillData(skillData);
         Destroy(gameObject, disintegrationFX.FadeOutTime);
     }
 
     void GetSkillData(SkillData skillData)
     {
         this.skillData = skillData;
+         Debug.LogError(skillData.skillName);
             if(skillData == null)
                 return;
+            if(SkillManager.Instance == null)
+                Debug.LogError(1);
             SkillManager.Instance.SkillDataList.Add(skillData);
     }
     public void Heal(float amount)

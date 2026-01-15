@@ -20,9 +20,6 @@ public class SkillManager : MonoBehaviour
 
     void Awake()
     {
-        
-        if(skillOwner != null)
-            return;
         Instance = this;
             
     }
