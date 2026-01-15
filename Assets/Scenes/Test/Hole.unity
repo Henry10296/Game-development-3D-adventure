@@ -95831,6 +95831,7 @@ MonoBehaviour:
   hitFXOffset: {x: 0, y: 1, z: 0}
   hitSound: {fileID: 0}
   hitSoundVolume: 1
+  _bonus: {fileID: 0}
 --- !u!114 &245596708
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -226240,6 +226241,7 @@ MonoBehaviour:
   hitFXOffset: {x: 0, y: 1, z: 0}
   hitSound: {fileID: 0}
   hitSoundVolume: 1
+  _bonus: {fileID: 0}
 --- !u!114 &574611077
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -280275,6 +280277,7 @@ MonoBehaviour:
   hitFXOffset: {x: 0, y: 1, z: 0}
   hitSound: {fileID: 0}
   hitSoundVolume: 1
+  _bonus: {fileID: 0}
 --- !u!114 &705447435
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -461945,6 +461948,7 @@ MonoBehaviour:
   hitFXOffset: {x: 0, y: 1, z: 1}
   hitSound: {fileID: 8300000, guid: 39c2fdc7d2da98740beba33de5ccaeff, type: 3}
   hitSoundVolume: 1
+  _bonus: {fileID: 574611069}
 --- !u!114 &1113631512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -498471,6 +498475,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1031220468, guid: abc00000000003598539309462340072, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1976336320}
+    - targetCorrespondingSourceObject: {fileID: 1031220468, guid: abc00000000003598539309462340072, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1976336321}
   m_SourcePrefab: {fileID: 100100000, guid: abc00000000003598539309462340072, type: 3}
 --- !u!4 &1204377780 stripped
 Transform:
@@ -804146,6 +804153,20 @@ MonoBehaviour:
   liftedLocalOffset: {x: 0, y: 10, z: 0}
   liftDuration: 5
   lowerDuration: 5
+--- !u!114 &1976336321
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1976336315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5dd6ae1977da2a4e956fcbeac0d54a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hp: 0
+  target: {fileID: 0}
 --- !u!1001 &1976451984
 PrefabInstance:
   m_ObjectHideFlags: 0

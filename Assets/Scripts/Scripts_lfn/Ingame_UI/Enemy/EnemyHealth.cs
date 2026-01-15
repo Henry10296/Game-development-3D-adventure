@@ -34,7 +34,9 @@ public class EnemyHealth : MonoBehaviour
     [Range(0f, 1f)]
     public float hitSoundVolume = 1.0f;
 
-
+    public GameObject _bonus;
+    
+    public SkillData skillData;
     private void Awake()
     {
         _enemyBase = GetComponent<EnemyBase>();
@@ -143,6 +145,8 @@ public class EnemyHealth : MonoBehaviour
 
     private void Die()
     {
+        
+        //todo:掉落物
         var col = GetComponent<Collider>();
         if (col) col.enabled = false;
         
@@ -156,9 +160,17 @@ public class EnemyHealth : MonoBehaviour
         }
 
         disintegrationFX.Disintegrate(0f);
+        Instantiate(_bonus, transform.position, Quaternion.identity);
         Destroy(gameObject, disintegrationFX.FadeOutTime);
     }
 
+    void GetSkillData(SkillData skillData)
+    {
+        this.skillData = skillData;
+            if(skillData == null)
+                return;
+            SkillManager.Instance.SkillDataList.Add(skillData);
+    }
     public void Heal(float amount)
     {
         if (IsDead || amount <= 0f) return;
