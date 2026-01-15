@@ -38,9 +38,22 @@ namespace DialogueSystem
         //对话树开始的触发方法
         public virtual void OnTreeStart()
         {
+            if (nodes != null)
+            {
+                foreach (var node in nodes)
+                {
+                    if (node == null) continue;
+                    node.state = E_NodeState.Waiting;
+                    node.started = false;
+                }
+            }
+
             runningNode = rootNode;
             treeState = E_NodeState.Running;
-            runningNode.state = E_NodeState.Running;
+            if (runningNode != null)
+            {
+                runningNode.state = E_NodeState.Running;
+            }
         }
         //对话树结束的触发方法
         public virtual void OnTreeEnd()
