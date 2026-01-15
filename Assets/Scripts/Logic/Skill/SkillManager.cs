@@ -6,6 +6,9 @@ public class SkillManager : MonoBehaviour
     [SerializeField] private MonoBehaviour skillOwner;
 
     public PlayerManager PlayerManager;
+    
+    public static SkillManager Instance;
+    
     // 角色
     public List<SkillData> skillDataList;        // Inspector 拖入的技能数据列表
     public event System.Action SkillListChanged;
@@ -14,6 +17,12 @@ public class SkillManager : MonoBehaviour
     private List<ISkill> skillInstances = new List<ISkill>();
     private Animator _animator;
     private int _currentSkillIndex;
+
+    void Awake()
+    {
+        Instance = this;
+            
+    }
     void Start()
     {
         PlayerManager = GetComponent<PlayerManager>();
@@ -62,7 +71,7 @@ public class SkillManager : MonoBehaviour
 
     public SkillData CurrentSkill => GetSkillByIndex(_currentSkillIndex);
 
-    public IReadOnlyList<SkillData> SkillDataList => skillDataList;
+    public List<SkillData> SkillDataList => skillDataList;
 
     // 获取当前技能槽所有 SkillData
     public List<SkillData> GetSkillDataList()
