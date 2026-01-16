@@ -3,6 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using DialogueSystem;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 public class DialogueManager : MonoBehaviour
@@ -37,6 +39,7 @@ public class DialogueManager : MonoBehaviour
     /// </summary>
     public void StartDialogue()
     {
+        EnsureEventSystem();
         dialoguePanel.SetActive(true);
     }
 
@@ -74,6 +77,7 @@ public class DialogueManager : MonoBehaviour
     public void GenerateQuestOptions(List<string> options, QuestAcceptNode node)
     {
         ClearOptions();
+        EnsureEventSystem();
 
         if (options.Count > 0)
         {
@@ -106,6 +110,7 @@ public class DialogueManager : MonoBehaviour
     /// </summary>
     public void GenerateOptions(List<string> optionsList, BranchDialogue branchDialogue)
     {
+        EnsureEventSystem();
         for (int i = 1; i <= optionsList.Count; i++)
         {
             // 为了让按钮排列更好看，这里保留了你的计算逻辑，但建议后续使用VerticalLayoutGroup组件自动排列
@@ -257,5 +262,17 @@ public class DialogueManager : MonoBehaviour
         buttonText.text = text;
         buttonText.fontStyle = FontStyle.Bold;
         buttonText.fontSize = 28;
+    }
+
+    private void EnsureEventSystem()
+    {
+        if (EventSystem.current != null)
+        {
+            return;
+        }
+
+        GameObject eventSystemObj = new GameObject("EventSystem");
+        eventSystemObj.AddComponent<EventSystem>();
+        eventSystemObj.AddComponent<InputSystemUIInputModule>();
     }
 }

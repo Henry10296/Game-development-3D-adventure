@@ -40833,7 +40833,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &124197570
 Transform:
   m_ObjectHideFlags: 0
@@ -124910,6 +124910,9 @@ MonoBehaviour:
   vaultActions: -1
   controller: {fileID: 0}
   animator: {fileID: 0}
+  audioSource: {fileID: 0}
+  vaultClip: {fileID: 0}
+  vaultVolume: 0.9
 --- !u!114 &392724631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -125090,6 +125093,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
+  audioSource: {fileID: 0}
+  climbGrabClip: {fileID: 0}
+  climbMoveClip: {fileID: 0}
+  climbUpClip: {fileID: 0}
+  climbVolume: 0.9
   FreeHangOffset: {x: 0, y: 0.02, z: -0.2}
   BracedHangOffset: {x: 0, y: 0.12, z: -0.15}
   originHandIKBracedOffset: {x: 0.08, y: 1.65, z: 1}
@@ -153434,7 +153442,7 @@ RectTransform:
   m_Father: {fileID: 354667243}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 19, y: 150}
   m_SizeDelta: {x: -18.09253, y: 246.78998}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -156577,6 +156585,7 @@ MonoBehaviour:
   pickupRange: 2
   pickupKey: 101
   pickupEffectPrefab: {fileID: 0}
+  itemCollectUI: {fileID: 0}
 --- !u!65 &494953730
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -173281,7 +173290,7 @@ Transform:
   m_GameObject: {fileID: 549559283}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.7198778, z: -0, w: 0.6941009}
-  m_LocalPosition: {x: 1.92, y: -0.29, z: 1.01}
+  m_LocalPosition: {x: 1.88, y: -0.29, z: 0}
   m_LocalScale: {x: 1.2475001, y: 1.2475, z: 1.2475001}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -225390,6 +225399,9 @@ MonoBehaviour:
   vaultActions: -1
   controller: {fileID: 0}
   animator: {fileID: 0}
+  audioSource: {fileID: 0}
+  vaultClip: {fileID: 0}
+  vaultVolume: 0.9
 --- !u!114 &718992352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -225570,6 +225582,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
+  audioSource: {fileID: 0}
+  climbGrabClip: {fileID: 0}
+  climbMoveClip: {fileID: 0}
+  climbUpClip: {fileID: 0}
+  climbVolume: 0.9
   FreeHangOffset: {x: 0, y: 0.02, z: -0.2}
   BracedHangOffset: {x: 0, y: 0.12, z: -0.15}
   originHandIKBracedOffset: {x: 0.08, y: 1.65, z: 1}
@@ -250152,6 +250169,10 @@ MonoBehaviour:
   cooldownDebugKey: 105
   unlockToggleDebugKey: 111
   skillManager: {fileID: 0}
+  lightWeaponIcon: {fileID: 0}
+  heavyWeaponIcon: {fileID: 0}
+  emptyWeaponIcon: {fileID: 0}
+  unequippedAlpha: 0.5
 --- !u!114 &792469440
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -254387,6 +254408,7 @@ MonoBehaviour:
   pickupRange: 2
   pickupKey: 101
   pickupEffectPrefab: {fileID: 0}
+  itemCollectUI: {fileID: 0}
 --- !u!65 &808013744
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -321421,6 +321443,85 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1006715501}
   m_CullTransparentMesh: 1
+--- !u!1 &1006968039
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1006968042}
+  - component: {fileID: 1006968041}
+  - component: {fileID: 1006968040}
+  m_Layer: 0
+  m_Name: EventSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1006968040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006968039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SendPointerHoverToParent: 1
+  m_MoveRepeatDelay: 0.5
+  m_MoveRepeatRate: 0.1
+  m_XRTrackingOrigin: {fileID: 0}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_DeselectOnBackgroundClick: 1
+  m_PointerBehavior: 0
+  m_CursorLockBehavior: 0
+  m_ScrollDeltaPerTick: 6
+--- !u!114 &1006968041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006968039}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_FirstSelected: {fileID: 0}
+  m_sendNavigationEvents: 1
+  m_DragThreshold: 10
+--- !u!4 &1006968042
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1006968039}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1007082636
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -383859,7 +383960,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
@@ -383882,16 +383983,10 @@ MonoBehaviour:
   shakeAmplitude: 0.05
   shakeFrequency: 6
   hopHeight: 0.08
-  flipDuration: 0.25
-  flipAngle: 100
-  hingeLocalOffset: {x: -0.25, y: 0, z: 0}
-  hingeLocalAxis: {x: 0, y: 0, z: -1}
-  flipLiftHeight: 0.08
-  pickupLiftHeight: 0.5
-  throwDirection: {x: 0.3, y: 1, z: -0.2}
-  throwForce: 25
-  throwTorque: 4
-  destroyDelay: 2
+  levitateDuration: 1
+  levitateHeight: 1.5
+  rotateSpeed: 360
+  flyAwaySpeed: 20
   questItem: {fileID: 11400000, guid: f62a7cb6c389bf8479db79cab43f50fa, type: 2}
   questItemAmount: 1
 --- !u!54 &1203744154
@@ -541493,6 +541588,7 @@ MonoBehaviour:
   pickupRange: 2
   pickupKey: 101
   pickupEffectPrefab: {fileID: 0}
+  itemCollectUI: {fileID: 0}
 --- !u!65 &1597840031
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -568530,8 +568626,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 369052597}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 21.28955, y: 12.945007}
   m_SizeDelta: {x: -18.09259, y: 246.78998}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -597925,7 +598021,7 @@ RectTransform:
   m_Father: {fileID: 681893709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -78, y: 40.6}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -602251,6 +602347,7 @@ MonoBehaviour:
   pickupRange: 2
   pickupKey: 101
   pickupEffectPrefab: {fileID: 0}
+  itemCollectUI: {fileID: 0}
 --- !u!65 &1805954869
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -608780,8 +608877,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1184605795}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -628898,6 +628995,10 @@ MonoBehaviour:
   cooldownDebugKey: 105
   unlockToggleDebugKey: 111
   skillManager: {fileID: 0}
+  lightWeaponIcon: {fileID: 0}
+  heavyWeaponIcon: {fileID: 0}
+  emptyWeaponIcon: {fileID: 0}
+  unequippedAlpha: 0.5
 --- !u!114 &1888874024
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -642614,6 +642715,7 @@ MonoBehaviour:
   pickupRange: 2
   pickupKey: 101
   pickupEffectPrefab: {fileID: 0}
+  itemCollectUI: {fileID: 0}
 --- !u!135 &1933530465
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -664097,6 +664199,9 @@ MonoBehaviour:
   vaultActions: -1
   controller: {fileID: 0}
   animator: {fileID: 0}
+  audioSource: {fileID: 0}
+  vaultClip: {fileID: 0}
+  vaultVolume: 0.9
 --- !u!114 &2013638834
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -664277,6 +664382,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
+  audioSource: {fileID: 0}
+  climbGrabClip: {fileID: 0}
+  climbMoveClip: {fileID: 0}
+  climbUpClip: {fileID: 0}
+  climbVolume: 0.9
   FreeHangOffset: {x: 0, y: 0.02, z: -0.2}
   BracedHangOffset: {x: 0, y: 0.12, z: -0.15}
   originHandIKBracedOffset: {x: 0.08, y: 1.65, z: 1}
@@ -701192,6 +701302,9 @@ MonoBehaviour:
   vaultActions: -1
   controller: {fileID: 0}
   animator: {fileID: 0}
+  audioSource: {fileID: 0}
+  vaultClip: {fileID: 0}
+  vaultVolume: 0.9
 --- !u!114 &2129328366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -701372,6 +701485,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
+  audioSource: {fileID: 0}
+  climbGrabClip: {fileID: 0}
+  climbMoveClip: {fileID: 0}
+  climbUpClip: {fileID: 0}
+  climbVolume: 0.9
   FreeHangOffset: {x: 0, y: 0.02, z: -0.2}
   BracedHangOffset: {x: 0, y: 0.12, z: -0.15}
   originHandIKBracedOffset: {x: 0.08, y: 1.65, z: 1}
@@ -705070,6 +705188,10 @@ PrefabInstance:
     - target: {fileID: 7968079825947889871, guid: 9f131e8d7dd05417aba53685dd3fc404, type: 3}
       propertyPath: m_Name
       value: GameManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 7968079825947889871, guid: 9f131e8d7dd05417aba53685dd3fc404, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -900909,8 +901031,8 @@ Transform:
   m_GameObject: {fileID: 4333734404495998902}
   serializedVersion: 2
   m_LocalRotation: {x: -0.52593875, y: 0.03191149, z: -0.8497566, w: 0.016849533}
-  m_LocalPosition: {x: -242.72763, y: -481.40674, z: 59.037758}
-  m_LocalScale: {x: 1.290898, y: 1.2908981, z: 1.2908981}
+  m_LocalPosition: {x: -242.88, y: -481.132, z: 58.919}
+  m_LocalScale: {x: 2.0029347, y: 2.002935, z: 2.002935}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 851374070}
@@ -1032331,6 +1032453,7 @@ SceneRoots:
   m_Roots:
   - {fileID: 1992891811}
   - {fileID: 1568324531}
+  - {fileID: 1006968042}
   - {fileID: 1058435005}
   - {fileID: 713446204}
   - {fileID: 919884343382195015}
