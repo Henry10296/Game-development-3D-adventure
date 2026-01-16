@@ -6028,6 +6028,9 @@ MonoBehaviour:
   vaultActions: -1
   controller: {fileID: 0}
   animator: {fileID: 0}
+  audioSource: {fileID: 0}
+  vaultClip: {fileID: 0}
+  vaultVolume: 0.9
 --- !u!114 &250107958
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6057,6 +6060,14 @@ MonoBehaviour:
   stepVelocity: 0.08
   normalCapsuleCollider: {fileID: 250107960}
   slidingCapsuleCollider: {fileID: 250107961}
+  audioSource: {fileID: 0}
+  jumpClip: {fileID: 0}
+  footstepClips: []
+  jumpVolume: 1
+  footstepVolume: 0.8
+  footstepIntervalWalk: 0.5
+  footstepIntervalRun: 0.35
+  footstepMoveThreshold: 0.1
 --- !u!114 &250107959
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6200,6 +6211,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   debug: 0
+  audioSource: {fileID: 0}
+  climbGrabClip: {fileID: 0}
+  climbMoveClip: {fileID: 0}
+  climbUpClip: {fileID: 0}
+  climbVolume: 0.9
   FreeHangOffset: {x: 0, y: 0.02, z: -0.2}
   BracedHangOffset: {x: 0, y: 0.12, z: -0.15}
   originHandIKBracedOffset: {x: 0.08, y: 1.65, z: 1}
@@ -17209,6 +17225,9 @@ MonoBehaviour:
   titleText: {fileID: 1277544091}
   descriptionText: {fileID: 231025785}
   progressText: {fileID: 557189689}
+  fadeOnCompleted: 1
+  fadeDelay: 3
+  fadeDuration: 0.5
 --- !u!114 &826019035
 MonoBehaviour:
   m_ObjectHideFlags: 0
