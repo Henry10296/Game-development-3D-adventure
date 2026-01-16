@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30a8e66f32d1ce44fb1bfeb9d97a650f, type: 3}
+  m_Name: 2Hidden_Stone_Transition
+  m_EditorClassIdentifier: 
+  configStateData:
+  - fromState: {fileID: 11400000, guid: 68194ddbf99294e00b3c57ec0cf92ccf, type: 2}
+    toState: {fileID: 11400000, guid: a7350f3a1bce542b79716966b7c218d6, type: 2}
+    conditions:
+    - {fileID: 11400000, guid: 1ad2d46b4a28e44ef8f7597ef382fb0c, type: 2}
+  - fromState: {fileID: 11400000, guid: a7350f3a1bce542b79716966b7c218d6, type: 2}
+    toState: {fileID: 11400000, guid: 8a5383f0046604b25b8c27c2ba6593ac, type: 2}
+    conditions:
+    - {fileID: 11400000, guid: 2b651ed8cb5f843e6b8c89fd690cc464, type: 2}

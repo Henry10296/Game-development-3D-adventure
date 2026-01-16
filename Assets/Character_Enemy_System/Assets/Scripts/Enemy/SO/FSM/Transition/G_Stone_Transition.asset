@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30a8e66f32d1ce44fb1bfeb9d97a650f, type: 3}
+  m_Name: G_Stone_Transition
+  m_EditorClassIdentifier: 
+  configStateData:
+  - fromState: {fileID: 11400000, guid: 18f080db48d8c4beab5d0fcb30e72e22, type: 2}
+    toState: {fileID: 11400000, guid: a6a903e343e9a436a93343ad8a287c7c, type: 2}
+    conditions:
+    - {fileID: 11400000, guid: 45a2a4e4880024dac906de4946de41ec, type: 2}
+  - fromState: {fileID: 11400000, guid: a6a903e343e9a436a93343ad8a287c7c, type: 2}
+    toState: {fileID: 11400000, guid: 6a2e56d5688234b0a88426e178bf6ad3, type: 2}
+    conditions:
+    - {fileID: 11400000, guid: 5e4a5e93f7d234d22b359bb800aeafbe, type: 2}

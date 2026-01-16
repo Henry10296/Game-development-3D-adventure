@@ -9,10 +9,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a4d9bcbbeca7a504c877e543ec85949f, type: 3}
-  m_Name: Stone_ToDeadCondition 1
+  m_Script: {fileID: 11500000, guid: 15b117e3a4d1b2343be0a1fae0a19a87, type: 3}
+  m_Name: B_Stone_skill
   m_EditorClassIdentifier: 
-  priority: 10
-  enemyCombatController: {fileID: 0}
-  enemyParameter: {fileID: 0}
-  transform: {fileID: 0}
+  abilityName: Stone_skill
+  abilityID: 9
+  abilityCD: 20
+  abilityUseDistance: 10
+  abilitiyIsAvailable: 0

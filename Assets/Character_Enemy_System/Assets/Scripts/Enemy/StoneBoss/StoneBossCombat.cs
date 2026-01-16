@@ -18,7 +18,7 @@ public class StoneBossCombat : StateActionSO
 
     [Header("Abilities")]
     [SerializeField] private bool enableAbilities = true;
-    [SerializeField] private CombatAbilityBase currentAbility;
+    [System.NonSerialized] private CombatAbilityBase currentAbility;
 
     private int verticalHash = Animator.StringToHash("Vertical");
     private int horizontalHash = Animator.StringToHash("Horizontal");
@@ -35,6 +35,7 @@ public class StoneBossCombat : StateActionSO
     public override void OnEnter(StateMachineSystem stateMachineSystem)
     {
         base.OnEnter(stateMachineSystem);
+        currentAbility = null;
         animator.Play("WakeUp");
         if (bossHealthAndEndurance != null)
         {

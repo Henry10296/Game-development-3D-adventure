@@ -311,15 +311,22 @@ public class EnemyCombatController : CombatControllerBase
     {
         if (abilityList.Count == 0)
             return;
+        availableAbilityList.Clear();
+        // Replace serialized assets with per-enemy instances to avoid shared runtime state.
+        List<CombatAbilityBase> runtimeAbilities = new List<CombatAbilityBase>(abilityList.Count);
         for (int i = 0; i < abilityList.Count; i++)
         {
+            // Clone the SO per-enemy to avoid sharing runtime references (Animator, etc.)
+            CombatAbilityBase abilityInstance = Instantiate(abilityList[i]);
             //初始化每个技能
-            abilityList[i].Init(animator, this, enemyMovementController, enemyParameter);
+            abilityInstance.Init(animator, this, enemyMovementController, enemyParameter);
             //将技能设为可用
-            abilityList[i].SetAbilityAvailable(true);
+            abilityInstance.SetAbilityAvailable(true);
             //将技能加入可用列表中，等待选择
-            availableAbilityList.Add(abilityList[i]);
+            availableAbilityList.Add(abilityInstance);
+            runtimeAbilities.Add(abilityInstance);
         }
+        abilityList = runtimeAbilities;
     }
 
     /// <summary>
