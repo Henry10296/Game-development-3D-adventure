@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3105a0b6bf3cb634b95f9af1eba75649, type: 3}
-  m_Name: New Consumable 1
+  m_Name: "\u706B\u71301"
   m_EditorClassIdentifier: 
   itemID: 
   itemName: 
