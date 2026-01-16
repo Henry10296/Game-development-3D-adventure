@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/VolumetricFogBundle/Builtin/VolumetricAndDynamicFog_Builtin.unitypackage.meta
+guid: 52e01a4fe0a1e6148ade5cefe5462411
+========
 guid: e749e67adc0ece844b9b4e353ddb9db1
+>>>>>>>> lucas:Assets/Scenes/Test/Hole.unity.meta
 DefaultImporter:
   externalObjects: {}
   userData: 

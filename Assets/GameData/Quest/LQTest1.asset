@@ -67,14 +67,14 @@ MonoBehaviour:
   - {fileID: -2584305356133024881}
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -295.05304, y: -209.7581}
+  position: {x: -253.90866, y: -80.948616}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
-  dialogueContent: I have a delegate
+  dialogueContent: "\u4ED6\u4E00\u76F4\u5728\u524D\u9762\u7684\u5E99\u5B87\u91CC\u4FEE\u70BC\uFF0C\u4F46\u662F\u524D\u4E00\u9635\u597D\u4F3C\u8D70\u706B\u5165\u9B54\uFF0C\u88AB\u56F0\u5728\u90A3\u94DC\u7F38\u4E0B"
   speakerAvatar: {fileID: 0}
-  speakerName: cube
-  acceptText: "\u63A5\u53D7\u4EFB\u52A1"
-  declineText: "\u62D2\u7EDD"
+  speakerName: "\u5C0F\u987D\u7AE5"
+  acceptText: "\u89E3\u6551\u5E08\u5085"
+  declineText: "\u793C\u8C8C\u62D2\u7EDD"
 --- !u!114 &-4242920101597403360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,18 +88,18 @@ MonoBehaviour:
   m_Name: QuestCompleteNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
   guid: 1d0640f7a5cd31845952f30e52909be6
-  position: {x: 205.748, y: -115.428604}
+  position: {x: 228.37732, y: -90.28571}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
-  completedDialogue: "\u592A\u68D2\u4E86\uFF01\u4F60\u5B8C\u6210\u4E86\u4EFB\u52A1\uFF01"
-  notCompletedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u5B8C\u6210\u4EFB\u52A1\u76EE\u6807"
+  completedDialogue: "\u54E6\u4E0D\uFF0C\u6211\u7684\u5E08\u5085\uFF01\u4ED6....\u4ED6...\u600E\u4E48\u70BC\u6210\u9B54\u4E86\uFF01\uFF1F"
+  notCompletedDialogue: "\u6380\u5F00\u94DC\u7F38\uFF0C\u4ED6\u5C31\u5728\u90A3\u4E0B\u9762!"
   speakerAvatar: {fileID: 0}
-  speakerName: cube
+  speakerName: "\u5C0F\u987D\u7AE5"
 --- !u!114 &-2584305356133024881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,13 +119,13 @@ MonoBehaviour:
   - {fileID: -4242920101597403360}
   description: 
   guid: 3c83fe6fd7ee84d46b45b39951b5922f
-  position: {x: -187.8884, y: 260.90485}
+  position: {x: -148.00005, y: 291.05148}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
-  inProgressDialogue: "\u7EE7\u7EED\u52AA\u529B\u5B8C\u6210\u4EFB\u52A1\u5427\uFF01"
-  completedDialogue: "\u4F60\u5B8C\u6210\u4E86\uFF01"
+  inProgressDialogue: "\u8BF7\u4E00\u5B9A\u5E2E\u6211\u6551\u51FA\u4ED6\uFF01"
+  completedDialogue: "\u54E6\u4E0D\uFF0C\u6211\u7684\u5E08\u5085\uFF01\u4ED6....\u4ED6...\u600E\u4E48\u70BC\u6210\u9B54\u4E86\uFF01\uFF1F\u8FD9\u9644\u8FD1\u7684\u9B54\u6C14\u592A\u91CD\u4E86..."
   notStartedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u63A5\u53D7\u8FD9\u4E2A\u4EFB\u52A1"
   speakerAvatar: {fileID: 0}
-  speakerName: cube
+  speakerName: "\u5C0F\u987D\u7AE5"
 --- !u!114 &-840267386586293830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,11 +145,11 @@ MonoBehaviour:
   - {fileID: -5444078769603293514}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -337.25494, y: -511.52414}
+  position: {x: -337.71436, y: -394.85715}
   childNode: {fileID: -5444078769603293514}
-  dialogueContent: hello
+  dialogueContent: "\u5C11\u4FA0\uFF0C\u5FEB\u6551\u6551\u6211\u7684\u5E08\u5085\uFF01"
   speakerAvatar: {fileID: 0}
-  speakerName: cube
+  speakerName: "\u5C0F\u987D\u7AE5"
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:
