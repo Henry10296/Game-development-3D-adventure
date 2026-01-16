@@ -52,6 +52,11 @@ namespace Climbing
         [HideInInspector] public ThirdPersonController controller;
         [HideInInspector] public Animator animator;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip vaultClip;
+        [SerializeField, Range(0f, 1f)] private float vaultVolume = 0.9f;
+
         private List<VaultAction> actions = new List<VaultAction>();
         private VaultAction curAction;
 
@@ -59,6 +64,15 @@ namespace Climbing
         {
             controller = GetComponent<ThirdPersonController>();
             animator = GetComponent<Animator>();
+            if (audioSource == null)
+            {
+                audioSource = GetComponent<AudioSource>();
+                if (audioSource == null)
+                {
+                    audioSource = gameObject.AddComponent<AudioSource>();
+                    audioSource.playOnAwake = false;
+                }
+            }
 
             //Loads all Valt Actions Values
             if(vaultActions.HasFlag(VaultActions.Vault_Obstacle))
@@ -108,7 +122,11 @@ namespace Climbing
                 if (item.CheckAction())
                 {
                     curAction = item;
-                    controller.isVaulting = true;
+                    if (!controller.isVaulting)
+                    {
+                        controller.isVaulting = true;
+                        PlayVaultSound();
+                    }
                     break;
                 }
             }
@@ -153,6 +171,13 @@ namespace Climbing
         {
             if (action != null)
                 actions.Add(action);
+        }
+
+        private void PlayVaultSound()
+        {
+            if (audioSource == null || vaultClip == null)
+                return;
+            audioSource.PlayOneShot(vaultClip, vaultVolume);
         }
     }
 
