@@ -67,8 +67,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: Yin Qi
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
-  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

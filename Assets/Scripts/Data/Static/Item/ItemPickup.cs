@@ -12,6 +12,9 @@
         
         [Header("视觉效果")]
         [SerializeField] private GameObject pickupEffectPrefab;
+
+        [Header("UI")]
+        [SerializeField] private ItemCollectUIController itemCollectUI;
         
         private Transform player;
         private bool canPickup = false;
@@ -113,6 +116,15 @@
                 
                 // 更新任务进度
                 QuestManager.Instance?.OnItemCollected(item, quantity);
+
+                // UI collect prompt
+                var ui = GetItemCollectUI();
+                if (ui != null)
+                {
+                    string itemId = string.IsNullOrEmpty(item.itemID) ? item.itemName : item.itemID;
+                    string displayName = string.IsNullOrEmpty(item.itemName) ? item.name : item.itemName;
+                    ui.OnItemCollected(itemId, item.icon, displayName, quantity);
+                }
                 
                 // 播放特效
                 if (pickupEffectPrefab != null)
@@ -132,6 +144,15 @@
         /// <summary>
         /// 运行时设置物品（用于丢弃物品）
         /// </summary>
+        private ItemCollectUIController GetItemCollectUI()
+        {
+            if (itemCollectUI != null)
+                return itemCollectUI;
+
+            itemCollectUI = FindObjectOfType<ItemCollectUIController>();
+            return itemCollectUI;
+        }
+
         public void SetItem(Item newItem, int newQuantity = 1)
         {
             item = newItem;

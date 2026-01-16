@@ -68,6 +68,10 @@ PrefabInstance:
       propertyPath: m_LODs.Array.data[6].renderers.Array.size
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1030982381, guid: abc00000000016387676497071094638, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
