@@ -255279,7 +255279,7 @@ MonoBehaviour:
   pickupKey: 101
   pickupEffectPrefab: {fileID: 0}
   pickupAudioSource: {fileID: 808013749}
-  itemCollectUI: {fileID: 0}
+  itemCollectUI: {fileID: 913667469}
 --- !u!65 &808013744
 BoxCollider:
   m_ObjectHideFlags: 0
