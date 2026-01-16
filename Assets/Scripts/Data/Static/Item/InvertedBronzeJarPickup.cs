@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class InvertedBronzeJarPickup : MonoBehaviour
@@ -12,17 +12,18 @@ public class InvertedBronzeJarPickup : MonoBehaviour
     [SerializeField] private float shakeFrequency = 8f;
     [SerializeField] private float hopHeight = 0.12f;
 
-    [Header("Flip + Throw")]
-    [SerializeField] private float flipDuration = 0.25f;
-    [SerializeField] private float flipAngle = 110f;
-    [SerializeField] private Vector3 hingeLocalOffset = new Vector3(0.25f, 0f, 0f);
-    [SerializeField] private Vector3 hingeLocalAxis = new Vector3(0f, 0f, 1f);
-    [SerializeField] private float flipLiftHeight = 0.12f;
-    [SerializeField] private float pickupLiftHeight = 0.06f;
-    [SerializeField] private Vector3 throwDirection = new Vector3(0.35f, 1f, 0.2f);
-    [SerializeField] private float throwForce = 6f;
-    [SerializeField] private float throwTorque = 4f;
-    [SerializeField] private float destroyDelay = 1.5f;
+    [Header("New Animation Settings")]
+    [Tooltip("������ת����ʱ��")]
+    [SerializeField] private float levitateDuration = 1.0f;
+    [Tooltip("����ʱ�����ĸ߶�")]
+    [SerializeField] private float levitateHeight = 1.5f;
+    [Tooltip("����ʱ����ת�ٶ�")]
+    [SerializeField] private float rotateSpeed = 360f;
+    [Tooltip("�����ߵ��ٶ�")]
+    [SerializeField] private float flyAwaySpeed = 20f;
+
+    [Header("Audio (Optional)")]
+    [SerializeField] private AudioSource pickupAudioSource;
 
     [Header("Quest Item (Optional)")]
     [SerializeField] private Item questItem;
@@ -41,11 +42,11 @@ public class InvertedBronzeJarPickup : MonoBehaviour
         startPosition = transform.position;
         startRotation = transform.rotation;
         cachedRigidbody = GetComponent<Rigidbody>();
-
     }
 
     private void Update()
     {
+        // ������ڼ���ֹͣ Update ��Ķ����߼�������Э�̿���
         if (isPickingUp)
         {
             return;
@@ -53,15 +54,10 @@ public class InvertedBronzeJarPickup : MonoBehaviour
 
         UpdateIdleShake();
 
-        if (player == null)
-        {
-            return;
-        }
+        if (player == null) return;
 
         float distance = Vector3.Distance(transform.position, player.position);
-        bool canPickup = distance <= pickupRange;
-
-        if (canPickup && Input.GetKeyDown(pickupKey))
+        if (distance <= pickupRange && Input.GetKeyDown(pickupKey))
         {
             StartCoroutine(PickupSequence());
         }
@@ -82,62 +78,59 @@ public class InvertedBronzeJarPickup : MonoBehaviour
     private IEnumerator PickupSequence()
     {
         isPickingUp = true;
-        Vector3 pickupPosition = transform.position + Vector3.up * pickupLiftHeight;
-        Quaternion pickupRotation = transform.rotation;
 
+        // 1. �ر���ײ���������ֹ����ʱ��ײ
         Collider col = GetComponent<Collider>();
-        if (col != null)
+        if (col != null) col.enabled = false;
+
+        if (cachedRigidbody != null)
         {
-            col.enabled = false;
+            cachedRigidbody.isKinematic = true; // ��Ϊ����ѧ����ȫ�ɴ������λ��
+            cachedRigidbody.useGravity = false;
+        }
+
+        // 2. ���������߼� (���Ա���)
+        if (pickupAudioSource != null)
+        {
+            pickupAudioSource.Play();
         }
 
         NotifyQuestItemCollected();
 
-        yield return StartCoroutine(FlipOpen(pickupPosition, pickupRotation));
-        ThrowAway();
+        // 3. �׶�һ������ + ��ת (���� 1 ��)
+        float timer = 0f;
+        Vector3 initialPos = transform.position;
+        Quaternion initialRot = transform.rotation;
 
-        yield return new WaitForSeconds(destroyDelay);
-        Destroy(gameObject);
-    }
-
-    private IEnumerator FlipOpen(Vector3 basePosition, Quaternion baseRotation)
-    {
-        float elapsed = 0f;
-
-        while (elapsed < flipDuration)
+        while (timer < levitateDuration)
         {
-            float t = Mathf.Clamp01(elapsed / flipDuration);
-            float eased = Mathf.SmoothStep(0f, 1f, t);
-            float targetAngle = Mathf.Lerp(0f, flipAngle, eased);
+            timer += Time.deltaTime;
+            float progress = timer / levitateDuration;
 
-            transform.position = basePosition;
-            transform.rotation = baseRotation;
+            // ƽ������
+            float currentY = Mathf.Lerp(0, levitateHeight, Mathf.SmoothStep(0, 1, progress));
+            transform.position = initialPos + Vector3.up * currentY;
 
-            Vector3 pivot = transform.TransformPoint(hingeLocalOffset);
-            Vector3 axis = transform.TransformDirection(hingeLocalAxis.normalized);
-            transform.RotateAround(pivot, axis, targetAngle);
+            // ������ת
+            transform.Rotate(Vector3.up, rotateSpeed * Time.deltaTime, Space.World);
 
-            float lift = Mathf.Sin(eased * Mathf.PI) * flipLiftHeight;
-            transform.position += Vector3.up * lift;
-
-            elapsed += Time.deltaTime;
             yield return null;
         }
-    }
 
-    private void ThrowAway()
-    {
-        if (cachedRigidbody != null)
+        // 4. �׶ζ���ֱ���� Y �����������
+        float flyTimer = 0f;
+        while (flyTimer < 1.0f) // �ɸ�1�����Ҿ����٣���֤�ɳ���Ұ
         {
-            cachedRigidbody.isKinematic = false;
-            cachedRigidbody.useGravity = true;
-            cachedRigidbody.AddForce(throwDirection.normalized * throwForce, ForceMode.Impulse);
-            cachedRigidbody.AddTorque(Random.onUnitSphere * throwTorque, ForceMode.Impulse);
-            return;
+            flyTimer += Time.deltaTime;
+            // ����� Y ��λ��
+            transform.position += Vector3.up * flyAwaySpeed * Time.deltaTime;
+            // ����������ת
+            transform.Rotate(Vector3.up, rotateSpeed * Time.deltaTime, Space.World);
+            yield return null;
         }
 
-        Vector3 throwDir = throwDirection.normalized;
-        transform.position += throwDir * 0.5f + Vector3.up * 0.2f;
+        // 5. ����
+        Destroy(gameObject);
     }
 
     private void NotifyQuestItemCollected()

@@ -12,6 +12,9 @@
         
         [Header("视觉效果")]
         [SerializeField] private GameObject pickupEffectPrefab;
+        
+        [Header("音效")]
+        [SerializeField] private AudioSource pickupAudioSource;
 
         [Header("UI")]
         [SerializeField] private ItemCollectUIController itemCollectUI;
@@ -26,6 +29,12 @@
         private void Start()
         {
             player = GameObject.FindGameObjectWithTag("Player")?.transform;
+
+            if (pickupAudioSource != null)
+            {
+                pickupAudioSource.playOnAwake = false;
+                pickupAudioSource.Stop();
+            }
             
             // 如果没有设置物品，尝试从子物体的SpriteRenderer获取
             if (item != null && item.icon != null)
@@ -130,6 +139,11 @@
                 if (pickupEffectPrefab != null)
                 {
                     Instantiate(pickupEffectPrefab, transform.position, Quaternion.identity);
+                }
+
+                if (pickupAudioSource != null)
+                {
+                    pickupAudioSource.Play();
                 }
                 
                 Destroy(gameObject);
