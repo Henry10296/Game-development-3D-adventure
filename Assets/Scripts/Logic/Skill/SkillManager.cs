@@ -6,63 +6,73 @@ public class SkillManager : MonoBehaviour
     [SerializeField] private MonoBehaviour skillOwner;
 
     public PlayerManager PlayerManager;
-    
+
     public static SkillManager Instance;
-    
-    // 角色
-    public List<SkillData> skillDataList;        // Inspector 拖入的技能数据列表
+
+    public List<SkillData> skillDataList;
     public event System.Action SkillListChanged;
     public event System.Action<SkillData> CurrentSkillChanged;
 
-    private List<ISkill> skillInstances = new List<ISkill>();
+    private readonly List<ISkill> skillInstances = new();
     private Animator _animator;
     private int _currentSkillIndex;
 
     void Awake()
     {
         Instance = this;
-            
     }
+
     void Start()
     {
         PlayerManager = GetComponent<PlayerManager>();
+        InitializeSkills();
+    }
+
+    void Update()
+    {
+        for (int i = 0; i < skillInstances.Count; i++)
+            skillInstances[i]?.UpdateCooldown(Time.deltaTime);
+    }
+
+    private void InitializeSkills()
+    {
         if (skillOwner == null)
             skillOwner = this;
         if (skillDataList == null)
             skillDataList = new List<SkillData>();
+
         skillInstances.Clear();
         for (int i = 0; i < skillDataList.Count; i++)
         {
             SkillData data = skillDataList[i];
-
-            // 仍然创建技能实例，供其他系统使用
             ISkill skill = CreateSkillFromData(data);
             if (skill != null)
                 skillInstances.Add(skill);
         }
-    
+
         _animator = GetComponent<Animator>();
-        if (skillDataList != null && skillDataList.Count > 0)
+        if (skillDataList.Count > 0)
             SetCurrentSkillIndex(0);
         SkillListChanged?.Invoke();
-    } 
-
-    void Update()
-    {
-       
-        for (int i = 0; i < skillInstances.Count; i++)
-            skillInstances[i]?.UpdateCooldown(Time.deltaTime);
     }
+
+    public void RestoreSkills(List<SkillData> list, int currentIndex)
+    {
+        if (PlayerManager == null)
+            PlayerManager = GetComponent<PlayerManager>();
+        skillDataList = list ?? new List<SkillData>();
+        InitializeSkills();
+        SetCurrentSkillIndex(currentIndex);
+    }
+
     private ISkill CreateSkillFromData(SkillData data)
     {
         switch (data.skillName)
         {
             case SkillName.Try:
                 return new Try(data, skillOwner, PlayerManager.RuntimeStat);
-                break;
-           
             default:
-                Debug.LogWarning($"未知技能类型: {data.skillType}");
+                Debug.LogWarning($"Unknown skill type: {data.skillType}");
                 return null;
         }
     }
@@ -73,7 +83,6 @@ public class SkillManager : MonoBehaviour
 
     public List<SkillData> SkillDataList => skillDataList;
 
-    // 获取当前技能槽所有 SkillData
     public List<SkillData> GetSkillDataList()
     {
         return skillDataList != null ? new List<SkillData>(skillDataList) : new List<SkillData>();
@@ -122,6 +131,19 @@ public class SkillManager : MonoBehaviour
                 return true;
         }
         return false;
+    }
+
+    public SkillData GetSkillDataById(string skillId)
+    {
+        if (string.IsNullOrWhiteSpace(skillId) || skillDataList == null)
+            return null;
+        for (int i = 0; i < skillDataList.Count; i++)
+        {
+            SkillData data = skillDataList[i];
+            if (IsSkillIdMatch(data, skillId))
+                return data;
+        }
+        return null;
     }
 
     public bool RegisterSkill(SkillData data)

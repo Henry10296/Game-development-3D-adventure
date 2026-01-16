@@ -8,7 +8,11 @@ public class PlayerManager : MonoBehaviour
     public static PlayerManager Instance { get; private set; }
     public event Action<float, float, float> OnHealthChanged;
     private static PlayerRuntimeStat _cachedRuntimeStat;
-    
+    private bool _isDead;
+    public void NotifyHealthChanged(float current, float max, float percent)
+    {
+        OnHealthChanged?.Invoke(current, max, percent);
+    }
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -25,9 +29,9 @@ public class PlayerManager : MonoBehaviour
         }
     }
 
-    private void Start()
+    private void Update()
     {
-        
+
     }
 
     public void LevelUp()
@@ -67,13 +71,22 @@ public class PlayerManager : MonoBehaviour
 
     public void Damage(float damage)
     {
+        if (_isDead)
+            return;
+
         float before = _runtimeStat.currentHealth;
         _runtimeStat.currentHealth -= damage;
         if (_runtimeStat.currentHealth < 0f)
         {
             _runtimeStat.currentHealth = 0f;
         }
+        if (_runtimeStat.currentHealth <= 0f)
+        {
+            _isDead = true;
+            GetComponent<PlayerDeadHandler>()?.HandleDeath();
+        }
         OnHealthChanged?.Invoke(_runtimeStat.currentHealth, _runtimeStat.maxHealth, _runtimeStat.currentHealth - before);
+       
     }
 
     public void Heal(float amount)
@@ -88,6 +101,7 @@ public class PlayerManager : MonoBehaviour
         }
     }
     public PlayerRuntimeStat RuntimeStat => _runtimeStat;
+    public void SetDead(bool value) => _isDead = value;
 
     private void OnDestroy()
     {

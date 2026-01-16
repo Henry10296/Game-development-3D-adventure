@@ -305,7 +305,16 @@ public class WeaponUIController : MonoBehaviour
             SkillSlotButton slot = skillButtons[i];
             if (slot == null)
                 continue;
-            bool unlocked = skillManager.HasSkill(slot.skillId);
+            SkillData data = skillManager.GetSkillDataById(slot.skillId);
+            bool unlocked = data != null;
+            if (unlocked)
+            {
+                if (data.skillIcon != null)
+                    slot.icon = data.skillIcon;
+                slot.baseCooldownSeconds = data.cooldown;
+                if (string.IsNullOrWhiteSpace(slot.displayName))
+                    slot.displayName = data.skillName.ToString();
+            }
             slot.SetUnlocked(unlocked);
         }
     }
@@ -351,5 +360,4 @@ public class WeaponUIController : MonoBehaviour
         icon.color = c;
     }
 }
-
 
