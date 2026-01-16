@@ -124,6 +124,19 @@ public class SkillManager : MonoBehaviour
         return false;
     }
 
+    public SkillData GetSkillDataById(string skillId)
+    {
+        if (string.IsNullOrWhiteSpace(skillId) || skillDataList == null)
+            return null;
+        for (int i = 0; i < skillDataList.Count; i++)
+        {
+            SkillData data = skillDataList[i];
+            if (IsSkillIdMatch(data, skillId))
+                return data;
+        }
+        return null;
+    }
+
     public bool RegisterSkill(SkillData data)
     {
         if (data == null)
