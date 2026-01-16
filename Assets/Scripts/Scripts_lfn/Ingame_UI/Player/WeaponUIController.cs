@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class WeaponUIController : MonoBehaviour
@@ -41,9 +41,18 @@ public class WeaponUIController : MonoBehaviour
     [Header("Skill Manager")]
     [SerializeField] private SkillManager skillManager;
 
+    [Header("Weapon Icons")]
+    public Image lightWeaponIcon;
+    public Image heavyWeaponIcon;
+    public Image emptyWeaponIcon;
+    [Range(0f, 1f)] public float unequippedAlpha = 0.5f;
+
     private bool _isPanelVisible = true;
     private SkillSlotButton _currentSkill;
     private bool _skillManagerBound;
+    private bool _hasLightWeapon;
+    private bool _hasHeavyWeapon;
+    private E_WeaponType _equippedWeapon = E_WeaponType.Empty;
 
     private void Awake()
     {
@@ -71,6 +80,7 @@ public class WeaponUIController : MonoBehaviour
         }
 
         RefreshMainSlotCooldownUI(); // 初始化主槽位遮罩
+        RefreshWeaponIcons();
     }
 
     private void OnEnable()
@@ -299,4 +309,47 @@ public class WeaponUIController : MonoBehaviour
             slot.SetUnlocked(unlocked);
         }
     }
+
+    public void SetWeaponOwned(E_WeaponType weaponType, bool owned)
+    {
+        if (weaponType == E_WeaponType.Katana)
+            _hasLightWeapon = owned;
+        else if (weaponType == E_WeaponType.GreatSword)
+            _hasHeavyWeapon = owned;
+
+        RefreshWeaponIcons();
+    }
+
+    public void SetEquippedWeapon(E_WeaponType weaponType)
+    {
+        _equippedWeapon = weaponType;
+        RefreshWeaponIcons();
+    }
+
+    private void RefreshWeaponIcons()
+    {
+        bool isEmpty = _equippedWeapon == E_WeaponType.Empty;
+
+        bool showLight = !isEmpty && _equippedWeapon == E_WeaponType.Katana && _hasLightWeapon;
+        bool showHeavy = !isEmpty && _equippedWeapon == E_WeaponType.GreatSword && _hasHeavyWeapon;
+
+        SetWeaponIconState(lightWeaponIcon, showLight, true);
+        SetWeaponIconState(heavyWeaponIcon, showHeavy, true);
+
+        if (emptyWeaponIcon != null)
+            emptyWeaponIcon.gameObject.SetActive(isEmpty);
+    }
+
+    private void SetWeaponIconState(Image icon, bool owned, bool equipped)
+    {
+        if (icon == null)
+            return;
+
+        icon.gameObject.SetActive(owned);
+        Color c = icon.color;
+        c.a = owned ? (equipped ? 1f : Mathf.Clamp01(unequippedAlpha)) : 0f;
+        icon.color = c;
+    }
 }
+
+

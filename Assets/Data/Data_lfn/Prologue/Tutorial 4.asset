@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tutorial 4
   m_EditorClassIdentifier: 
   title: 'Tutorial 4: Flexible Vision'
-  content: "\rThe Q key can activate the flexible vision function. Flexible vision
+  content: "\rThe V key can activate the flexible vision function. Flexible vision
     can be used to see through the herbs existing in the scene and also to discover
     hidden paths."
   videoClip: {fileID: 32900000, guid: 5027a1e641a6c7c41915b29911c98f0a, type: 3}

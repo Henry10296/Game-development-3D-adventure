@@ -75,6 +75,18 @@ public class PlayerManager : MonoBehaviour
         }
         OnHealthChanged?.Invoke(_runtimeStat.currentHealth, _runtimeStat.maxHealth, _runtimeStat.currentHealth - before);
     }
+
+    public void Heal(float amount)
+    {
+        if (amount <= 0f)
+            return;
+        float before = _runtimeStat.currentHealth;
+        _runtimeStat.currentHealth = Mathf.Min(_runtimeStat.currentHealth + amount, _runtimeStat.maxHealth);
+        if (!Mathf.Approximately(_runtimeStat.currentHealth, before))
+        {
+            OnHealthChanged?.Invoke(_runtimeStat.currentHealth, _runtimeStat.maxHealth, _runtimeStat.currentHealth - before);
+        }
+    }
     public PlayerRuntimeStat RuntimeStat => _runtimeStat;
 
     private void OnDestroy()

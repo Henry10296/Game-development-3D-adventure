@@ -58,6 +58,13 @@ namespace Climbing
         private Point targetPoint = null;
         private Point currentPoint = null;
 
+        [Header("Audio")]
+        [SerializeField] private AudioSource audioSource;
+        [SerializeField] private AudioClip climbGrabClip;
+        [SerializeField] private AudioClip climbMoveClip;
+        [SerializeField] private AudioClip climbUpClip;
+        [SerializeField, Range(0f, 1f)] private float climbVolume = 0.9f;
+
         private Vector3 target = Vector3.zero;
         private Quaternion targetRot = Quaternion.identity;
         private Vector3 curOriginGrabOffset = Vector3.zero;
@@ -115,6 +122,16 @@ namespace Climbing
                 else
                 {
                     Debug.LogError("In the Player check that the ClimbController script has the GameObjects of the Hands and Feet assigned");
+                }
+            }
+
+            if (audioSource == null)
+            {
+                audioSource = GetComponent<AudioSource>();
+                if (audioSource == null)
+                {
+                    audioSource = gameObject.AddComponent<AudioSource>();
+                    audioSource.playOnAwake = false;
                 }
             }
         }
@@ -191,6 +208,7 @@ namespace Climbing
                             curClimbState = ClimbState.FHanging;
 
                         characterController.characterAnimation.HangLedge(curClimbState);
+                        PlayClimbSound(climbGrabClip);
                         startTime = 0.0f;
                         endTime = 0.2f;
                         active = true;
@@ -452,6 +470,7 @@ namespace Climbing
                 targetRot = transform.rotation;
                 toLedge = true;
                 onLedge = false;
+                PlayClimbSound(climbUpClip);
                 ret = true;
                 //characterController.cameraController.newOffset(false);
             }
@@ -503,6 +522,7 @@ namespace Climbing
                     onLedge = false;
                     toLedge = true;
                     jumping = true;
+                    PlayClimbSound(climbMoveClip);
 
                     direction = toPoint.direction;
 
@@ -790,6 +810,13 @@ namespace Climbing
             //characterController.cameraController.newOffset(true);
 
             return targetPos;
+        }
+
+        private void PlayClimbSound(AudioClip clip)
+        {
+            if (audioSource == null || clip == null)
+                return;
+            audioSource.PlayOneShot(clip, climbVolume);
         }
     }
 }
