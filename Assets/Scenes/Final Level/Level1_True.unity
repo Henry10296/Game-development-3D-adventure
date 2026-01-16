@@ -40833,7 +40833,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &124197570
 Transform:
   m_ObjectHideFlags: 0
@@ -151961,8 +151961,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 048905f3f1f9a4f4db42d86178cffba5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerCamera: {fileID: 1256290807}
-  viewPoint: {fileID: 1956878076}
+  playerCamera: {fileID: 1651632368}
+  viewPoint: {fileID: 1373095094}
   portalViewCamera: {fileID: 1462073292}
   portalViewResolution: -1
   portalRoot1: {fileID: 475167755}
@@ -153442,7 +153442,7 @@ RectTransform:
   m_Father: {fileID: 354667243}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 19, y: 150}
   m_SizeDelta: {x: -18.09253, y: 246.78998}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -568626,8 +568626,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 369052597}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 21.28955, y: 12.945007}
   m_SizeDelta: {x: -18.09259, y: 246.78998}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -598021,7 +598021,7 @@ RectTransform:
   m_Father: {fileID: 681893709}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: -78, y: 40.6}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -608877,8 +608877,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1184605795}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -661906,8 +661906,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 048905f3f1f9a4f4db42d86178cffba5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerCamera: {fileID: 1256290807}
-  viewPoint: {fileID: 1956878076}
+  playerCamera: {fileID: 1651632368}
+  viewPoint: {fileID: 1373095094}
   portalViewCamera: {fileID: 18881369}
   portalViewResolution: -1
   portalRoot1: {fileID: 2006504687}
@@ -702298,7 +702298,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 201522973d9f49c4386543af42f3ef77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  fxVolume: {fileID: 0}
+  fxVolume: {fileID: 8271061583412134730}
   dodgeBlurAmount: 1
   blurDecaySpeed: 3
   playerTrail: {fileID: 2129328360}
@@ -721667,8 +721667,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 048905f3f1f9a4f4db42d86178cffba5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerCamera: {fileID: 0}
-  viewPoint: {fileID: 0}
+  playerCamera: {fileID: 1651632368}
+  viewPoint: {fileID: 1373095094}
   portalViewCamera: {fileID: 20523582811003427}
   portalViewResolution: -1
   portalRoot1: {fileID: 4488723048070005}
@@ -721841,8 +721841,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 048905f3f1f9a4f4db42d86178cffba5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerCamera: {fileID: 0}
-  viewPoint: {fileID: 0}
+  playerCamera: {fileID: 1651632368}
+  viewPoint: {fileID: 1373095094}
   portalViewCamera: {fileID: 20887312681080357}
   portalViewResolution: -1
   portalRoot1: {fileID: 4575839696827743}

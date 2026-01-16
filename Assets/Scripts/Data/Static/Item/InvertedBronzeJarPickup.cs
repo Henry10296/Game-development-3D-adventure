@@ -1,4 +1,4 @@
-using System.Collections;
+ï»¿using System.Collections;
 using UnityEngine;
 
 public class InvertedBronzeJarPickup : MonoBehaviour
@@ -13,14 +13,17 @@ public class InvertedBronzeJarPickup : MonoBehaviour
     [SerializeField] private float hopHeight = 0.12f;
 
     [Header("New Animation Settings")]
-    [Tooltip("Ðü¸¡Ðý×ª³ÖÐøÊ±¼ä")]
+    [Tooltip("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×ªï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½")]
     [SerializeField] private float levitateDuration = 1.0f;
-    [Tooltip("Ðü¸¡Ê±ÉÏÉýµÄ¸ß¶È")]
+    [Tooltip("ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ä¸ß¶ï¿½")]
     [SerializeField] private float levitateHeight = 1.5f;
-    [Tooltip("Ðü¸¡Ê±µÄÐý×ªËÙ¶È")]
+    [Tooltip("ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½×ªï¿½Ù¶ï¿½")]
     [SerializeField] private float rotateSpeed = 360f;
-    [Tooltip("×îºó·É×ßµÄËÙ¶È")]
+    [Tooltip("ï¿½ï¿½ï¿½ï¿½ï¿½ßµï¿½ï¿½Ù¶ï¿½")]
     [SerializeField] private float flyAwaySpeed = 20f;
+
+    [Header("Audio (Optional)")]
+    [SerializeField] private AudioSource pickupAudioSource;
 
     [Header("Quest Item (Optional)")]
     [SerializeField] private Item questItem;
@@ -43,7 +46,7 @@ public class InvertedBronzeJarPickup : MonoBehaviour
 
     private void Update()
     {
-        // Èç¹ûÕýÔÚ¼ñÆð£¬Í£Ö¹ Update ÀïµÄ¶¶¶¯Âß¼­£¬½»ÓÉÐ­³Ì¿ØÖÆ
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ú¼ï¿½ï¿½ï¿½Í£Ö¹ Update ï¿½ï¿½Ä¶ï¿½ï¿½ï¿½ï¿½ß¼ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ð­ï¿½Ì¿ï¿½ï¿½ï¿½
         if (isPickingUp)
         {
             return;
@@ -76,20 +79,25 @@ public class InvertedBronzeJarPickup : MonoBehaviour
     {
         isPickingUp = true;
 
-        // 1. ¹Ø±ÕÅö×²ºÍÎïÀí£¬·ÀÖ¹·ÉÉýÊ±ÂÒ×²
+        // 1. ï¿½Ø±ï¿½ï¿½ï¿½×²ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½Ê±ï¿½ï¿½×²
         Collider col = GetComponent<Collider>();
         if (col != null) col.enabled = false;
 
         if (cachedRigidbody != null)
         {
-            cachedRigidbody.isKinematic = true; // ÉèÎª¶¯Á¦Ñ§£¬ÍêÈ«ÓÉ´úÂë¿ØÖÆÎ»ÒÆ
+            cachedRigidbody.isKinematic = true; // ï¿½ï¿½Îªï¿½ï¿½ï¿½ï¿½Ñ§ï¿½ï¿½ï¿½ï¿½È«ï¿½É´ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½
             cachedRigidbody.useGravity = false;
         }
 
-        // 2. ´¥·¢ÈÎÎñÂß¼­ (¾ø¶Ô±£Áô)
+        // 2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ß¼ï¿½ (ï¿½ï¿½ï¿½Ô±ï¿½ï¿½ï¿½)
+        if (pickupAudioSource != null)
+        {
+            pickupAudioSource.Play();
+        }
+
         NotifyQuestItemCollected();
 
-        // 3. ½×¶ÎÒ»£ºÐü¸¡ + Ðý×ª (³ÖÐø 1 Ãë)
+        // 3. ï¿½×¶ï¿½Ò»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ + ï¿½ï¿½×ª (ï¿½ï¿½ï¿½ï¿½ 1 ï¿½ï¿½)
         float timer = 0f;
         Vector3 initialPos = transform.position;
         Quaternion initialRot = transform.rotation;
@@ -99,29 +107,29 @@ public class InvertedBronzeJarPickup : MonoBehaviour
             timer += Time.deltaTime;
             float progress = timer / levitateDuration;
 
-            // Æ½»¬ÉÏÉý
+            // Æ½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
             float currentY = Mathf.Lerp(0, levitateHeight, Mathf.SmoothStep(0, 1, progress));
             transform.position = initialPos + Vector3.up * currentY;
 
-            // ×ÔÉíÐý×ª
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×ª
             transform.Rotate(Vector3.up, rotateSpeed * Time.deltaTime, Space.World);
 
             yield return null;
         }
 
-        // 4. ½×¶Î¶þ£ºÖ±½ÓÏò Y ÖáÕý·½Ïò·É×ß
+        // 4. ï¿½×¶Î¶ï¿½ï¿½ï¿½Ö±ï¿½ï¿½ï¿½ï¿½ Y ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
         float flyTimer = 0f;
-        while (flyTimer < 1.0f) // ·É¸ö1Ãë×óÓÒ¾ÍÏú»Ù£¬±£Ö¤·É³öÊÓÒ°
+        while (flyTimer < 1.0f) // ï¿½É¸ï¿½1ï¿½ï¿½ï¿½ï¿½ï¿½Ò¾ï¿½ï¿½ï¿½ï¿½Ù£ï¿½ï¿½ï¿½Ö¤ï¿½É³ï¿½ï¿½ï¿½Ò°
         {
             flyTimer += Time.deltaTime;
-            // ´¿´âµÄ Y ÖáÎ»ÒÆ
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ Y ï¿½ï¿½Î»ï¿½ï¿½
             transform.position += Vector3.up * flyAwaySpeed * Time.deltaTime;
-            // ¼ÌÐø±£³ÖÐý×ª
+            // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½×ª
             transform.Rotate(Vector3.up, rotateSpeed * Time.deltaTime, Space.World);
             yield return null;
         }
 
-        // 5. Ïú»Ù
+        // 5. ï¿½ï¿½ï¿½ï¿½
         Destroy(gameObject);
     }
 
