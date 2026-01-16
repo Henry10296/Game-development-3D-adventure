@@ -5,7 +5,7 @@ public class StoneBossAttackDetection : MonoBehaviour
 {
     [Header("Detection")]
     [SerializeField] private Transform detectionCenter;
-    [SerializeField] private float detectionRadius = 2f;
+    [SerializeField] private float detectionRadius = 20f;
     [SerializeField] private LayerMask playerLayer;
     [SerializeField] private bool hitOncePerWindow = true;
 

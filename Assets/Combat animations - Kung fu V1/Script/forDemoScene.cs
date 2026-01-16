@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor;
 using UnityEngine;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 
 public class forDemoScene : MonoBehaviour
 {
@@ -28,9 +30,11 @@ public class forDemoScene : MonoBehaviour
     {
         if (currentState == newState) return;
 
+#if UNITY_EDITOR
         AnimationClipSettings tSettings = AnimationUtility.GetAnimationClipSettings(newState);
         tSettings.loopTime = true;
         AnimationUtility.SetAnimationClipSettings(newState, tSettings);
+#endif
 
         text.text = newState.name;
 
