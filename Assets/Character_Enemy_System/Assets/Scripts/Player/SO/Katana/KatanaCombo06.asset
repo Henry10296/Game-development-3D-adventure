@@ -25,8 +25,7 @@ MonoBehaviour:
     enduranceDamage: 50
   fxConfigs:
   - startTime: 0.25
-    FXPrefab: {fileID: 1046192946819082376, guid: b2760cdc16d0f8b488a657151f064bd0,
-      type: 3}
+    FXPrefab: {fileID: 1046192946819082376, guid: b2760cdc16d0f8b488a657151f064bd0, type: 3}
     FXName: FX/FX01
     position: {x: 0, y: 0.8, z: 0}
     rotation: {x: 0, y: 180, z: 0}
@@ -34,6 +33,10 @@ MonoBehaviour:
   clipConfigs:
   - startTime: 0.1
     audioClip: {fileID: 8300000, guid: 4d4ed56c6f2f3e44a82cfcba491aeb7b, type: 3}
+    volume: 1
+    duration: 0
+  - startTime: 0
+    audioClip: {fileID: 8300000, guid: b7bc2abb4153f2045a5c3c80c2f4b5e5, type: 3}
     volume: 1
     duration: 0
   attackFeedbackConfigs:

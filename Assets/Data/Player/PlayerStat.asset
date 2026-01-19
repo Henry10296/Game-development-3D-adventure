@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerStatData:
     level: 0
-    maxHealth: 2000
-    currentHealth: 2000
+    maxHealth: 3000
+    currentHealth: 3000
     attack: 10
     defense: 10
     moveSpeed: 10

@@ -34,9 +34,26 @@ public class EnemyHealth : MonoBehaviour
     [Range(0f, 1f)]
     public float hitSoundVolume = 1.0f;
 
+    [Header("死亡子弹时间 (Slow Motion)")]
+    [Tooltip("死亡时触发的时间缩放")]
+    [Range(0.01f, 1f)]
+    public float deathSlowMoTimeScale = 0.2f;
+
+    [Tooltip("子弹时间持续时长(秒，真实时间)")]
+    [Range(0f, 3f)]
+    public float deathSlowMoDuration = 0.25f;
+
+    [Tooltip("死亡音效")]
+    public AudioClip deathSound;
+
+    [Tooltip("死亡音效音量")]
+    [Range(0f, 1f)]
+    public float deathSoundVolume = 1.0f;
+
     public GameObject _bonus;
     
     public SkillData skillData;
+    private bool _deathEffectsPlayed;
     private void Awake()
     {
         _enemyBase = GetComponent<EnemyBase>();
@@ -112,6 +129,7 @@ public class EnemyHealth : MonoBehaviour
 
         if (IsDead) 
         {
+            PlayDeathEffects();
             OnDied?.Invoke();
             Die();
         }
@@ -141,6 +159,30 @@ public class EnemyHealth : MonoBehaviour
             // 它会在指定位置创建一个临时发声源，播放完自动销毁
             AudioSource.PlayClipAtPoint(hitSound, transform.position, hitSoundVolume);
         }
+    }
+
+    private void PlayDeathEffects()
+    {
+        if (_deathEffectsPlayed) return;
+        _deathEffectsPlayed = true;
+
+        if (deathSound != null)
+        {
+            AudioSource.PlayClipAtPoint(deathSound, transform.position, deathSoundVolume);
+        }
+
+        if (deathSlowMoDuration > 0f && deathSlowMoTimeScale > 0f)
+        {
+            StartCoroutine(IE_DeathSlowMo(deathSlowMoTimeScale, deathSlowMoDuration));
+        }
+    }
+
+    private IEnumerator IE_DeathSlowMo(float timeScale, float duration)
+    {
+        float previous = Time.timeScale;
+        Time.timeScale = timeScale;
+        yield return new WaitForSecondsRealtime(duration);
+        Time.timeScale = previous;
     }
 
     private void Die()

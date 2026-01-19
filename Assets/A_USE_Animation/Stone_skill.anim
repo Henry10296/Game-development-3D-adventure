@@ -73234,3 +73234,10 @@ AnimationClip:
     floatParameter: 0
     intParameter: 40
     messageOptions: 0
+  - time: 0.1
+    functionName: OnAttackAnimationEnter
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 90
+    messageOptions: 0

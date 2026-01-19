@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class BrazierIgnitePickup : MonoBehaviour
 {
+    public static event Action<BrazierIgnitePickup> OnBrazierIgnited;
+
     [Header("Interaction")]
     [SerializeField] private float interactRange = 2f;
     [SerializeField] private KeyCode interactKey = KeyCode.E;
@@ -15,6 +18,7 @@ public class BrazierIgnitePickup : MonoBehaviour
 
     private Transform player;
     private bool hasIgnited;
+    public bool HasIgnited => hasIgnited;
 
     private void Start()
     {
@@ -53,6 +57,8 @@ public class BrazierIgnitePickup : MonoBehaviour
         {
             fireObject.SetActive(true);
         }
+
+        OnBrazierIgnited?.Invoke(this);
 
         if (QuestManager.Instance != null && questItem != null)
         {
