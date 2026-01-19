@@ -181,7 +181,7 @@ Material:
     - _DissolveThreshold: {r: 0.25, g: 0.3, b: 0.35, a: 0}
     - _DistortionSpeed: {r: 0.05, g: 0.15, b: 0, a: 0}
     - _EmissionColor: {r: 51.377857, g: 0.7943645, b: 0, a: 1}
-    - _EmissionColor1: {r: 28.76684, g: 9.123616, b: 39.473602, a: 1}
+    - _EmissionColor1: {r: 37.17086, g: 0.87667114, b: 3.6191845, a: 1}
     - _Offset: {r: 0, g: 0, b: 0, a: 0}
     - _Tiling: {r: 1, g: 1, b: 0, a: 0}
   m_BuildTextureStacks: []
