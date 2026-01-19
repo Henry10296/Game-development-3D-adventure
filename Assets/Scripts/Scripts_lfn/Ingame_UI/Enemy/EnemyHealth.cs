@@ -215,7 +215,7 @@ public class EnemyHealth : MonoBehaviour
                 return;
             if(SkillManager.Instance == null)
                 Debug.LogError(1);
-            SkillManager.Instance.SkillDataList.Add(skillData);
+            SkillManager.Instance.RegisterSkill(skillData);
     }
     public void Heal(float amount)
     {
