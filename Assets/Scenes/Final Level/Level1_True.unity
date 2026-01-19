@@ -253566,7 +253566,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &776369682
 Transform:
   m_ObjectHideFlags: 0
@@ -671180,7 +671180,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2029275174
 Transform:
   m_ObjectHideFlags: 0
@@ -678718,7 +678718,7 @@ MonoBehaviour:
   maxLockOnDistance: 30
   offset: {x: 15, y: 15, z: 10}
   size: {x: 25, y: 20, z: 25}
-  cubeCenter: {x: -282.33, y: 96.80026, z: 179.77994}
+  cubeCenter: {x: -282.33, y: 96.80026, z: 2.1799355}
   rotateEuler: {x: 0, y: 0, z: 0}
   enemyLayer:
     serializedVersion: 2
@@ -706674,7 +706674,7 @@ Transform:
   m_GameObject: {fileID: 2140091077}
   serializedVersion: 2
   m_LocalRotation: {x: 0.031673897, y: 0.000000017727377, z: -5.617769e-10, w: 0.9994983}
-  m_LocalPosition: {x: 0, y: 1.5, z: 173.6}
+  m_LocalPosition: {x: 0, y: 1.5, z: -4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
