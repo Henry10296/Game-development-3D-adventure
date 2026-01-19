@@ -11764,10 +11764,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Objective: Complete the Final Project of Embedded Game Design and Development'
+  m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
-  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -21313,7 +21313,7 @@ RectTransform:
   m_GameObject: {fileID: 483743732}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.79656726, y: 0.79656726, z: 0.79656726}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 166264385}
@@ -21324,7 +21324,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 378.28125, y: 201.95001}
+  m_AnchoredPosition: {x: 334, y: 104.96}
   m_SizeDelta: {x: 756.6316, y: 403.90997}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &483743734
@@ -23594,10 +23594,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: (90/101)
+  m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
-  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -32721,8 +32721,8 @@ RectTransform:
   m_GameObject: {fileID: 826019030}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.65525, y: 0.65525, z: 0.65525}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 364788867}
   - {fileID: 1277544090}
@@ -32733,7 +32733,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 322, y: -425}
+  m_AnchoredPosition: {x: 213, y: -418.52}
   m_SizeDelta: {x: 644.0283, y: 431.25977}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &826019032
@@ -33867,7 +33867,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &866093256
 RectTransform:
   m_ObjectHideFlags: 0
@@ -47836,8 +47836,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1957886716}
-  - {fileID: 1822122416}
   - {fileID: 1403573039}
+  - {fileID: 1822122416}
   m_Father: {fileID: 1580825357}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -48405,12 +48405,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Task Title
-
-'
+  m_text: No Tasks at present
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
-  m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
   m_fontSharedMaterials:
   - {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_fontMaterial: {fileID: 0}
@@ -48435,7 +48433,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55.5
+  m_fontSize: 32.15
   m_fontSizeBase: 54
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -50219,8 +50217,8 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1332489672}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 50.7}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -50229,7 +50227,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -127.51, y: -0.78}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
 --- !u!1 &1334637936
@@ -67524,8 +67522,8 @@ RectTransform:
   m_GameObject: {fileID: 1763241853}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 0.67301, y: 0.67301, z: 0.67301}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1580825357}
   - {fileID: 487956897}
@@ -67533,7 +67531,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -483.84375, y: 332.81}
+  m_AnchoredPosition: {x: -355, y: 229}
   m_SizeDelta: {x: 967.67, y: 665.61}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1763241855
@@ -80407,7 +80405,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 43b096db9a13f5e4eba51f0b02d39d26, type: 3}
+  m_Sprite: {fileID: 21300000, guid: bdabcb55cf0e69e40a2b95630957c481, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
