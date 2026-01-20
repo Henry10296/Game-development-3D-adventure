@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: "\u62FE\u53D6\u72695"
   m_EditorClassIdentifier: 
   itemID: 1
-  itemName: xiaozhizhujing
-  description: 
+  itemName: Spider token
+  description: Spider token is the important thing in spider family
   icon: {fileID: 21300000, guid: 46927ec46628c624d8db0f8a230cc435, type: 3}
   itemType: 0
   rarity: 5

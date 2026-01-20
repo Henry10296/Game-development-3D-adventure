@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: "\u62FE\u53D6\u72693"
   m_EditorClassIdentifier: 
   itemID: 3
-  itemName: "\u9EC4\u8272\u82B1"
-  description: "\u91CE\u5916\u7684\u9EC4\u8272\u82B1\uFF01"
+  itemName: Yellow flower
+  description: Yellow flowers in the wild!
   icon: {fileID: 21300000, guid: 698e3e83910243c42a7933ce52e26041, type: 3}
   itemType: 0
   rarity: 5
