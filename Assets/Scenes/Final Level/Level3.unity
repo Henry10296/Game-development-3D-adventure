@@ -205749,7 +205749,7 @@ Transform:
   m_GameObject: {fileID: 340709639}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.77521276, z: -0, w: 0.6317002}
-  m_LocalPosition: {x: -246.2, y: 1.7799988, z: 213.81}
+  m_LocalPosition: {x: -249.14, y: 1.7799988, z: 214.42}
   m_LocalScale: {x: 1.0333306, y: 1.0333306, z: 1.0333306}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1053314,7 +1053314,7 @@ Transform:
   m_GameObject: {fileID: 1733331445}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.000000014901161, z: -0, w: 1}
-  m_LocalPosition: {x: 152.18, y: 152.61, z: 84.85}
+  m_LocalPosition: {x: 26.19, y: 155.85, z: 167.43}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1098726,7 +1098726,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questUI: {fileID: 1794292714}
-  questToTrack: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
+  questToTrack: {fileID: 0}
   autoTrackActiveQuest: 1
   clearOnTurnIn: 0
 --- !u!114 &1794292713
@@ -1252773,7 +1252773,7 @@ MonoBehaviour:
   maxLockOnDistance: 30
   offset: {x: 15, y: 15, z: 10}
   size: {x: 25, y: 20, z: 25}
-  cubeCenter: {x: 152.18, y: 153.16026, z: 90.82993}
+  cubeCenter: {x: 255.9, y: 156.40027, z: 68.87994}
   rotateEuler: {x: 0, y: 0, z: 0}
   enemyLayer:
     serializedVersion: 2
@@ -1254143,6 +1254143,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 2055552696}
   deathStateName: Dead01
+  respawnStateName: BaseMotion
   respawnDelay: 2.5
   mainCameraTransform: {fileID: 1752492000}
 --- !u!114 &2055553989 stripped
