@@ -5,6 +5,7 @@ public class PlayerDeadHandler : MonoBehaviour
 {
     [SerializeField] private Animator animator;
     [SerializeField] private string deathStateName = "Dead01";
+    [SerializeField] private string respawnStateName = "BaseMotion";
     [SerializeField] private float respawnDelay = 2.5f;
 
     [Header("Camera")]
@@ -35,14 +36,28 @@ public class PlayerDeadHandler : MonoBehaviour
         yield return new WaitForSecondsRealtime(respawnDelay);
 
         CheckpointManager.Instance?.RespawnFromCheckpoint();
+        ResetDeathState();
+    }
 
+    public void ResetDeathState()
+    {
         if (mainCameraTransform != null)
             mainCameraTransform.localRotation = _cameraOriginalLocalRot;
 
         if (animator != null)
         {
+            animator.enabled = true;
             animator.Rebind();
             animator.Update(0f);
+            animator.speed = 1f;
+
+            string stateName = string.IsNullOrEmpty(respawnStateName) ? "BaseMotion" : respawnStateName;
+            int stateHash = Animator.StringToHash(stateName);
+            if (animator.HasState(0, stateHash))
+            {
+                animator.Play(stateHash, 0, 0f);
+                animator.Update(0f);
+            }
         }
 
         _dead = false;

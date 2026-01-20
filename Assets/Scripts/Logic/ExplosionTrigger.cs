@@ -34,8 +34,17 @@ public class ExplosionTrigger : MonoBehaviour
 
         for (int i = 0; i < targets.Count; i++)
         {
-            if (targets[i] != null)
-                Destroy(targets[i]);
+            var target = targets[i];
+            if (target == null)
+                continue;
+
+            if (!target.scene.IsValid() || !target.scene.isLoaded)
+            {
+                Debug.LogWarning($"[ExplosionTrigger] Skip destroying asset reference: {target.name}", target);
+                continue;
+            }
+
+            Destroy(target);
         }
 
         if (destroyTriggerObject)
