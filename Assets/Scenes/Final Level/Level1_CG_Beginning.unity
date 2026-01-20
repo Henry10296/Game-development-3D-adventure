@@ -108211,7 +108211,7 @@ Transform:
   m_GameObject: {fileID: 325821404}
   serializedVersion: 2
   m_LocalRotation: {x: -0.01201343, y: -0.4030188, z: 0.010582295, w: -0.9150517}
-  m_LocalPosition: {x: -2.8168182, y: 0.2299118, z: 1.3212738}
+  m_LocalPosition: {x: -3.39, y: 0.2299118, z: 1.3212738}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -126949,12 +126949,7 @@ Animator:
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: "\nBinding warning: Some generic clip(s) animate transforms that
-    are already bound by a Humanoid avatar. These transforms can only be changed
-    by Humanoid clips.\n\tTransform 'index_03_l'\n\tTransform 'lowerarm_l'\n\tTransform
-    'root'\n\tTransform 'pinky_03_l'\n\tTransform 'neck_01'\n\tTransform 'pinky_03_r'\n\tTransform
-    'clavicle_l'\n\tTransform 'ring_02_l'\n\tTransform 'ball_l'\n\tTransform 'hand_l'\n\tand
-    more ..."
+  m_WarningMessage: 
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
@@ -144543,7 +144538,7 @@ Transform:
   m_GameObject: {fileID: 445292845}
   serializedVersion: 2
   m_LocalRotation: {x: 0.04189207, y: -0.041599214, z: 0.00312783, w: -0.9982509}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -1, y: 0, z: 0.63}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -253571,7 +253566,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &776369682
 Transform:
   m_ObjectHideFlags: 0
@@ -265956,6 +265951,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 820976039}
   deathStateName: Dead01
+  respawnStateName: BaseMotion
   respawnDelay: 2.5
   mainCameraTransform: {fileID: 1837421951}
 --- !u!114 &820976041
@@ -348978,7 +348974,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1065209107
 Transform:
   m_ObjectHideFlags: 0
@@ -484266,7 +484262,7 @@ Transform:
   m_GameObject: {fileID: 1506233832}
   serializedVersion: 2
   m_LocalRotation: {x: 0.053510204, y: -0.8412546, z: -0.075724006, w: -0.5326287}
-  m_LocalPosition: {x: -3.017456, y: -0.39328003, z: 5.3767548}
+  m_LocalPosition: {x: -3.77, y: -0.39328003, z: 5.3767548}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -579511,7 +579507,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2198888584636164399, guid: 0830224376b0143ae8e55eae28f9a6d5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.019881625
+      value: 0.01988596
       objectReference: {fileID: 0}
     - target: {fileID: -2198888584636164399, guid: 0830224376b0143ae8e55eae28f9a6d5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -677548,6 +677544,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   animator: {fileID: 2048062227}
   deathStateName: Dead01
+  respawnStateName: BaseMotion
   respawnDelay: 2.5
   mainCameraTransform: {fileID: 2140091082}
 --- !u!114 &2048062230
@@ -706154,9 +706151,9 @@ Camera:
     y: 0
     width: 1
     height: 1
-  near clip plane: 0.1
-  far clip plane: 5000
-  field of view: 40
+  near clip plane: 0.3
+  far clip plane: 1000
+  field of view: 60.000004
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -706182,8 +706179,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139535126}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.031673897, y: 0.000000017727377, z: -5.617769e-10, w: 0.9994983}
-  m_LocalPosition: {x: -81.409485, y: 9.85511, z: -206.85085}
+  m_LocalRotation: {x: 0.053510204, y: -0.8412546, z: -0.075724006, w: -0.5326287}
+  m_LocalPosition: {x: -3.7700043, y: -0.39328003, z: 5.3767548}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
