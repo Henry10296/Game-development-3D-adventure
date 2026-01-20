@@ -294,6 +294,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2035549184}
+  - {fileID: 1776057233}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -313,11 +314,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1f2a3b4c5d6e7f8091a2b3c4d5e6f70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  textLabel: {fileID: 0}
-  content: 
+  textLabel: {fileID: 1776057234}
+  content: "Several years later.  \r\n\r\nThe Nine Provinces were rebuilt, and the
+    other world was closed.  \r\nGods and demons became legends.  \r\n\r\nOn the
+    Central Plains, a name began to spread\u2014  \r\nA name that called neither
+    god nor king.  \r\n\r\nHe walked between cities and wilderness.  \r\nHe slayed
+    demons, but not for destiny.  \r\nHe wielded his sword, but not for all beings. 
+    \r\n\r\nSomeone asked him, \u201CWho are you?\u201D  \r\n\r\nHe answered:  \r\n\r\n\u201CA
+    man who survives by the sword.\u201D  \r\n\r\nFinal scene:  \r\nSu Yuan walks
+    alone along the ancient road in wind and snow, a sword planted behind him.  \r\n\r\nIn
+    a distant teahouse, a storyteller bangs the table:  \r\n\r\n\u201CWhen it comes
+    to swordsmanship in the Nine Provinces, from today onward, the number one in
+    the world is this one man.\u201D"
   startAnchoredPos: {x: 0, y: -2000}
   endAnchoredPos: {x: 0, y: 2000}
-  scrollDuration: 20
+  scrollDuration: 30
   useUnscaledTime: 1
   mainMenuSceneName: MainMenu
   returnDelay: 1
@@ -483,12 +494,12 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1776057232}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2035549184}
+  m_Father: {fileID: 885454243}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -515,18 +526,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '1111111111111111111111111111
-
-    222222222222222222222
-
-    222222222222222222222222222222
-
-    3333333333333333333333
-
-    2222222222222222222222222222'
+  m_text: 
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
+  m_sharedMaterial: {fileID: 8252576639798438665, guid: bf9dfbe89952c654f94e091c90f3714c, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -550,8 +553,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 64
+  m_fontSizeBase: 64
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -723,6 +726,81 @@ MonoBehaviour:
   m_LightCookieSize: {x: 1, y: 1}
   m_LightCookieOffset: {x: 0, y: 0}
   m_SoftShadowQuality: 0
+--- !u!1 &1802654780
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1802654781}
+  - component: {fileID: 1802654783}
+  - component: {fileID: 1802654782}
+  m_Layer: 5
+  m_Name: Image
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1802654781
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802654780}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2035549184}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1802654782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802654780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.7294118, g: 0.7294118, b: 0.7294118, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 816db147a022cc844b29c976690148f8, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1802654783
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802654780}
+  m_CullTransparentMesh: 1
 --- !u!1 &1853425067
 GameObject:
   m_ObjectHideFlags: 0
@@ -767,16 +845,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f2e1d3c4b5a69788796a5b4c3d2e1f0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  lineTexts:
-  - 1111111111111111111111111111111
-  - 2222222222222222222222222222222
-  - 33333333333333333333333333333333
+  lineTexts: []
   lineLabels:
   - {fileID: 1776057234}
-  lineFadeDuration: 10
+  lineFadeDuration: 19
   lineIntervalMin: 1
   lineIntervalMax: 2
-  returnDelay: 2
+  returnDelay: 3
   placeAtBottom: 1
   fontSize: 64
   lineSpacing: 80
@@ -813,7 +888,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1776057233}
+  - {fileID: 1802654781}
   m_Father: {fileID: 885454243}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -834,14 +909,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 4f370a2b881d16c44bf48659a1b4ff83, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

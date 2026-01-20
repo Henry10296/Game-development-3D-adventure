@@ -607172,7 +607172,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Objective: Complete the Final Project of Embedded Game Design and Development'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
   m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
@@ -807586,9 +807586,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Task Title
-
-'
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
   m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
@@ -807616,7 +807614,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 55.5
+  m_fontSize: 54
   m_fontSizeBase: 54
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -917727,7 +917725,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: (90/101)
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
   m_sharedMaterial: {fileID: -2298866255548387646, guid: 3c1e02eaba28789458a6eaf304fa9113, type: 2}
@@ -1277069,7 +1277067,7 @@ MonoBehaviour:
   seeThroughTextureUVSpace: 0
   seeThroughTextureScale: 1
   seeThroughChildrenSortingMode: 0
-  rmsCount: 5
+  rmsCount: 0
   hitFxInitialIntensity: 0
   hitFxMode: 0
   hitFxFadeOutDuration: 0.25
