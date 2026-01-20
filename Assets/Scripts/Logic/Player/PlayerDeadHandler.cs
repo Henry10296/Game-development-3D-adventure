@@ -35,7 +35,11 @@ public class PlayerDeadHandler : MonoBehaviour
         yield return new WaitForSecondsRealtime(respawnDelay);
 
         CheckpointManager.Instance?.RespawnFromCheckpoint();
+        ResetDeathState();
+    }
 
+    public void ResetDeathState()
+    {
         if (mainCameraTransform != null)
             mainCameraTransform.localRotation = _cameraOriginalLocalRot;
 

@@ -164,11 +164,12 @@ public static class SaveSystem
 
         var stat = PlayerManager.Instance.RuntimeStat;
         stat.level = data.player.level;
-        stat.maxHealth = data.player.maxHealth;
+        float fallbackMaxHealth = stat.maxHealth > 0f ? stat.maxHealth : 1f;
+        stat.maxHealth = data.player.maxHealth > 0f ? data.player.maxHealth : fallbackMaxHealth;
         var targetHealth = data.player.currentHealth;
         if (targetHealth <= 0f)
-            targetHealth = data.player.maxHealth > 0f ? data.player.maxHealth : 1f;
-        stat.currentHealth = targetHealth;
+            targetHealth = stat.maxHealth > 0f ? stat.maxHealth : 1f;
+        stat.currentHealth = Mathf.Clamp(targetHealth, 0f, stat.maxHealth);
         stat.attack = data.player.attack;
         stat.defense = data.player.defense;
         stat.moveSpeed = data.player.moveSpeed;
@@ -197,6 +198,12 @@ public static class SaveSystem
 
         if (cc != null)
             cc.enabled = true;
+
+        var deadHandler = player.GetComponent<PlayerDeadHandler>();
+        if (deadHandler != null)
+            deadHandler.ResetDeathState();
+        else
+            player.SetDead(false);
 
         PlayerManager.Instance.NotifyHealthChanged(stat.currentHealth, stat.maxHealth, 0f);
     }
