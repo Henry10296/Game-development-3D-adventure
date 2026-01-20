@@ -172,7 +172,7 @@ MonoBehaviour:
   - {fileID: -5444078769603293514}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -323.24887, y: -379}
+  position: {x: -300, y: -390.66678}
   childNode: {fileID: -5444078769603293514}
   dialogueContent: SuYuan, please save my child!
   speakerAvatar: {fileID: 0}

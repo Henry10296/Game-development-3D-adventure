@@ -37,7 +37,7 @@ MonoBehaviour:
   m_Name: NormalDialogue
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 1
+  state: 2
   started: 0
   children: []
   description: 
@@ -61,7 +61,7 @@ MonoBehaviour:
   m_Name: QuestAcceptNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
@@ -92,7 +92,7 @@ MonoBehaviour:
   children: []
   description: 
   guid: 1d0640f7a5cd31845952f30e52909be6
-  position: {x: 228.37732, y: -90.28571}
+  position: {x: 277.33322, y: -75.33332}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
   completedDialogue: "\u54E6\u4E0D\uFF0C\u6211\u7684\u5E08\u5085\uFF01\u4ED6....\u4ED6...\u600E\u4E48\u70BC\u6210\u9B54\u4E86\uFF01\uFF1F"
@@ -112,7 +112,7 @@ MonoBehaviour:
   m_Name: QuestCheckNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
@@ -143,8 +143,8 @@ MonoBehaviour:
   - {fileID: 2973908486202311445}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -318.49997, y: -103.00001}
-  childNode: {fileID: -5444078769603293514}
+  position: {x: -309.99976, y: -110.666794}
+  childNode: {fileID: 2973908486202311445}
   dialogueContent: Welcome to the world of assassins.
   speakerAvatar: {fileID: 0}
   speakerName: Messenger
@@ -174,7 +174,7 @@ MonoBehaviour:
   - {fileID: 3130790448462678220}
   - {fileID: 6945203123619777675}
   - {fileID: 2973908486202311445}
-  isEnd: 0
+  isEnd: 1
 --- !u!114 &2973908486202311445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,14 +188,14 @@ MonoBehaviour:
   m_Name: NormalDialogue
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 1
+  state: 2
   started: 0
   children:
   - {fileID: -6221281489229036327}
   description: 
   guid: 5e67bf037c0c3694589cc24f39a44c7b
   position: {x: -318.49997, y: 93.24902}
-  childNode: {fileID: 0}
+  childNode: {fileID: -6221281489229036327}
   dialogueContent: Let's explore together!
   speakerAvatar: {fileID: 0}
   speakerName: Messenger
@@ -218,7 +218,7 @@ MonoBehaviour:
   children: []
   description: 
   guid: e4987f3fe8c7d4243b54f62e91e20f6e
-  position: {x: -897.9216, y: -190.90146}
+  position: {x: -889.3335, y: -192.66673}
   childNode: {fileID: 0}
   dialogueContent: 
   speakerAvatar: {fileID: 0}
