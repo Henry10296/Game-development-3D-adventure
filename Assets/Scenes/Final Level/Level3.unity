@@ -206804,7 +206804,7 @@ MonoBehaviour:
   usePrioritySwitch: 1
   cutscenePriority: 20
   lockRotation: 1
-  cameraLocalOffset: {x: 1.82, y: 1.06, z: 0.51}
+  cameraLocalOffset: {x: 1.82, y: 1.87, z: -0.6}
   lookAtOffset: {x: 0.73, y: 0.87, z: 0}
   moveDuration: 1.5
   holdDuration: 2
@@ -272944,7 +272944,7 @@ Transform:
   m_GameObject: {fileID: 450989144}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 284.23944, y: 146.96413, z: 37.162933}
+  m_LocalPosition: {x: 284.38907, y: 154.2, z: 27.309599}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -272953,7 +272953,7 @@ Transform:
   - {fileID: 1612266429}
   - {fileID: 459378324}
   - {fileID: 669865145}
-  m_Father: {fileID: 1626696976}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &451285388
 PrefabInstance:
@@ -573144,7 +573144,7 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: 7df21770bd993504e8d00a8018aab498, type: 3}
   startUnlocked: 0
   lockedPlaceholderIcon: {fileID: 21300000, guid: d08c3be29506caf4eadad9b2b932745d, type: 3}
-  baseCooldownSeconds: 5
+  baseCooldownSeconds: 20
   cooldownFillImage: {fileID: 722188568}
   lockObject: {fileID: 1710563447}
   owner: {fileID: 0}
@@ -574804,8 +574804,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   skillId: 4
-  displayName: "\u96F7\u7535\u6280\u80FD"
-  icon: {fileID: 21300000, guid: fa3ba288b69bc934bb2fa62629e77604, type: 3}
+  displayName: "\u7194\u5CA9\u6280\u80FD"
+  icon: {fileID: 21300000, guid: 6d5203c2fc057604faccd664fd491286, type: 3}
   startUnlocked: 0
   lockedPlaceholderIcon: {fileID: 21300000, guid: d08c3be29506caf4eadad9b2b932745d, type: 3}
   baseCooldownSeconds: 20
@@ -653987,11 +653987,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   skillId: 3
-  displayName: "\u7194\u5CA9\u6280\u80FD"
-  icon: {fileID: 21300000, guid: 6d5203c2fc057604faccd664fd491286, type: 3}
+  displayName: "\u51B0\u51BB\u6280\u80FD"
+  icon: {fileID: 21300000, guid: 1f3595a266d982648bdc8f27a6ee0d7d, type: 3}
   startUnlocked: 0
   lockedPlaceholderIcon: {fileID: 21300000, guid: d08c3be29506caf4eadad9b2b932745d, type: 3}
-  baseCooldownSeconds: 10
+  baseCooldownSeconds: 20
   cooldownFillImage: {fileID: 666060892}
   lockObject: {fileID: 61226745}
   owner: {fileID: 0}
@@ -992457,7 +992457,6 @@ Transform:
   m_Children:
   - {fileID: 9010293694763210765}
   - {fileID: 937203173254228698}
-  - {fileID: 450989145}
   - {fileID: 327986162}
   - {fileID: 1029164764}
   - {fileID: 1163012021}
@@ -1018709,6 +1018708,9 @@ MonoBehaviour:
   titleText: {fileID: 1755053963}
   descriptionText: {fileID: 1179362379}
   progressText: {fileID: 0}
+  fadeOnCompleted: 1
+  fadeDelay: 3
+  fadeDuration: 0.5
 --- !u!114 &1675105941
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1098470,6 +1098472,9 @@ MonoBehaviour:
   titleText: {fileID: 1304018412}
   descriptionText: {fileID: 957142469}
   progressText: {fileID: 1492865178}
+  fadeOnCompleted: 1
+  fadeDelay: 3
+  fadeDuration: 0.5
 --- !u!114 &1794292715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1198607,11 +1198612,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   skillId: 2
-  displayName: "\u51B0\u51BB\u6280\u80FD"
-  icon: {fileID: 21300000, guid: 1f3595a266d982648bdc8f27a6ee0d7d, type: 3}
+  displayName: "\u96F7\u7535\u6280\u80FD"
+  icon: {fileID: 21300000, guid: fa3ba288b69bc934bb2fa62629e77604, type: 3}
   startUnlocked: 0
   lockedPlaceholderIcon: {fileID: 21300000, guid: d08c3be29506caf4eadad9b2b932745d, type: 3}
-  baseCooldownSeconds: 50
+  baseCooldownSeconds: 10
   cooldownFillImage: {fileID: 824178172}
   lockObject: {fileID: 215190946}
   owner: {fileID: 0}
@@ -1265532,6 +1265537,9 @@ MonoBehaviour:
   titleText: {fileID: 247497862}
   descriptionText: {fileID: 1650871264}
   progressText: {fileID: 0}
+  fadeOnCompleted: 1
+  fadeDelay: 3
+  fadeDuration: 0.5
 --- !u!114 &2075777436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1382032,6 +1382040,7 @@ SceneRoots:
   - {fileID: 278415656}
   - {fileID: 874674699}
   - {fileID: 2006192494}
+  - {fileID: 450989145}
   - {fileID: 908085019}
   - {fileID: 4905985}
   - {fileID: 1767902848}
