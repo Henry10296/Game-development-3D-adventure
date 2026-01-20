@@ -178,6 +178,7 @@ public static class SaveSystem
 
         var player = PlayerManager.Instance;
         var t = player.transform;
+        var respawnRotation = Quaternion.identity;
         var cc = player.GetComponent<CharacterController>();
         if (cc != null)
             cc.enabled = false;
@@ -188,12 +189,12 @@ public static class SaveSystem
             rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
             rb.position = data.scene.position;
-            rb.rotation = data.scene.rotation;
+            rb.rotation = respawnRotation;
         }
         else
         {
             t.position = data.scene.position;
-            t.rotation = data.scene.rotation;
+            t.rotation = respawnRotation;
         }
 
         if (cc != null)
