@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: "\u62FE\u53D6\u72692"
   m_EditorClassIdentifier: 
   itemID: 2
-  itemName: "\u7D2B\u8272\u82B1"
+  itemName: Purple flowers
   description: "\u91CE\u5916\u7684\u7D2B\u8272\u82B1"
   icon: {fileID: 21300000, guid: 26386463c7150dc47949b066e363abbd, type: 3}
   itemType: 0
