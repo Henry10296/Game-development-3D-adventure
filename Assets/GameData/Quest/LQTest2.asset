@@ -70,11 +70,11 @@ MonoBehaviour:
   position: {x: -274.2858, y: -196.94861}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: 7c2dc613bf557ca46a0c1b1a17498fb0, type: 2}
-  dialogueContent: "\u627E\u5230\u540E\u6211\u4F1A\u7ED9\u4F60\u4E9B\u5956\u52B1\u54E6\uFF01"
+  dialogueContent: "If you do, I\u2019ll give you a little reward~ Deal?"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u91C7\u82B1\u59D1\u5A18"
-  acceptText: "\u63A5\u53D7\u4EFB\u52A1"
-  declineText: "\u62D2\u7EDD"
+  speakerName: Flower Girl
+  acceptText: Accept!
+  declineText: Refuse
 --- !u!114 &-4242920101597403360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93,13 +93,15 @@ MonoBehaviour:
   children: []
   description: 
   guid: 1d0640f7a5cd31845952f30e52909be6
-  position: {x: 205.748, y: -115.428604}
+  position: {x: 195.42834, y: -84.57141}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: 7c2dc613bf557ca46a0c1b1a17498fb0, type: 2}
-  completedDialogue: "\u592A\u68D2\u4E86\uFF01\u4F60\u627E\u5230\u4E86\uFF01"
-  notCompletedDialogue: "\u542C\u8BF4\u4F60\u7684\u7075\u773C\u5F88\u6709\u7528\uFF0C\u8BD5\u8BD5\u770B\u5462\uFF01"
+  completedDialogue: "Oh\u2014let me tell you a secret. See that altar over there?
+    If you stand near it, it keeps you full of energy."
+  notCompletedDialogue: "I heard your Spirit Sight is pretty special\u2026\nWhy not
+    give it a try?"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u91C7\u82B1\u59D1\u5A18"
+  speakerName: Flower Girl
 --- !u!114 &-2584305356133024881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,11 +123,12 @@ MonoBehaviour:
   guid: 3c83fe6fd7ee84d46b45b39951b5922f
   position: {x: -170.88005, y: 287.72357}
   quest: {fileID: 11400000, guid: 7c2dc613bf557ca46a0c1b1a17498fb0, type: 2}
-  inProgressDialogue: "\u5230\u9644\u8FD1\u7684\u8349\u4E1B\u770B\u770B\u5427\uFF01"
-  completedDialogue: "\u8C22\u8C22\u4F60\uFF01\u597D\u5FC3\u4EBA\uFF01"
-  notStartedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u63A5\u53D7\u6211\u7684\u4EFB\u52A1"
+  inProgressDialogue: Try checking the bushes nearby.
+  completedDialogue: "Oh\u2014let me tell you a secret. See that altar over there?
+    If you stand near it, it keeps you full of energy."
+  notStartedDialogue: Help me, please!
   speakerAvatar: {fileID: 0}
-  speakerName: "\u91C7\u82B1\u59D1\u5A18"
+  speakerName: Flower Girl
 --- !u!114 &-840267386586293830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,9 +150,10 @@ MonoBehaviour:
   guid: 05e19aba2a91ac94bb082cc66ac8a705
   position: {x: -323.89877, y: -503.42853}
   childNode: {fileID: -5444078769603293514}
-  dialogueContent: "\u4F60\u597D\u554A\u5C11\u4FA0\uFF0C\u6211\u4E0D\u5C0F\u5FC3\u4E22\u4E86\u4E09\u6735\u82B1\uFF0C\u53EF\u4EE5\u5E2E\u6211\u627E\u5230\u4ED6\u4EEC\u5417\uFF1F"
+  dialogueContent: "Hello there, hero!\nI kinda messed up\u2026 I lost three flowers.
+    Could you help me find them?"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u91C7\u82B1\u59D1\u5A18"
+  speakerName: Flower Girl
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:

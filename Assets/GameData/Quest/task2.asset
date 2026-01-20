@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   questID: 1
   questName: Flower picking
-  questDescription: 
+  questDescription: A flower girl lost her flowers; help her find them back.
   questIcon: {fileID: 0}
   objectives:
   - objectiveID: 1

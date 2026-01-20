@@ -21,7 +21,7 @@ MonoBehaviour:
   - objectiveID: 1
     type: 0
     description: 
-    targetItem: {fileID: 11400000, guid: cfbd09c36c4a36e4cb48b1cab354528a, type: 2}
+    targetItem: {fileID: 11400000, guid: 054167f1e062e7a4f983a8c619542587, type: 2}
     targetNPCID: 
     targetEnemyID: 
     requiredAmount: 1

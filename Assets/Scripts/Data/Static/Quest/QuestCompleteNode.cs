@@ -62,7 +62,7 @@ public class QuestCompleteNode : SingleNode
             var instance = QuestManager.Instance.GetQuestInstance(quest);
             if (instance != null && questState == QuestState.InProgress)
             {
-                message += "\n\n当前进度:";
+                message += "\n\nCurrent Progress:";
                 foreach (var progress in instance.objectiveProgress)
                 {
                     message += $"\n- {progress.objectiveID}: {progress.currentAmount}/{progress.requiredAmount}";

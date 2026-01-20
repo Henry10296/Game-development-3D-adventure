@@ -143,7 +143,18 @@
 
                 if (pickupAudioSource != null)
                 {
-                    pickupAudioSource.Play();
+                    if (pickupAudioSource.clip != null)
+                    {
+                        AudioSource.PlayClipAtPoint(
+                            pickupAudioSource.clip,
+                            pickupAudioSource.transform.position,
+                            pickupAudioSource.volume
+                        );
+                    }
+                    else
+                    {
+                        pickupAudioSource.Play();
+                    }
                 }
                 
                 Destroy(gameObject);
