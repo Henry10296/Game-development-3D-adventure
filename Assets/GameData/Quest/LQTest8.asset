@@ -112,12 +112,12 @@ MonoBehaviour:
   m_Name: QuestCompleteNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
   guid: 1d0640f7a5cd31845952f30e52909be6
-  position: {x: 156.8007, y: 54.926605}
+  position: {x: -159.49998, y: 503.5}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: 5f7c783ea511ab540adb0144865a47f5, type: 2}
   completedDialogue: "I cannot express my gratitude\u2026 Oh, my child! My deepest
@@ -145,7 +145,7 @@ MonoBehaviour:
   - {fileID: -4242920101597403360}
   description: 
   guid: 3c83fe6fd7ee84d46b45b39951b5922f
-  position: {x: -155.49997, y: 333.22412}
+  position: {x: -229.49998, y: 179.49997}
   quest: {fileID: 11400000, guid: 5f7c783ea511ab540adb0144865a47f5, type: 2}
   inProgressDialogue: "I implore you\u2014please save him!"
   completedDialogue: "I cannot express my gratitude\u2026 Oh, my child! My deepest
@@ -172,7 +172,7 @@ MonoBehaviour:
   - {fileID: -5444078769603293514}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -337.71436, y: -394.85715}
+  position: {x: -323.24887, y: -379}
   childNode: {fileID: -5444078769603293514}
   dialogueContent: SuYuan, please save my child!
   speakerAvatar: {fileID: 0}

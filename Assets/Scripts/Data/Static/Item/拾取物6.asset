@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3105a0b6bf3cb634b95f9af1eba75649, type: 3}
+  m_Name: "\u62FE\u53D6\u72696"
+  m_EditorClassIdentifier: 
+  itemID: 1
+  itemName: Lucky stone
+  description: I heard that those who obtain the lucky stone will receive blessings
+    from the gods in the future.
+  icon: {fileID: -8664114341009592047, guid: e31da1f5fcdb11b41acf654c31b588f3, type: 3}
+  itemType: 0
+  rarity: 5
+  maxStackSize: 99
+  isUsable: 1
+  isDroppable: 1
+  healthRestore: 0
+  manaRestore: 0
+  buffDuration: 0

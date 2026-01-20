@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: task8
   m_EditorClassIdentifier: 
   questID: 1
-  questName: test
-  questDescription: 
+  questName: Save Child in the hole
+  questDescription: Go to the secret room, open the door, and rescue the child.
   questIcon: {fileID: 0}
   objectives:
   - objectiveID: 1

@@ -43,11 +43,12 @@ MonoBehaviour:
   - {fileID: -5444078769603293514}
   description: 
   guid: c9ee99dea3ae8456b8dcdca98419de91
-  position: {x: -387.5001, y: -78.80748}
+  position: {x: -371.5, y: -71.00002}
   childNode: {fileID: -5444078769603293514}
-  dialogueContent: "\u73B0\u5728\u4F60\u5DF2\u7ECF\u6709\u80FD\u529B\u6311\u4E2D\u539F\u5927\u5730\u7B2C\u4E00\u5251\u5BA2-\u9B54\u5251\u4ED9\uFF01"
+  dialogueContent: "You are now strong enough to challenge the greatest swordsman
+    of the Central Plains\u2014the Demon Sword Immortal!-\u9B54\u9053\u5251\u4ED9\uFF01"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u7C73\u52D2"
+  speakerName: Miller
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &-6221281489229036327
 MonoBehaviour:
@@ -91,14 +92,15 @@ MonoBehaviour:
   children: []
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -383.99997, y: 82.55169}
+  position: {x: -374, y: 94}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: f01117339bdba44c0be443ac3b80def7, type: 2}
-  dialogueContent: "\u4ED6\u5C31\u5728\u6211\u4EEC\u95E8\u5916\u7684\u9F13\u697C\u91CC\uFF0C\u4F60\u6562\u53BB\u6311\u6218\u5B83\u5417\uFF1F"
+  dialogueContent: He's in the stone temple in the basin outside; do you dare to
+    challenge him?
   speakerAvatar: {fileID: 0}
-  speakerName: "\u7C73\u52D2"
-  acceptText: "\u52C7\u6562\u524D\u5F80\uFF01"
-  declineText: "\u6211\u6CA1\u8FD9\u4E2A\u80C6\u91CF\u3002\u3002"
+  speakerName: Miller
+  acceptText: Step forward without fear!
+  declineText: "I lack the courage to do so\u2026"
 --- !u!114 &-4242920101597403360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,11 +170,11 @@ MonoBehaviour:
   - {fileID: 2389863125835691643}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -393.50006, y: -414.5}
+  position: {x: -357.5, y: -390.50006}
   childNode: {fileID: 2389863125835691643}
-  dialogueContent: "\u5929\u547D\u4EBA\u5DF2\u7ECF\u4E0D\u662F\u4F60\u7684\u5BF9\u624B"
+  dialogueContent: The chosen one is no longer your match.
   speakerAvatar: {fileID: 0}
-  speakerName: "\u7C73\u52D2"
+  speakerName: Miller
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -220,11 +222,11 @@ MonoBehaviour:
   - {fileID: -6473819435991166507}
   description: 
   guid: 37a31c68e08ea4862bb4740273c8779e
-  position: {x: -392, y: -240.86346}
+  position: {x: -363.50003, y: -217.00003}
   childNode: {fileID: -6473819435991166507}
-  dialogueContent: "\u606D\u559C\u4F60\u5DF2\u7ECF\u5B66\u4F1A\u4E86\u6240\u6709\u7684\u5251\u672F"
+  dialogueContent: Congratulations, you have now mastered all the sword techniques.
   speakerAvatar: {fileID: 0}
-  speakerName: "\u7C73\u52D2"
+  speakerName: Miller
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &3130790448462678220
 MonoBehaviour:
