@@ -67,7 +67,7 @@ MonoBehaviour:
   - {fileID: -2584305356133024881}
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -261.75003, y: -183.00009}
+  position: {x: -251.42847, y: -174.85712}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: 8162ad8d0f7673c469d6f94f48833941, type: 2}
   dialogueContent: "\u4ED6\u4EEC\u88AB\u65E0\u6076\u4E0D\u4F5C\u7684\u72FC\u65CF\u56F0\u5728\u4E86\u6751\u5E84\u91CC\uFF01\u4F60\u6700\u5389\u5BB3\uFF0C\u53EF\u4EE5\u5E2E\u6211\u89E3\u6551\u4ED6\u4EEC\u5417\uFF1F"

@@ -253576,7 +253576,7 @@ Transform:
   m_GameObject: {fileID: 776369681}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -282.33, y: 96.25, z: -3.8}
+  m_LocalPosition: {x: -444.4, y: 109.5, z: 243.6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -257918,9 +257918,9 @@ MonoBehaviour:
   cooldownDebugKey: 105
   unlockToggleDebugKey: 111
   skillManager: {fileID: 0}
-  lightWeaponIcon: {fileID: 0}
-  heavyWeaponIcon: {fileID: 0}
-  emptyWeaponIcon: {fileID: 0}
+  lightWeaponIcon: {fileID: 1463504655}
+  heavyWeaponIcon: {fileID: 52306821}
+  emptyWeaponIcon: {fileID: 461758479}
   unequippedAlpha: 0.5
 --- !u!114 &792469440
 MonoBehaviour:
@@ -280254,7 +280254,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   questUI: {fileID: 856794089}
-  questToTrack: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
+  questToTrack: {fileID: 0}
   autoTrackActiveQuest: 1
   clearOnTurnIn: 0
 --- !u!114 &856794088
@@ -389823,7 +389823,7 @@ MeshCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 5
   m_Convex: 0
   m_CookingOptions: 30
@@ -391695,7 +391695,7 @@ MonoBehaviour:
   rotateSpeed: 360
   flyAwaySpeed: 20
   pickupAudioSource: {fileID: 5871136660820984446}
-  questItem: {fileID: 11400000, guid: f62a7cb6c389bf8479db79cab43f50fa, type: 2}
+  questItem: {fileID: 11400000, guid: cfbd09c36c4a36e4cb48b1cab354528a, type: 2}
   questItemAmount: 1
 --- !u!54 &1203744154
 Rigidbody:
@@ -644530,7 +644530,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2884780614654869546, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.5000002
+      value: -2.5
       objectReference: {fileID: 0}
     - target: {fileID: 3401490498524814940, guid: a6b3597b8a3534452863a7d3b9b584de, type: 3}
       propertyPath: AnimatedTarget
@@ -678513,7 +678513,7 @@ MonoBehaviour:
   maxLockOnDistance: 30
   offset: {x: 15, y: 15, z: 10}
   size: {x: 25, y: 20, z: 25}
-  cubeCenter: {x: -282.33, y: 96.80026, z: 2.1799355}
+  cubeCenter: {x: -444.4, y: 110.05026, z: 249.57994}
   rotateEuler: {x: 0, y: 0, z: 0}
   enemyLayer:
     serializedVersion: 2
