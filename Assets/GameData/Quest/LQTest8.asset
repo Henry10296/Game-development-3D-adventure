@@ -1,5 +1,29 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9176209664401572481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children: []
+  description: 
+  guid: afd743286630f43088225551da6c0b0b
+  position: {x: 0, y: 0}
+  childNode: {fileID: 0}
+  dialogueContent: 
+  speakerAvatar: {fileID: 0}
+  speakerName: 
+  nextDialogueTree: {fileID: 0}
 --- !u!114 &-8891146155308328170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -67,14 +91,14 @@ MonoBehaviour:
   - {fileID: -2584305356133024881}
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -245.71413, y: -74.89087}
+  position: {x: -237.49998, y: -67.000046}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: 5f7c783ea511ab540adb0144865a47f5, type: 2}
-  dialogueContent: "\u90A3\u53EF\u6076\u7684\u8718\u86DB\u7CBE\u5403\u6389\u4E86\u6211\u7684\u5B69\u5B50\uFF01"
+  dialogueContent: That cursed spider demon swallowed my child whole!
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C11\u5987"
-  acceptText: "\u89E3\u6551\u5B69\u5B50"
-  declineText: "\u963F\u5F25\u6258\u4F5B"
+  speakerName: Young woman
+  acceptText: Save child
+  declineText: Amitabha Buddha
 --- !u!114 &-4242920101597403360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,18 +112,20 @@ MonoBehaviour:
   m_Name: QuestCompleteNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
   guid: 1d0640f7a5cd31845952f30e52909be6
-  position: {x: 228.37732, y: -90.28571}
+  position: {x: -159.49998, y: 503.5}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: 5f7c783ea511ab540adb0144865a47f5, type: 2}
-  completedDialogue: "\u771F\u4E0D\u77E5\u9053\u8BE5\u600E\u4E48\u611F\u8C22\u4F60\uFF0C\u54E6...\u6211\u7684\u5B69\u5B50\uFF01\u8C22\u8C22\u4F60\u5C11\u4FA0\uFF01"
-  notCompletedDialogue: "\u4ED6\u597D\u50CF\u5728\u5BF9\u9762\u7684\u6D1E\u5BA4\u91CC\uFF01"
+  completedDialogue: "I cannot express my gratitude\u2026 Oh, my child! My deepest
+    thanks to you, young hero!"
+  notCompletedDialogue: "It seems he\u2019s in the chamber on the opposite side of
+    the cavern!"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C11\u5987"
+  speakerName: Young woman
 --- !u!114 &-2584305356133024881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,13 +145,14 @@ MonoBehaviour:
   - {fileID: -4242920101597403360}
   description: 
   guid: 3c83fe6fd7ee84d46b45b39951b5922f
-  position: {x: -148.00005, y: 291.05148}
+  position: {x: -229.49998, y: 179.49997}
   quest: {fileID: 11400000, guid: 5f7c783ea511ab540adb0144865a47f5, type: 2}
-  inProgressDialogue: "\u8BF7\u4E00\u5B9A\u5E2E\u6211\u6551\u51FA\u4ED6\uFF01"
-  completedDialogue: "\u771F\u4E0D\u77E5\u9053\u8BE5\u600E\u4E48\u611F\u8C22\u4F60\uFF0C\u54E6...\u6211\u7684\u5B69\u5B50\uFF01\u8C22\u8C22\u4F60\u5C11\u4FA0\uFF01"
-  notStartedDialogue: "\u4ED6\u597D\u50CF\u5728\u5BF9\u9762\u7684\u6D1E\u5BA4\u91CC\uFF01"
+  inProgressDialogue: "I implore you\u2014please save him!"
+  completedDialogue: "I cannot express my gratitude\u2026 Oh, my child! My deepest
+    thanks to you, young hero!"
+  notStartedDialogue: He seems to be in the cave on the opposite side!
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C11\u5987"
+  speakerName: Young woman
 --- !u!114 &-840267386586293830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,11 +172,11 @@ MonoBehaviour:
   - {fileID: -5444078769603293514}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -337.71436, y: -394.85715}
+  position: {x: -300, y: -390.66678}
   childNode: {fileID: -5444078769603293514}
-  dialogueContent: "\u5C11\u4FA0\uFF0C\u5FEB\u6551\u6551\u6211\u7684\u5B69\u5B50\uFF01"
+  dialogueContent: SuYuan, please save my child!
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C11\u5987"
+  speakerName: Young woman
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -175,6 +202,7 @@ MonoBehaviour:
   - {fileID: 4492770850767086190}
   - {fileID: 3130790448462678220}
   - {fileID: 6945203123619777675}
+  - {fileID: -9176209664401572481}
   isEnd: 0
 --- !u!114 &3130790448462678220
 MonoBehaviour:

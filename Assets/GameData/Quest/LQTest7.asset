@@ -37,16 +37,16 @@ MonoBehaviour:
   m_Name: NormalDialogue
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 1
+  state: 2
   started: 0
   children: []
   description: 
   guid: b0c6cd2e21c224a67bfba8e23f7edee5
-  position: {x: -331.40466, y: 254.85718}
+  position: {x: -310.5001, y: 260.99994}
   childNode: {fileID: 0}
-  dialogueContent: "\u52AA\u529B\u6210\u4E3A\u4E2D\u539F\u7B2C\u4E00\u5251\u5BA2\u5427\uFF01"
+  dialogueContent: Strive to become the greatest assassin in the Central Plains region!
   speakerAvatar: {fileID: 0}
-  speakerName: "\u4F7F\u8005"
+  speakerName: Messenger
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &-5444078769603293514
 MonoBehaviour:
@@ -61,7 +61,7 @@ MonoBehaviour:
   m_Name: QuestAcceptNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
@@ -92,7 +92,7 @@ MonoBehaviour:
   children: []
   description: 
   guid: 1d0640f7a5cd31845952f30e52909be6
-  position: {x: 228.37732, y: -90.28571}
+  position: {x: 277.33322, y: -75.33332}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
   completedDialogue: "\u54E6\u4E0D\uFF0C\u6211\u7684\u5E08\u5085\uFF01\u4ED6....\u4ED6...\u600E\u4E48\u70BC\u6210\u9B54\u4E86\uFF01\uFF1F"
@@ -112,7 +112,7 @@ MonoBehaviour:
   m_Name: QuestCheckNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
@@ -143,11 +143,11 @@ MonoBehaviour:
   - {fileID: 2973908486202311445}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -334.2857, y: -111.15475}
-  childNode: {fileID: -5444078769603293514}
-  dialogueContent: "\u6B22\u8FCE\u6765\u5230\u5251\u5BA2\u7684\u4E16\u754C"
+  position: {x: -309.99976, y: -110.666794}
+  childNode: {fileID: 2973908486202311445}
+  dialogueContent: Welcome to the world of assassins.
   speakerAvatar: {fileID: 0}
-  speakerName: "\u4F7F\u8005"
+  speakerName: Messenger
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -174,7 +174,7 @@ MonoBehaviour:
   - {fileID: 3130790448462678220}
   - {fileID: 6945203123619777675}
   - {fileID: 2973908486202311445}
-  isEnd: 0
+  isEnd: 1
 --- !u!114 &2973908486202311445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -188,17 +188,17 @@ MonoBehaviour:
   m_Name: NormalDialogue
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 1
+  state: 2
   started: 0
   children:
   - {fileID: -6221281489229036327}
   description: 
   guid: 5e67bf037c0c3694589cc24f39a44c7b
-  position: {x: -343.2873, y: 64.14341}
-  childNode: {fileID: 0}
-  dialogueContent: "\u8BA9\u6211\u4EEC\u4E00\u8D77\u63A2\u7D22\uFF01"
+  position: {x: -318.49997, y: 93.24902}
+  childNode: {fileID: -6221281489229036327}
+  dialogueContent: Let's explore together!
   speakerAvatar: {fileID: 0}
-  speakerName: "\u4F7F\u8005"
+  speakerName: Messenger
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &3130790448462678220
 MonoBehaviour:
@@ -218,7 +218,7 @@ MonoBehaviour:
   children: []
   description: 
   guid: e4987f3fe8c7d4243b54f62e91e20f6e
-  position: {x: -897.9216, y: -190.90146}
+  position: {x: -889.3335, y: -192.66673}
   childNode: {fileID: 0}
   dialogueContent: 
   speakerAvatar: {fileID: 0}
