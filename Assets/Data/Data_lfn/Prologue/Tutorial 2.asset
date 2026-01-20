@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef738f70bef081a459755b20c813a525, type: 3}
   m_Name: Tutorial 2
   m_EditorClassIdentifier: 
-  title: 'Tutorial2: Collecting'
-  content: "\rWild herbs can be found in the wild. Press the E key to collect them."
-  videoClip: {fileID: 32900000, guid: 5027a1e641a6c7c41915b29911c98f0a, type: 3}
+  title: 'Tutorial 2: Advanced Operations'
+  content: 'Press and hold the Shift key to enter the fast running mode. When not
+    using melee weapons, pressing Shift allows you to sprint for a certain distance.
+
+    Press
+    the space bar to jump.'
+  videoClip: {fileID: 32900000, guid: f58c25ccb7aa1864db6514bde54d6609, type: 3}

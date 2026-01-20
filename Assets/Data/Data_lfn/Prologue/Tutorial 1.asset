@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef738f70bef081a459755b20c813a525, type: 3}
   m_Name: Tutorial 1
   m_EditorClassIdentifier: 
-  title: 'Tutorial 1: Basic about Movement'
-  content: 'Press W/A/S/D to move forward/left/bakcward/right.
+  title: 'Tutorial 1: Basic Operations'
+  content: 'Press and hold the W/A/S/D keys to move forward, backward, left and right.
 
-    Press shift to
-    sprint when not holding a weapon.
-
-'
-  videoClip: {fileID: 32900000, guid: b3ef99426717e0f409168d68df05bf13, type: 3}
+    When
+    encountering a person, press the Enter key to try to start a conversation with
+    them, and press the E key for the next conversation.'
+  videoClip: {fileID: 32900000, guid: 49f4d5f3d61cb2d45ae57920e78f13a1, type: 3}
