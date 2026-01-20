@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: task4
   m_EditorClassIdentifier: 
   questID: 1
-  questName: test
+  questName: Found the treasure
   questDescription: 
   questIcon: {fileID: 0}
   objectives:

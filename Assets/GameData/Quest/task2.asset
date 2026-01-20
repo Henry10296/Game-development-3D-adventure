@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: task2
   m_EditorClassIdentifier: 
   questID: 1
-  questName: "\u5E8F\u7AE0\u5236\u4F5C"
-  questDescription: "\u5E8F\u7AE0\u5236\u4F5C123"
+  questName: Flower picking
+  questDescription: 
   questIcon: {fileID: 0}
   objectives:
   - objectiveID: 1
