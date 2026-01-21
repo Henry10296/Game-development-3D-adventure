@@ -12,9 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef738f70bef081a459755b20c813a525, type: 3}
   m_Name: Tutorial 5
   m_EditorClassIdentifier: 
-  title: 'Tutorial 5: Epee Usage & Rolling'
-  content: "\rPress 2 to draw the heavy sword. The heavy sword has a slow attack
-    speed but high damage.Press the E key to pick it up, and then click the left
-    mouse button multiple times to perform the attack move.\r\nPress shift while
-    holding a weapon to roll and dodge."
-  videoClip: {fileID: 32900000, guid: 5027a1e641a6c7c41915b29911c98f0a, type: 3}
+  title: 'Tutorial 5: Guide to Subsequent Levels'
+  content: '1. Clairvoyance status: Press the V key to turn on/off Clairvoyance status.
+    Clairvoyance status can be used to find key items and paths.
+
+    2.The E key
+    can be used for various interactions, including not only communicating with NPCS
+    but also picking up items and interacting with scene objects, etc.'
+  videoClip: {fileID: 32900000, guid: c60c6cde9150b20478e92da8956ada1f, type: 3}

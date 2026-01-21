@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: "\u62FE\u53D6\u72694"
   m_EditorClassIdentifier: 
   itemID: 4
-  itemName: "\u7EA2\u8272\u82B1"
-  description: "\u91CE\u5916\u7684\u7EA2\u8272\u82B1"
+  itemName: Red flower
+  description: Red flowers in the wild.
   icon: {fileID: 21300000, guid: 15614adec7267b0408623f5b551dac36, type: 3}
   itemType: 0
   rarity: 5

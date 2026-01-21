@@ -12,8 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef738f70bef081a459755b20c813a525, type: 3}
   m_Name: Tutorial 4
   m_EditorClassIdentifier: 
-  title: 'Tutorial 4: Flexible Vision'
-  content: "\rThe V key can activate the flexible vision function. Flexible vision
-    can be used to see through the herbs existing in the scene and also to discover
-    hidden paths."
-  videoClip: {fileID: 32900000, guid: 5027a1e641a6c7c41915b29911c98f0a, type: 3}
+  title: 'Tutorial 4: Using the Epee'
+  content: Walk to the position where the heavy sword is and pick it up. Press 2
+    to draw/retract the epee. When the epee is drawn, its usage is similar to that
+    of the lightsaber. Its characteristic is that the attack damage is higher than
+    that of the lightsaber, but it is more cumbersome to use.
+  videoClip: {fileID: 32900000, guid: 92061ac01c69a7147870b1b1021ae1b8, type: 3}
