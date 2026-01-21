@@ -145,7 +145,7 @@ MonoBehaviour:
   - {fileID: -4242920101597403360}
   description: 
   guid: 3c83fe6fd7ee84d46b45b39951b5922f
-  position: {x: -229.49998, y: 179.49997}
+  position: {x: -224.0001, y: 185.97914}
   quest: {fileID: 11400000, guid: 5f7c783ea511ab540adb0144865a47f5, type: 2}
   inProgressDialogue: "I implore you\u2014please save him!"
   completedDialogue: "I cannot express my gratitude\u2026 Oh, my child! My deepest
