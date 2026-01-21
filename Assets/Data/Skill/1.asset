@@ -17,7 +17,7 @@ MonoBehaviour:
   skillIcon: {fileID: 0}
   Cost: 0
   cooldown: 0
-  damage: 50
+  damage: 500
   range: 0
   effectPrefab: {fileID: 8147570803319536380, guid: 8b7f6a371a28f2d4f9afb218e46c2597, type: 3}
   hiteffectPrefab: {fileID: 0}
