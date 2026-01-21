@@ -254785,6 +254785,7 @@ MonoBehaviour:
   pickupEffectPrefab: {fileID: 0}
   pickupAudioSource: {fileID: 0}
   itemCollectUI: {fileID: 0}
+  uiPromptPanel: {fileID: 0}
 --- !u!65 &417099010
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -371309,7 +371310,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &610262375
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452765,6 +452766,7 @@ MonoBehaviour:
   pickupEffectPrefab: {fileID: 0}
   pickupAudioSource: {fileID: 0}
   itemCollectUI: {fileID: 0}
+  uiPromptPanel: {fileID: 0}
 --- !u!65 &742002342
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -555299,6 +555301,7 @@ MonoBehaviour:
   pickupEffectPrefab: {fileID: 0}
   pickupAudioSource: {fileID: 0}
   itemCollectUI: {fileID: 0}
+  uiPromptPanel: {fileID: 0}
 --- !u!65 &865394100
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -592940,7 +592943,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3068127371217039829, guid: 2453702f712304408a4655b962cfe294, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3920509269201961993, guid: 2453702f712304408a4655b962cfe294, type: 3}
       propertyPath: m_LocalPosition.x
@@ -610987,6 +610990,7 @@ MonoBehaviour:
   pickupEffectPrefab: {fileID: 0}
   pickupAudioSource: {fileID: 957058385}
   itemCollectUI: {fileID: 0}
+  uiPromptPanel: {fileID: 0}
 --- !u!65 &957058387
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -807877,6 +807881,7 @@ MonoBehaviour:
   pickupEffectPrefab: {fileID: 0}
   pickupAudioSource: {fileID: 0}
   itemCollectUI: {fileID: 0}
+  uiPromptPanel: {fileID: 0}
 --- !u!65 &1296440633
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1058604,6 +1058609,7 @@ MonoBehaviour:
   pickupEffectPrefab: {fileID: 0}
   pickupAudioSource: {fileID: 1730569825}
   itemCollectUI: {fileID: 0}
+  uiPromptPanel: {fileID: 0}
 --- !u!65 &1730569827
 BoxCollider:
   m_ObjectHideFlags: 0

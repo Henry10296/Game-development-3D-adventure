@@ -37,7 +37,7 @@ public class TimeShiftController : MonoBehaviour
 
     void Start()
     {
-        // 1. 摄像机获取逻辑 (优先使用你拖进去的，没有拖再自动找)
+       
         if (targetCamera == null)
         {
             if (applyToAllMainCameras)
@@ -75,7 +75,6 @@ public class TimeShiftController : MonoBehaviour
 
         characterController = GetComponent<CharacterController>();
 
-        // 2. 获取 Layer ID
         hiddenLayerIndex = LayerMask.NameToLayer(hiddenLayerName);
         if (hiddenLayerIndex == -1)
         {
@@ -83,14 +82,13 @@ public class TimeShiftController : MonoBehaviour
             return;
         }
 
-        // 3. 初始化：默认看不见隐藏层
-        // 使用 targetCamera 而不是 mainCam
+     
         ApplyCullingMask(false);
 
-        // 4. 物理：忽略碰撞
+        
         Physics.IgnoreLayerCollision(this.gameObject.layer, hiddenLayerIndex, true);
 
-        // 5. 特效归零
+       
         if (timeShiftVolume != null) timeShiftVolume.weight = 0;
     }
 
