@@ -67,12 +67,12 @@ MonoBehaviour:
   - {fileID: -2584305356133024881}
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -261.71426, y: -100.42799}
+  position: {x: -252.75008, y: -78}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: f06c08cb3ad59fa46855c5f95aa3643f, type: 2}
   dialogueContent: "\u4E0D\u8FC7...\u8001\u592B\u6700\u8FD1\u4E22\u4E86\u4E00\u4EF6\u5B9D\u7269\uFF0C\u5927\u6982...\u5927\u6982\u5728\u897F\u8FB9\u7684\u6843\u82B1\u575E\u4E0A\u3002\u54C8\u54C8\uFF0C\u53EF\u5426\u5E2E\u8001\u592B\u5BFB\u6765\uFF1F"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u65B9\u4E08"
+  speakerName: Abbot
   acceptText: "\u5BFB\u627E\u5B9D\u7269"
   declineText: "\u7231\u8C01\u8C01"
 --- !u!114 &-4242920101597403360
@@ -145,11 +145,11 @@ MonoBehaviour:
   - {fileID: -5444078769603293514}
   description: 
   guid: 9cd24208088828f46ba2c16b77e4f438
-  position: {x: -381.08673, y: -226.31018}
+  position: {x: -365.00003, y: -218.49998}
   childNode: {fileID: -5444078769603293514}
   dialogueContent: "\u6211\u53EF\u4EE5\u6211\u53EF\u5E26\u4F60\u53BB\u4E00\u4E2A\u5730\u65B9\uFF0C\u51FB\u8D25\u90A3\u91CC\u7684\u5251\u5BA2\uFF0C\u4F60\u624D\u80FD\u79F0\u5F97\u4E0A\u4E2D\u539F\u7B2C\u4E00\u5251\u4ED9\uFF01"
   speakerAvatar: {fileID: 0}
-  speakerName: 
+  speakerName: Abbot
   nextDialogueTree: {fileID: 0}
 --- !u!114 &-840267386586293830
 MonoBehaviour:
@@ -170,11 +170,11 @@ MonoBehaviour:
   - {fileID: 1261754976256153513}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -387.4775, y: -532.25116}
+  position: {x: -373.00003, y: -524.5}
   childNode: {fileID: 1261754976256153513}
   dialogueContent: "\u5C0F\u4F19\u5B50\uFF0C\u6211\u770B\u4F60\u5251\u6C14\u903C\u4EBA"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u65B9\u4E08"
+  speakerName: Abbot
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -222,11 +222,11 @@ MonoBehaviour:
   - {fileID: -1021263596233479947}
   description: 
   guid: b4f0a2b2951044148a115e66a7a673cd
-  position: {x: -416.58948, y: -388.8287}
+  position: {x: -408.50003, y: -381}
   childNode: {fileID: -1021263596233479947}
   dialogueContent: "\u4E0D\u8FC7\u60F3\u8981\u7EC3\u5C31\u7EDD\u4E16\u5251\u672F\uFF0C\u8FD9\u91CC\u6015\u4E0D\u662F\u4F60\u7684\u7528\u6B66\u4E4B\u5730\u554A\u54C8\u54C8\u54C8"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u65B9\u4E08"
+  speakerName: Abbot
   nextDialogueTree: {fileID: 0}
 --- !u!114 &3130790448462678220
 MonoBehaviour:

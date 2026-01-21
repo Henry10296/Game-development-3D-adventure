@@ -13,17 +13,10 @@ MonoBehaviour:
   m_Name: task5
   m_EditorClassIdentifier: 
   questID: 1
-  questName: test
+  questName: 
   questDescription: 
   questIcon: {fileID: 0}
-  objectives:
-  - objectiveID: 1
-    type: 0
-    description: 1
-    targetItem: {fileID: 11400000, guid: 951823bca6ff5be49b3e797169d7ee98, type: 2}
-    targetNPCID: 
-    targetEnemyID: 
-    requiredAmount: 1
+  objectives: []
   prerequisiteQuests: []
   experienceReward: 0
   goldReward: 0

@@ -66,14 +66,14 @@ MonoBehaviour:
   children: []
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -375.9999, y: -54.749973}
+  position: {x: -378.5, y: -205.06761}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: f48db2d6c9598430d8836ae541152a3d, type: 2}
-  dialogueContent: "\u6709\u8FD9\u4E2A\u80C6\u91CF\u53BB\u6311\u6218\u5929\u547D\u4EBA\u5417"
+  dialogueContent: Do you have the courage to challenge Wukong?
   speakerAvatar: {fileID: 0}
-  speakerName: "\u65B9\u4E08"
-  acceptText: "\u524D\u5F80\u5E99\u5B87"
-  declineText: "\u79BB\u5F00"
+  speakerName: Abbot
+  acceptText: Go to the temple
+  declineText: Next time
 --- !u!114 &-4242920101597403360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87,7 +87,7 @@ MonoBehaviour:
   m_Name: QuestCompleteNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
@@ -112,7 +112,7 @@ MonoBehaviour:
   m_Name: QuestCheckNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
@@ -143,11 +143,13 @@ MonoBehaviour:
   - {fileID: 2389863125835691643}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -376, y: -401.5708}
+  position: {x: -368, y: -539.4255}
   childNode: {fileID: 2389863125835691643}
-  dialogueContent: "\u4F60\u597D\u5929\u547D\u4EBA\uFF0C\u6211\u4EEC\u53C8\u89C1\u9762\u4E86\uFF0C\u60F3\u8981\u7EC3\u5C31\u5251\u672F\u5927\u6CD5\uFF0C\u5E99\u91CC\u7684\u5927\u5723\u4F1A\u4E3A\u4F60\u63D0\u4F9B\u6307\u5F15"
+  dialogueContent: Greetings, Chosen One. Our paths cross once more. Should you seek
+    to master the ultimate sword techniques, the Great Sage within this temple shall
+    offer you guidance.
   speakerAvatar: {fileID: 0}
-  speakerName: "\u65B9\u4E08"
+  speakerName: Abbot
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -194,11 +196,12 @@ MonoBehaviour:
   - {fileID: -5444078769603293514}
   description: 
   guid: 37a31c68e08ea4862bb4740273c8779e
-  position: {x: -392, y: -240.86346}
+  position: {x: -360, y: -347}
   childNode: {fileID: -5444078769603293514}
-  dialogueContent: "\u5982\u679C\u4F60\u613F\u610F\u5B66\u4E60\u4E0B\u4E00\u4E2A\u5251\u672F\uFF0C\u8BF7\u524D\u5F80\u5E99\u5B87\u4E0E\u4ED6\u5207\u78CB\u5207\u78CB\u5427\uFF01"
+  dialogueContent: If you are willing to learn the next technique, please go to the
+    temple and spar with him!
   speakerAvatar: {fileID: 0}
-  speakerName: "\u65B9\u4E08"
+  speakerName: Abbot
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &3130790448462678220
 MonoBehaviour:
