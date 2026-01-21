@@ -61,16 +61,17 @@ MonoBehaviour:
   m_Name: NormalDialogue
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 1
+  state: 2
   started: 0
-  children: []
+  children:
+  - {fileID: -1300060337321012106}
   description: 
   guid: a16947d7dc3737f47b5f71c0658a792c
-  position: {x: -335.5226, y: -13.280105}
-  childNode: {fileID: 0}
-  dialogueContent: 
+  position: {x: -338.1068, y: -40.96398}
+  childNode: {fileID: -1300060337321012106}
+  dialogueContent: "Oh no\u2014the Wolf Clan's guards ahead!"
   speakerAvatar: {fileID: 0}
-  speakerName: 
+  speakerName: Envoy
   nextDialogueTree: {fileID: 0}
 --- !u!114 &-5444078769603293514
 MonoBehaviour:
@@ -85,7 +86,7 @@ MonoBehaviour:
   m_Name: QuestAcceptNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
@@ -111,7 +112,7 @@ MonoBehaviour:
   m_Name: QuestCompleteNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
@@ -136,7 +137,7 @@ MonoBehaviour:
   m_Name: QuestCheckNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 2
+  state: 1
   started: 0
   children: []
   description: 
@@ -148,7 +149,7 @@ MonoBehaviour:
   notStartedDialogue: "\u4ED6\u597D\u50CF\u5728\u5BF9\u9762\u7684\u6D1E\u5BA4\u91CC\uFF01"
   speakerAvatar: {fileID: 0}
   speakerName: "\u5C11\u5987"
---- !u!114 &-840267386586293830
+--- !u!114 &-1300060337321012106
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -165,12 +166,39 @@ MonoBehaviour:
   started: 0
   children: []
   description: 
+  guid: ed8003523e5cc2f428d7b7485c769203
+  position: {x: -349.23688, y: 151.05875}
+  childNode: {fileID: 0}
+  dialogueContent: Crouching and moving stealthily can lower your chances of being
+    spotted!
+  speakerAvatar: {fileID: 0}
+  speakerName: Envoy
+  nextDialogueTree: {fileID: 0}
+--- !u!114 &-840267386586293830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 2
+  started: 0
+  children:
+  - {fileID: 3346383519221752624}
+  description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
   position: {x: -337.71436, y: -394.85715}
-  childNode: {fileID: -5444078769603293514}
-  dialogueContent: "\u5C11\u4FA0\uFF0C\u5FEB\u6551\u6551\u6211\u7684\u5B69\u5B50\uFF01"
+  childNode: {fileID: 3346383519221752624}
+  dialogueContent: "Turn right just past the altar\u2014you\u2019ll see it.\nAnd
+    be careful, alright?"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C11\u5987"
+  speakerName: Envoy
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -198,6 +226,7 @@ MonoBehaviour:
   - {fileID: 6945203123619777675}
   - {fileID: 3346383519221752624}
   - {fileID: -5996691452737252316}
+  - {fileID: -1300060337321012106}
   isEnd: 0
 --- !u!114 &3130790448462678220
 MonoBehaviour:
@@ -236,16 +265,18 @@ MonoBehaviour:
   m_Name: NormalDialogue
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 1
+  state: 2
   started: 0
-  children: []
+  children:
+  - {fileID: -5996691452737252316}
   description: 
   guid: 69e174e9ce07f3c499c40753e7e5e437
   position: {x: -340.08282, y: -221.52162}
-  childNode: {fileID: 0}
-  dialogueContent: 
+  childNode: {fileID: -5996691452737252316}
+  dialogueContent: "You can light some incense up ahead\u2026\ntake a breath, catch
+    your strength."
   speakerAvatar: {fileID: 0}
-  speakerName: 
+  speakerName: Envoy
   nextDialogueTree: {fileID: 0}
 --- !u!114 &4492770850767086190
 MonoBehaviour:
