@@ -13,14 +13,15 @@ MonoBehaviour:
   m_Name: task1
   m_EditorClassIdentifier: 
   questID: 1
-  questName: 
-  questDescription: 
+  questName: Rescue the Master
+  questDescription: The master is trapped beneath the copper vat. Lift it up and
+    see what appears.
   questIcon: {fileID: 0}
   objectives:
   - objectiveID: 1
     type: 0
     description: 
-    targetItem: {fileID: 11400000, guid: f62a7cb6c389bf8479db79cab43f50fa, type: 2}
+    targetItem: {fileID: 11400000, guid: 054167f1e062e7a4f983a8c619542587, type: 2}
     targetNPCID: 
     targetEnemyID: 
     requiredAmount: 1

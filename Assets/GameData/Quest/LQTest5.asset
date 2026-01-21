@@ -176,7 +176,7 @@ MonoBehaviour:
   - {fileID: 3130790448462678220}
   - {fileID: 6945203123619777675}
   - {fileID: 2389863125835691643}
-  isEnd: 0
+  isEnd: 1
 --- !u!114 &2389863125835691643
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -70,11 +70,13 @@ MonoBehaviour:
   position: {x: -252.75008, y: -78}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: f06c08cb3ad59fa46855c5f95aa3643f, type: 2}
-  dialogueContent: "\u4E0D\u8FC7...\u8001\u592B\u6700\u8FD1\u4E22\u4E86\u4E00\u4EF6\u5B9D\u7269\uFF0C\u5927\u6982...\u5927\u6982\u5728\u897F\u8FB9\u7684\u6843\u82B1\u575E\u4E0A\u3002\u54C8\u54C8\uFF0C\u53EF\u5426\u5E2E\u8001\u592B\u5BFB\u6765\uFF1F"
+  dialogueContent: "However\u2026 I has misplaced a treasure. Roughly\u2026 very
+    roughly\u2026 it should be in Peach Blossom Cove, to the west.\nHahaha\u2014would
+    you retrieve it for me?"
   speakerAvatar: {fileID: 0}
   speakerName: Abbot
-  acceptText: "\u5BFB\u627E\u5B9D\u7269"
-  declineText: "\u7231\u8C01\u8C01"
+  acceptText: Find it!
+  declineText: whatever
 --- !u!114 &-4242920101597403360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,18 +90,18 @@ MonoBehaviour:
   m_Name: QuestCompleteNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 1
+  state: 2
   started: 0
   children: []
   description: 
   guid: 1d0640f7a5cd31845952f30e52909be6
-  position: {x: 205.748, y: -115.428604}
+  position: {x: 214.00008, y: -102.66666}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: f06c08cb3ad59fa46855c5f95aa3643f, type: 2}
   completedDialogue: "\u771F\u662F\u597D\u773C\u529B\u5C11\u4FA0\uFF01"
-  notCompletedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u5B8C\u6210\u4EFB\u52A1\u76EE\u6807"
+  notCompletedDialogue: ...
   speakerAvatar: {fileID: 0}
-  speakerName: "\u65B9\u4E08"
+  speakerName: Abbot
 --- !u!114 &-2584305356133024881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,13 +121,14 @@ MonoBehaviour:
   - {fileID: -4242920101597403360}
   description: 
   guid: 3c83fe6fd7ee84d46b45b39951b5922f
-  position: {x: -181.52011, y: 275.83713}
+  position: {x: -173.71428, y: 285.4388}
   quest: {fileID: 11400000, guid: f06c08cb3ad59fa46855c5f95aa3643f, type: 2}
-  inProgressDialogue: "\u897F\u5317\u8FB9\u7684\u4F5B\u50CF\u4F1A\u4E3A\u4F60\u63D0\u4F9B\u6307\u5F15"
-  completedDialogue: "\u771F\u662F\u597D\u773C\u529B\u5C11\u4FA0\uFF01\u90A3...\u5C31\u968F\u8001\u592B\u6765\u5427"
-  notStartedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u63A5\u53D7\u8FD9\u4E2A\u4EFB\u52A1"
+  inProgressDialogue: The Buddha statue to the northwest will guide your way.
+  completedDialogue: "Ah! Sharp eyes, my hero.\nVery sharp indeed. Then\u2026come
+    on! "
+  notStartedDialogue: ...
   speakerAvatar: {fileID: 0}
-  speakerName: "\u65B9\u4E08"
+  speakerName: Abbot
 --- !u!114 &-1021263596233479947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,7 +150,9 @@ MonoBehaviour:
   guid: 9cd24208088828f46ba2c16b77e4f438
   position: {x: -365.00003, y: -218.49998}
   childNode: {fileID: -5444078769603293514}
-  dialogueContent: "\u6211\u53EF\u4EE5\u6211\u53EF\u5E26\u4F60\u53BB\u4E00\u4E2A\u5730\u65B9\uFF0C\u51FB\u8D25\u90A3\u91CC\u7684\u5251\u5BA2\uFF0C\u4F60\u624D\u80FD\u79F0\u5F97\u4E0A\u4E2D\u539F\u7B2C\u4E00\u5251\u4ED9\uFF01"
+  dialogueContent: "Still\u2026 I can take you somewhere else. Defeat the swordsman
+    there\u2014 only then could you even dream of calling yourself the greatest Sword
+    Immortal of the Central Plains."
   speakerAvatar: {fileID: 0}
   speakerName: Abbot
   nextDialogueTree: {fileID: 0}
@@ -172,7 +177,7 @@ MonoBehaviour:
   guid: 05e19aba2a91ac94bb082cc66ac8a705
   position: {x: -373.00003, y: -524.5}
   childNode: {fileID: 1261754976256153513}
-  dialogueContent: "\u5C0F\u4F19\u5B50\uFF0C\u6211\u770B\u4F60\u5251\u6C14\u903C\u4EBA"
+  dialogueContent: "Ha! Young man\u2026 that sword aura of yours is sharp!"
   speakerAvatar: {fileID: 0}
   speakerName: Abbot
   nextDialogueTree: {fileID: 11400000}
@@ -222,9 +227,10 @@ MonoBehaviour:
   - {fileID: -1021263596233479947}
   description: 
   guid: b4f0a2b2951044148a115e66a7a673cd
-  position: {x: -408.50003, y: -381}
+  position: {x: -411.05957, y: -367.8988}
   childNode: {fileID: -1021263596233479947}
-  dialogueContent: "\u4E0D\u8FC7\u60F3\u8981\u7EC3\u5C31\u7EDD\u4E16\u5251\u672F\uFF0C\u8FD9\u91CC\u6015\u4E0D\u662F\u4F60\u7684\u7528\u6B66\u4E4B\u5730\u554A\u54C8\u54C8\u54C8"
+  dialogueContent: "But if you\u2019re aiming for true, peerless sword mastery, then
+    I\u2019m afraid this place isn\u2019t where you belong. Hahaha!"
   speakerAvatar: {fileID: 0}
   speakerName: Abbot
   nextDialogueTree: {fileID: 0}

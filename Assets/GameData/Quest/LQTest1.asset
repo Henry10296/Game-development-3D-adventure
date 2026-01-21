@@ -67,14 +67,16 @@ MonoBehaviour:
   - {fileID: -2584305356133024881}
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -253.90866, y: -80.948616}
+  position: {x: -248.29602, y: -75.15313}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
-  dialogueContent: "\u4ED6\u4E00\u76F4\u5728\u524D\u9762\u7684\u5E99\u5B87\u91CC\u4FEE\u70BC\uFF0C\u4F46\u662F\u524D\u4E00\u9635\u597D\u4F3C\u8D70\u706B\u5165\u9B54\uFF0C\u88AB\u56F0\u5728\u90A3\u94DC\u7F38\u4E0B"
+  dialogueContent: "He\u2019s been training in the temple up ahead. But not long
+    ago\u2026 something went wrong. Qi backlash, I think. Now he\u2019s trapped under
+    that huge bronze cauldron."
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C0F\u987D\u7AE5"
-  acceptText: "\u89E3\u6551\u5E08\u5085"
-  declineText: "\u793C\u8C8C\u62D2\u7EDD"
+  speakerName: Kid
+  acceptText: Rescue
+  declineText: Refuse
 --- !u!114 &-4242920101597403360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -96,10 +98,11 @@ MonoBehaviour:
   position: {x: 228.37732, y: -90.28571}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
-  completedDialogue: "\u54E6\u4E0D\uFF0C\u6211\u7684\u5E08\u5085\uFF01\u4ED6....\u4ED6...\u600E\u4E48\u70BC\u6210\u9B54\u4E86\uFF01\uFF1F"
-  notCompletedDialogue: "\u6380\u5F00\u94DC\u7F38\uFF0C\u4ED6\u5C31\u5728\u90A3\u4E0B\u9762!"
+  completedDialogue: "Oh no\u2026 Master\u2026 my master! H-he\u2026 he\u2019s changed\u2026
+    He\u2019s turned into a demon?! The demonic aura here is way too strong\u2026"
+  notCompletedDialogue: "Lift the bronze cauldron. He\u2019s right under it!"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C0F\u987D\u7AE5"
+  speakerName: Kid
 --- !u!114 &-2584305356133024881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,11 +124,12 @@ MonoBehaviour:
   guid: 3c83fe6fd7ee84d46b45b39951b5922f
   position: {x: -148.00005, y: 291.05148}
   quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
-  inProgressDialogue: "\u8BF7\u4E00\u5B9A\u5E2E\u6211\u6551\u51FA\u4ED6\uFF01"
-  completedDialogue: "\u54E6\u4E0D\uFF0C\u6211\u7684\u5E08\u5085\uFF01\u4ED6....\u4ED6...\u600E\u4E48\u70BC\u6210\u9B54\u4E86\uFF01\uFF1F\u8FD9\u9644\u8FD1\u7684\u9B54\u6C14\u592A\u91CD\u4E86..."
-  notStartedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u63A5\u53D7\u8FD9\u4E2A\u4EFB\u52A1"
+  inProgressDialogue: "Please\u2014he doesn\u2019t have much time!"
+  completedDialogue: "Oh no\u2026 Master\u2026 my master! H-he\u2026 he\u2019s changed\u2026
+    He\u2019s turned into a demon?! The demonic aura here is way too strong\u2026"
+  notStartedDialogue: "\u2026Will you still help me?"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C0F\u987D\u7AE5"
+  speakerName: Kid
 --- !u!114 &-840267386586293830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -147,9 +151,9 @@ MonoBehaviour:
   guid: 05e19aba2a91ac94bb082cc66ac8a705
   position: {x: -337.71436, y: -394.85715}
   childNode: {fileID: -5444078769603293514}
-  dialogueContent: "\u5C11\u4FA0\uFF0C\u5FEB\u6551\u6551\u6211\u7684\u5E08\u5085\uFF01"
+  dialogueContent: "Hey\u2014hero! Please, you\u2019ve gotta help me!"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C0F\u987D\u7AE5"
+  speakerName: Kid
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:

@@ -67,14 +67,16 @@ MonoBehaviour:
   - {fileID: -2584305356133024881}
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -261.75003, y: -183.00009}
+  position: {x: -251.46947, y: -162.83673}
   childNode: {fileID: -2584305356133024881}
   quest: {fileID: 11400000, guid: 8162ad8d0f7673c469d6f94f48833941, type: 2}
-  dialogueContent: "\u4ED6\u4EEC\u88AB\u65E0\u6076\u4E0D\u4F5C\u7684\u72FC\u65CF\u56F0\u5728\u4E86\u6751\u5E84\u91CC\uFF01\u4F60\u6700\u5389\u5BB3\uFF0C\u53EF\u4EE5\u5E2E\u6211\u89E3\u6551\u4ED6\u4EEC\u5417\uFF1F"
+  dialogueContent: "Please, you\u2019ve gotta help my family! They\u2019re trapped
+    in the village\u2014 the Wolf Clan has taken over. They\u2019re evil, all of
+    them!"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C0F\u987D\u7AE5"
-  acceptText: "\u89E3\u6551\u6751\u6C11"
-  declineText: "\u793C\u8C8C\u62D2\u7EDD"
+  speakerName: Brat
+  acceptText: Rescue!
+  declineText: Refuse
 --- !u!114 &-4242920101597403360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93,13 +95,16 @@ MonoBehaviour:
   children: []
   description: 
   guid: 1d0640f7a5cd31845952f30e52909be6
-  position: {x: 211.44896, y: -97.71423}
+  position: {x: 206.56125, y: -63.72453}
   childNode: {fileID: 0}
   quest: {fileID: 11400000, guid: 8162ad8d0f7673c469d6f94f48833941, type: 2}
-  completedDialogue: "\u8C22\u8C22\u4F60\u6551\u4E86\u6211\u7684\u5BB6\u4EBA\uFF01\u8FD9\u8FB9\u4F60\u53EF\u4EE5\u76F4\u63A5\u4F20\u9001\u56DE\u5C71\u4E0B\uFF0C\u597D\u50CF\u6709\u4F4D\u65B9\u4E08\u5728\u627E\u4F60\u3002"
-  notCompletedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u5B8C\u6210\u4EFB\u52A1\u76EE\u6807"
+  completedDialogue: "You did it! Thank you! You saved my family!\nOh\u2014and over
+    here, you can teleport straight back down the mountain. Someone\u2019s been asking
+    for you\u2026 I think it was an abbot."
+  notCompletedDialogue: "You\u2019re the strongest one I know!\nCan you save them?
+    Please?"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C0F\u987D\u7AE5"
+  speakerName: Brat
 --- !u!114 &-2584305356133024881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119,13 +124,19 @@ MonoBehaviour:
   - {fileID: -4242920101597403360}
   description: 
   guid: 3c83fe6fd7ee84d46b45b39951b5922f
-  position: {x: -187.8884, y: 260.90485}
+  position: {x: -184.20242, y: 278.35315}
   quest: {fileID: 11400000, guid: 8162ad8d0f7673c469d6f94f48833941, type: 2}
-  inProgressDialogue: "\u542C\u8BF4\u70B9\u71C3\u4E09\u5EA7\u796D\u53F0\uFF0C\u53EF\u4EE5\u627E\u5230\u5E55\u540E\u5143\u51F6\uFF01"
-  completedDialogue: "\u8C22\u8C22\u4F60\u6551\u4E86\u6211\u7684\u5BB6\u4EBA\uFF01\u8FD9\u8FB9\u4F60\u53EF\u4EE5\u76F4\u63A5\u4F20\u9001\u56DE\u5C71\u4E0B\uFF0C\u597D\u50CF\u6709\u4F4D\u65B9\u4E08\u5728\u627E\u4F60\u3002"
-  notStartedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u63A5\u53D7\u8FD9\u4E2A\u4EFB\u52A1"
+  inProgressDialogue: 'I heard if you light three altars, you can summon
+
+    the
+    one pulling the strings behind all this.'
+  completedDialogue: "You did it! Thank you! You saved my family!\nOh\u2014and over
+    here, you can teleport straight back down the mountain. Someone\u2019s been asking
+    for you\u2026 I think it was an abbot."
+  notStartedDialogue: "You\u2019re the strongest one I know!\nCan you save them?
+    Please?"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C0F\u987D\u7AE5"
+  speakerName: Brat
 --- !u!114 &-840267386586293830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,11 +156,11 @@ MonoBehaviour:
   - {fileID: -5444078769603293514}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -330.59082, y: -538.5815}
+  position: {x: -326.8775, y: -524.82654}
   childNode: {fileID: -5444078769603293514}
-  dialogueContent: "\u5C11\u4FA0\uFF01\u53C8\u662F\u6211\uFF01\u8BF7\u4F60\u6551\u6551\u6211\u7684\u5BB6\u4EBA\u4EEC\uFF01"
+  dialogueContent: "Hero! Hey\u2014hero! It\u2019s me again!"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u5C0F\u987D\u7AE5"
+  speakerName: Brat
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:

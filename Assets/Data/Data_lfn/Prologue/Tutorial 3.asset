@@ -12,8 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef738f70bef081a459755b20c813a525, type: 3}
   m_Name: Tutorial 3
   m_EditorClassIdentifier: 
-  title: 'Tutorial 3: Light Sword Usage'
-  content: "\rPress 1 to draw the light sword.The light sword has a relatively fast
-    attack speed and low damage. Press the E key to pick it up, and then click the
-    left mouse button multiple times to perform the attack move."
-  videoClip: {fileID: 32900000, guid: 5027a1e641a6c7c41915b29911c98f0a, type: 3}
+  title: 'Tutorial 3: Using a Light Sword'
+  content: 'Walk to the location where the light sword is and pick it up. Press 1
+    to pull out/retract the lightsaber. When the lightsaber is in the pulled state,
+    tapping the left button repeatedly can perform various attack actions.
+
+    When
+    the weapon is pulled out, press Shift to roll, which can be used to dodge enemy
+    attacks.'
+  videoClip: {fileID: 32900000, guid: 75563c2cc0ffc75448dd2e64798b9bef, type: 3}

@@ -42,12 +42,37 @@ MonoBehaviour:
   children: []
   description: 
   guid: b0c6cd2e21c224a67bfba8e23f7edee5
-  position: {x: -310.5001, y: 260.99994}
+  position: {x: 515.95, y: 251.30005}
   childNode: {fileID: 0}
-  dialogueContent: Strive to become the greatest assassin in the Central Plains region!
+  dialogueContent: 
   speakerAvatar: {fileID: 0}
-  speakerName: Messenger
-  nextDialogueTree: {fileID: 11400000}
+  speakerName: 
+  nextDialogueTree: {fileID: 0}
+--- !u!114 &-5852371110527668590
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children: []
+  description: 
+  guid: fd3c7d4fdbf3d6f4da721aff33557fc9
+  position: {x: -203.55716, y: 81.71429}
+  childNode: {fileID: 0}
+  dialogueContent: "Hurry along and return the treasure to the elder.\nHe\u2019s
+    waiting for you!"
+  speakerAvatar: {fileID: 0}
+  speakerName: Envoy
+  nextDialogueTree: {fileID: 0}
 --- !u!114 &-5444078769603293514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66,14 +91,14 @@ MonoBehaviour:
   children: []
   description: 
   guid: 012669c018ca77b48aaf8e4da749cd25
-  position: {x: -228.73535, y: 411.25092}
+  position: {x: 211.52615, y: 198.88399}
   childNode: {fileID: -2584305356133024881}
-  quest: {fileID: 11400000, guid: 2d434b813ffebbf4f958cee623243dc6, type: 2}
-  dialogueContent: "\u5F80\u524D\u8D70\u8D70\u5B66\u4E60\u66F4\u591A\u7684\u77E5\u8BC6\u5427"
+  quest: {fileID: 11400000, guid: 5f7c783ea511ab540adb0144865a47f5, type: 2}
+  dialogueContent: "\u90A3\u53EF\u6076\u7684\u8718\u86DB\u7CBE\u5403\u6389\u4E86\u6211\u7684\u5B69\u5B50\uFF01"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u4F7F\u8005"
-  acceptText: 
-  declineText: "\u793C\u8C8C\u62D2\u7EDD"
+  speakerName: "\u5C11\u5987"
+  acceptText: "\u89E3\u6551\u5B69\u5B50"
+  declineText: "\u963F\u5F25\u6258\u4F5B"
 --- !u!114 &-4242920101597403360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87,18 +112,44 @@ MonoBehaviour:
   m_Name: QuestCompleteNode
   m_EditorClassIdentifier: 
   nodeTree: {fileID: 11400000}
-  state: 1
+  state: 2
   started: 0
   children: []
   description: 
   guid: 1d0640f7a5cd31845952f30e52909be6
   position: {x: 228.37732, y: -90.28571}
   childNode: {fileID: 0}
-  quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
-  completedDialogue: "\u54E6\u4E0D\uFF0C\u6211\u7684\u5E08\u5085\uFF01\u4ED6....\u4ED6...\u600E\u4E48\u70BC\u6210\u9B54\u4E86\uFF01\uFF1F"
-  notCompletedDialogue: "\u6380\u5F00\u94DC\u7F38\uFF0C\u4ED6\u5C31\u5728\u90A3\u4E0B\u9762!"
+  quest: {fileID: 11400000, guid: 5f7c783ea511ab540adb0144865a47f5, type: 2}
+  completedDialogue: "\u771F\u4E0D\u77E5\u9053\u8BE5\u600E\u4E48\u611F\u8C22\u4F60\uFF0C\u54E6...\u6211\u7684\u5B69\u5B50\uFF01\u8C22\u8C22\u4F60\u5C11\u4FA0\uFF01"
+  notCompletedDialogue: "\u4ED6\u597D\u50CF\u5728\u5BF9\u9762\u7684\u6D1E\u5BA4\u91CC\uFF01"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u4F7F\u8005"
+  speakerName: "\u5C11\u5987"
+--- !u!114 &-3540981300790547068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
+  m_Name: NormalDialogue
+  m_EditorClassIdentifier: 
+  nodeTree: {fileID: 11400000}
+  state: 1
+  started: 0
+  children:
+  - {fileID: -5852371110527668590}
+  description: 
+  guid: df2d9a3d3cb5d9b4fbfbfa7aed817c3c
+  position: {x: -183.94098, y: -95.44116}
+  childNode: {fileID: 0}
+  dialogueContent: "It\u2019s right under the ladder on your left\u2014go check it
+    out."
+  speakerAvatar: {fileID: 0}
+  speakerName: Envoy
+  nextDialogueTree: {fileID: 0}
 --- !u!114 &-2584305356133024881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -117,13 +168,13 @@ MonoBehaviour:
   children: []
   description: 
   guid: 3c83fe6fd7ee84d46b45b39951b5922f
-  position: {x: 447.42834, y: 481.71417}
-  quest: {fileID: 11400000, guid: 2ada0bf67f911e24b86dce610c7f389d, type: 2}
+  position: {x: -148.00005, y: 291.05148}
+  quest: {fileID: 11400000, guid: 5f7c783ea511ab540adb0144865a47f5, type: 2}
   inProgressDialogue: "\u8BF7\u4E00\u5B9A\u5E2E\u6211\u6551\u51FA\u4ED6\uFF01"
-  completedDialogue: "\u54E6\u4E0D\uFF0C\u6211\u7684\u5E08\u5085\uFF01\u4ED6....\u4ED6...\u600E\u4E48\u70BC\u6210\u9B54\u4E86\uFF01\uFF1F\u8FD9\u9644\u8FD1\u7684\u9B54\u6C14\u592A\u91CD\u4E86..."
-  notStartedDialogue: "\u4F60\u8FD8\u6CA1\u6709\u63A5\u53D7\u8FD9\u4E2A\u4EFB\u52A1"
+  completedDialogue: "\u771F\u4E0D\u77E5\u9053\u8BE5\u600E\u4E48\u611F\u8C22\u4F60\uFF0C\u54E6...\u6211\u7684\u5B69\u5B50\uFF01\u8C22\u8C22\u4F60\u5C11\u4FA0\uFF01"
+  notStartedDialogue: "\u4ED6\u597D\u50CF\u5728\u5BF9\u9762\u7684\u6D1E\u5BA4\u91CC\uFF01"
   speakerAvatar: {fileID: 0}
-  speakerName: "\u4F7F\u8005"
+  speakerName: "\u5C11\u5987"
 --- !u!114 &-840267386586293830
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -140,14 +191,14 @@ MonoBehaviour:
   state: 2
   started: 0
   children:
-  - {fileID: 2973908486202311445}
+  - {fileID: -3540981300790547068}
   description: 
   guid: 05e19aba2a91ac94bb082cc66ac8a705
-  position: {x: -318.49997, y: -103.00001}
+  position: {x: -173.33728, y: -260.3772}
   childNode: {fileID: -5444078769603293514}
-  dialogueContent: Welcome to the world of assassins.
+  dialogueContent: "Hero!\nI\u2019ve set up the teleportation portal for you."
   speakerAvatar: {fileID: 0}
-  speakerName: Messenger
+  speakerName: Envoy
   nextDialogueTree: {fileID: 11400000}
 --- !u!114 &11400000
 MonoBehaviour:
@@ -159,7 +210,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 25b4982909281474292f6b641959c4ab, type: 3}
-  m_Name: LQTest7
+  m_Name: LQTest11
   m_EditorClassIdentifier: 
   rootNode: {fileID: -840267386586293830}
   treeState: 1
@@ -173,33 +224,9 @@ MonoBehaviour:
   - {fileID: 4492770850767086190}
   - {fileID: 3130790448462678220}
   - {fileID: 6945203123619777675}
-  - {fileID: 2973908486202311445}
+  - {fileID: -5852371110527668590}
+  - {fileID: -3540981300790547068}
   isEnd: 0
---- !u!114 &2973908486202311445
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 41679e876dcb4819b43e36a540f9fc41, type: 3}
-  m_Name: NormalDialogue
-  m_EditorClassIdentifier: 
-  nodeTree: {fileID: 11400000}
-  state: 1
-  started: 0
-  children:
-  - {fileID: -6221281489229036327}
-  description: 
-  guid: 5e67bf037c0c3694589cc24f39a44c7b
-  position: {x: -318.49997, y: 93.24902}
-  childNode: {fileID: 0}
-  dialogueContent: Let's explore together!
-  speakerAvatar: {fileID: 0}
-  speakerName: Messenger
-  nextDialogueTree: {fileID: 11400000}
 --- !u!114 &3130790448462678220
 MonoBehaviour:
   m_ObjectHideFlags: 0
