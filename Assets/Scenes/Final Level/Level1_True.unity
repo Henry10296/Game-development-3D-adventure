@@ -254171,7 +254171,7 @@ Transform:
   m_GameObject: {fileID: 776369681}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -447.5, y: 115.54, z: 254.02}
+  m_LocalPosition: {x: -200.64, y: 63.82, z: 137.91}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -681310,7 +681310,7 @@ MonoBehaviour:
   maxLockOnDistance: 30
   offset: {x: 15, y: 15, z: 10}
   size: {x: 25, y: 20, z: 25}
-  cubeCenter: {x: -447.5, y: 116.09026, z: 259.99994}
+  cubeCenter: {x: -200.64, y: 64.37026, z: 143.88994}
   rotateEuler: {x: 0, y: 0, z: 0}
   enemyLayer:
     serializedVersion: 2

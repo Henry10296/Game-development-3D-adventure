@@ -325,13 +325,14 @@ MonoBehaviour:
     alone along the ancient road in wind and snow, a sword planted behind him.  \r\n\r\nIn
     a distant teahouse, a storyteller bangs the table:  \r\n\r\n\u201CWhen it comes
     to swordsmanship in the Nine Provinces, from today onward, the number one in
-    the world is this one man.\u201D"
+    the world is this one man.\u201D\n\n\n\nThanks for your playing\n\n\n\nMade by
+    \n\nWang Wenjing\nGuo Ziyi\nLiu Fengning\nLiu Zhongze"
   startAnchoredPos: {x: 0, y: -2000}
   endAnchoredPos: {x: 0, y: 2000}
   scrollDuration: 50
   useUnscaledTime: 1
   mainMenuSceneName: MainMenu
-  returnDelay: 2
+  returnDelay: 10
 --- !u!1 &1311370274
 GameObject:
   m_ObjectHideFlags: 0
