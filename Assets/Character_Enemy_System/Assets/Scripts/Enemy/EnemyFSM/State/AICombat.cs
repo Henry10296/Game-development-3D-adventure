@@ -170,7 +170,7 @@ public class AICombat : StateActionSO
     /// </summary>
     private void GetAbility()
     {
-        //TODO: 考虑添加一个释放技能的CD时间，以控制敌人AI的攻击欲望
+        
         if (!currentAbility && !animator.GetCurrentAnimatorStateInfo(0).IsTag("Ability") &&
             !animator.IsInTransition(0))
         {

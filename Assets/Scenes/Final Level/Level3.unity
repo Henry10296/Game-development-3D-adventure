@@ -716280,7 +716280,7 @@ MonoBehaviour:
   combatClip: {fileID: 8300000, guid: 8677db46d83154f70811315eb8e45eeb, type: 3}
   combatClipVolume: 0.72
   combatClipLoop: 1
-  stopBgmDelay: 5
+  stopBgmDelay: 2
   stopBgmFadeOut: 1
 --- !u!1001 &1139128201
 PrefabInstance:

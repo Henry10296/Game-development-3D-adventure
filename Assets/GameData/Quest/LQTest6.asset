@@ -99,8 +99,8 @@ MonoBehaviour:
     challenge him?
   speakerAvatar: {fileID: 0}
   speakerName: Miller
-  acceptText: Step forward without fear!
-  declineText: "I lack the courage to do so\u2026"
+  acceptText: Sure!
+  declineText: Let me think
 --- !u!114 &-4242920101597403360
 MonoBehaviour:
   m_ObjectHideFlags: 0

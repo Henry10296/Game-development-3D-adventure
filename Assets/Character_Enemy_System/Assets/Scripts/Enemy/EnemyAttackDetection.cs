@@ -35,7 +35,7 @@ public class EnemyAttackDetection : AttackCheckGizmos
     
     public override void AttackCheck()
     {
-        //TODO: 检查这句是否可以删除
+        
         if(weaponType == E_WeaponType.Empty)
             return;
         
